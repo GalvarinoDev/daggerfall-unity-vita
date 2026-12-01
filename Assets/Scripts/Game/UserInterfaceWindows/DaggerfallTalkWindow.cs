@@ -114,6 +114,9 @@ namespace DaggerfallWorkshop.Game.UserInterface
         protected Texture2D textureHighlightedOptions;
         protected Texture2D textureGrayedOutCategories;
         protected Texture2D texturePortrait;
+#if UNITY_PSP2
+        bool vitaPortraitOwned;
+#endif
 
         protected Panel panelNameNPC;
         protected TextLabel labelNameNPC = null;
@@ -361,8 +364,18 @@ namespace DaggerfallWorkshop.Game.UserInterface
         {
             // Load npc portrait
             string imageName = facePortraitArchive == FacePortraitArchive.CommonFaces ? portraitImgName : facesImgName;
+#if UNITY_PSP2
+            // Each conversation makes a new portrait. Destroy the previous one if this window made it
+            // (a replacement texture belongs to TextureReplacement)
+            if (vitaPortraitOwned && texturePortrait)
+                UnityEngine.Object.Destroy(texturePortrait);
+            vitaPortraitOwned = false;
+#endif
             if (!TextureReplacement.TryImportCifRci(imageName, recordId, 0, false, out texturePortrait))
             {
+#if UNITY_PSP2
+                vitaPortraitOwned = true;
+#endif
                 CifRciFile rciFile = new CifRciFile(Path.Combine(DaggerfallUnity.Instance.Arena2Path, imageName), FileUsage.UseMemory, false);
                 rciFile.LoadPalette(Path.Combine(DaggerfallUnity.Instance.Arena2Path, rciFile.PaletteName));
                 DFBitmap bitmap = rciFile.GetDFBitmap(recordId, 0);

@@ -14,15 +14,22 @@ Das ist eine Alpha, rechne also mit Fehlern. Sichere deine Spielstände vor jede
 
 ## Änderungen
 
+### v.0.4.2-alpha
+
+- Ein Einfrieren in Städten nach längerem Einkaufen ist behoben: Das Bild blieb stehen, die Musik lief weiter. Menüs ließen kleine Texturen zurück, und mehr als tausend auf einmal freizugeben hat die Vita aufgehängt. Danke an DownTriangle für die Meldung.
+- Der HUD-Stil, den du mit Select wählst, bleibt beim nächsten Start erhalten.
+- Der Aktionsring hat einen Eintrag Status, der deinen Charakterstatus öffnet.
+- Nur die Steam-Version von Daggerfall funktioniert, die GOG- und CD-Versionen nicht.
+
+<details>
+<summary>Ältere Versionen</summary>
+
 ### v.0.4.1-alpha
 
 - Chinesisch: Kleiner Text im Schnellmenü, im Aktionsring, im HUD-Stil-Fenster, im Effekte-Fenster und im Steuerungsfenster verliert keine Striche mehr, und die Gegenstandsinfo im Inventar steht jetzt in einem gerahmten Kasten unter dem Porträt. Lange Hilfetexte bei der Charaktererstellung passen wieder auf den Bildschirm, sodass der Fertig-Knopf zu sehen ist. Danke an Lin für die Hinweise.
 - Die Felsen und Berge von World of Daggerfall sind zurück. Sie fehlten seit 0.3.x.
 - SphincterVision Snowless Swamp and Jungle (asphinctersayswhat) ersetzt die schneefreie Option, die ich für die Vita gebaut hatte: Im Winter bleiben Boden und Gebäude in Sümpfen und Dschungeln schneefrei, und dort regnet es statt zu schneien. Wer die alte Option genutzt hat, schaltet den neuen Mod unter Mods ein.
 - Kleinere VPK: Der Testcode wird nicht mehr mitgeliefert.
-
-<details>
-<summary>Ältere Versionen</summary>
 
 ### v.0.4.0-alpha
 
@@ -84,7 +91,7 @@ Vor allem flüssigeres Spielen: Städte bauen sich beim Gehen Stück für Stück
 
 Daggerfall Unity Vita ist ein inoffizielles Fanprojekt. Es steht in keiner Verbindung zu Bethesda Softworks, Sony oder Unity und wird von ihnen nicht unterstützt.
 
-Zum Spielen brauchst du eine eigene Kopie von Daggerfall. DOS-Daggerfall gibt es kostenlos auf [Steam](https://store.steampowered.com/app/1812390/The_Elder_Scrolls_II_Daggerfall/).
+Zum Spielen brauchst du eine eigene Kopie von Daggerfall. DOS-Daggerfall gibt es kostenlos auf [Steam](https://store.steampowered.com/app/1812390/The_Elder_Scrolls_II_Daggerfall/). Nur die Steam-Version funktioniert, die GOG- und CD-Versionen nicht.
 
 Bitte melde Fehler dieser Portierung hier und nicht beim Daggerfall-Unity-Team.
 
@@ -112,7 +119,7 @@ Spielstände und Einstellungen liegen in `ux0:data/DaggerfallUnity/UserData`.
 <p align="center"><img src="./.github/images/menus.png"></p>
 <p align="center"><img src="./.github/images/rings-de.png"></p>
 
-Ein neues Spiel beginnt mit ausgeblendetem HUD. Halte Select, um einen HUD-Stil zu wählen, bewege dich nach links oder rechts und lass los. In einem Textfeld öffnet Dreieck die Systemtastatur wieder.
+Ein neues Spiel beginnt mit ausgeblendetem HUD. Halte Select, um einen HUD-Stil zu wählen, bewege dich nach links oder rechts und lass los. Das Spiel merkt sich deine Wahl. In einem Textfeld öffnet Dreieck die Systemtastatur wieder.
 
 ### Schnellmenü (L halten)
 
@@ -127,7 +134,7 @@ Standardmäßig pausiert das Spiel, solange der Ring offen ist. Mit „Schnellme
 
 ### Aktionsring (Steuerkreuz unten halten)
 
-Halte das Steuerkreuz nach unten für einen zweiten Ring mit Reden, Info, Nehmen, Stehlen, Rasten, der Reisekarte und der Automap. Zeige mit dem rechten Stick auf einen Eintrag und lass die Taste los, um ihn zu wählen. Kurzes Tippen nach unten duckt dich weiterhin oder lässt dich aufstehen.
+Halte das Steuerkreuz nach unten für einen zweiten Ring mit Reden, Info, Nehmen, Stehlen, Rasten, Status, der Reisekarte und der Automap. Zeige mit dem rechten Stick auf einen Eintrag und lass die Taste los, um ihn zu wählen. Kurzes Tippen nach unten duckt dich weiterhin oder lässt dich aufstehen.
 
 ### Dragon-Rider-Steuerung
 

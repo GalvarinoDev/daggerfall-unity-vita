@@ -495,7 +495,11 @@ namespace DaggerfallWorkshop
                 }
 
                 // Assign imported texture
+#if UNITY_PSP2
+                meshRenderer.sharedMaterial.mainTexture = summary.ImportedTextures.Albedo[record][currentFrame];
+#else
                 meshRenderer.material.mainTexture = summary.ImportedTextures.Albedo[record][currentFrame];
+#endif
                 if (summary.ImportedTextures.IsEmissive)
                 {
                     // Check that record and frame are valid for emissives
@@ -511,7 +515,11 @@ namespace DaggerfallWorkshop
                         return;
                     }
 
+#if UNITY_PSP2
+                    meshRenderer.sharedMaterial.SetTexture(Uniforms.EmissionMap, summary.ImportedTextures.EmissionMaps[record][currentFrame]);
+#else
                     meshRenderer.material.SetTexture(Uniforms.EmissionMap, summary.ImportedTextures.EmissionMaps[record][currentFrame]);
+#endif
                 }
 
                 // Update UVs on mesh
@@ -902,6 +910,9 @@ namespace DaggerfallWorkshop
 
             // Set new enemy material
             GetComponent<MeshRenderer>().sharedMaterial = material;
+#if UNITY_PSP2
+            VitaOwnMaterial(summary.ImportedTextures.HasImportedTextures ? material : null);
+#endif
         }
 
         /// <summary>
@@ -1031,6 +1042,30 @@ namespace DaggerfallWorkshop
                 return (SceneView)EditorWindow.focusedWindow;
 
             return null;
+        }
+#endif
+#if UNITY_PSP2
+
+        // A texture-mod sprite gets its own material from TextureReplacement. The sprite destroys it when it is replaced or the sprite is
+        // destroyed, and the frame code writes to it directly instead of making a .material copy. Left to UnloadUnusedAssets, thousands
+        // of these freed at once stall the Vita renderer.
+        Material vitaOwnedMaterial;
+
+        void VitaOwnMaterial(Material material)
+        {
+            if (vitaOwnedMaterial && vitaOwnedMaterial != material)
+            {
+                if (Application.isPlaying)
+                    Destroy(vitaOwnedMaterial);
+                else
+                    DestroyImmediate(vitaOwnedMaterial);
+            }
+            vitaOwnedMaterial = material;
+        }
+
+        void OnDestroy()
+        {
+            VitaOwnMaterial(null);
         }
 #endif
     }

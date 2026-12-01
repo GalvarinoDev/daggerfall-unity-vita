@@ -212,9 +212,16 @@ namespace DaggerfallWorkshop
                         }
 
                         // Set imported textures for current frame
+#if UNITY_PSP2
+                        // TextureReplacement made this material for this billboard alone, so write to it directly
+                        meshRenderer.sharedMaterial.SetTexture(Uniforms.MainTex, summary.ImportedTextures.Albedo[summary.CurrentFrame]);
+                        if (summary.ImportedTextures.IsEmissive)
+                            meshRenderer.sharedMaterial.SetTexture(Uniforms.EmissionMap, summary.ImportedTextures.Emission[summary.CurrentFrame]);
+#else
                         meshRenderer.material.SetTexture(Uniforms.MainTex, summary.ImportedTextures.Albedo[summary.CurrentFrame]);
                         if (summary.ImportedTextures.IsEmissive)
                             meshRenderer.material.SetTexture(Uniforms.EmissionMap, summary.ImportedTextures.Emission[summary.CurrentFrame]);
+#endif
                     }
                     summary.CurrentFrame++;
                 }
@@ -412,6 +419,9 @@ namespace DaggerfallWorkshop
             {
                 meshFilter.sharedMesh = mesh;
                 meshRenderer.sharedMaterial = material;
+#if UNITY_PSP2
+                VitaOwnMaterial(summary.ImportedTextures.HasImportedTextures ? material : null);
+#endif
             }
             if (oldMesh)
             {
@@ -473,6 +483,9 @@ namespace DaggerfallWorkshop
             {
                 meshFilter.sharedMesh = mesh;
                 meshRenderer.sharedMaterial = material;
+#if UNITY_PSP2
+                VitaOwnMaterial(material);
+#endif
             }
             if (oldMesh)
             {
@@ -550,6 +563,30 @@ namespace DaggerfallWorkshop
                 return (SceneView)EditorWindow.focusedWindow;
 
             return null;
+        }
+#endif
+#if UNITY_PSP2
+
+        // A texture-mod billboard gets its own material from TextureReplacement (SetMaterial(Texture2D) also makes one). The billboard
+        // destroys it when it is replaced or the billboard is destroyed, and the frame code writes to it directly instead of making a
+        // .material copy. Left to UnloadUnusedAssets, thousands of these freed at once stall the Vita renderer.
+        Material vitaOwnedMaterial;
+
+        void VitaOwnMaterial(Material material)
+        {
+            if (vitaOwnedMaterial && vitaOwnedMaterial != material)
+            {
+                if (Application.isPlaying)
+                    Destroy(vitaOwnedMaterial);
+                else
+                    DestroyImmediate(vitaOwnedMaterial);
+            }
+            vitaOwnedMaterial = material;
+        }
+
+        void OnDestroy()
+        {
+            VitaOwnMaterial(null);
         }
 #endif
     }

@@ -143,7 +143,11 @@ public class VitaHudStyleWindow : DaggerfallPopupWindow
             return;
         if (!Input.GetKey(KeyCode.JoystickButton6) && !VitaQuickMenuWindow.TestHold)
         {
-            hud.VitaHudMode = modes[selected];
+            if (hud.VitaHudMode != modes[selected])
+            {
+                hud.VitaHudMode = modes[selected];
+                DaggerfallUnity.Settings.SaveSettings();    // kept for the next boot
+            }
             CloseWindow();
             return;
         }

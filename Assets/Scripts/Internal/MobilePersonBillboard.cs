@@ -507,6 +507,9 @@ namespace DaggerfallWorkshop
 
             // Set new person material
             GetComponent<MeshRenderer>().sharedMaterial = material;
+#if UNITY_PSP2
+            VitaOwnMaterial(importedTextures.HasImportedTextures ? material : null);
+#endif
         }
 
         private void UpdateOrientation()
@@ -570,7 +573,11 @@ namespace DaggerfallWorkshop
                 // Assign imported texture
                 meshRenderer.sharedMaterial.mainTexture = importedTextures.Albedo[record][currentFrame];
                 if (importedTextures.IsEmissive)
+#if UNITY_PSP2
+                    meshRenderer.sharedMaterial.SetTexture(Uniforms.EmissionMap, importedTextures.EmissionMaps[record][currentFrame]);
+#else
                     meshRenderer.material.SetTexture(Uniforms.EmissionMap, importedTextures.EmissionMaps[record][currentFrame]);
+#endif
 
                 // Update UVs on mesh
                 Vector2[] uvs = new Vector2[4];
@@ -678,5 +685,29 @@ namespace DaggerfallWorkshop
 #endif
 
     #endregion
+#if UNITY_PSP2
+
+        // A texture-mod sprite gets its own material from TextureReplacement. The sprite destroys it when it is replaced or the sprite is
+        // destroyed, and the frame code writes to it directly instead of making a .material copy. Left to UnloadUnusedAssets, thousands
+        // of these freed at once stall the Vita renderer.
+        Material vitaOwnedMaterial;
+
+        void VitaOwnMaterial(Material material)
+        {
+            if (vitaOwnedMaterial && vitaOwnedMaterial != material)
+            {
+                if (Application.isPlaying)
+                    Destroy(vitaOwnedMaterial);
+                else
+                    DestroyImmediate(vitaOwnedMaterial);
+            }
+            vitaOwnedMaterial = material;
+        }
+
+        void OnDestroy()
+        {
+            VitaOwnMaterial(null);
+        }
+#endif
     }
 }

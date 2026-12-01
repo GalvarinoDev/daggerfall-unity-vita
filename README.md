@@ -12,15 +12,22 @@ This is an alpha, so expect bugs. Back up your saves before updating.
 
 ## Changelog
 
+### v.0.4.2-alpha
+
+- Fixed a freeze in cities after a lot of shopping, where the picture stopped but the music kept playing. Menus left small textures behind, and clearing over a thousand at once hung the Vita. Thanks to DownTriangle for the report.
+- The HUD style you pick with Select is saved between sessions.
+- The action ring has a Status slice that opens your character status.
+- Only the Steam copy of Daggerfall works. The GOG and CD versions don't.
+
+<details>
+<summary>Older versions</summary>
+
 ### v.0.4.1-alpha
 
 - Chinese: small text in the quick menu, the action ring, the HUD style box, the effects window and the controls window no longer loses strokes, and the inventory's item info now sits in a framed box under the portrait. Long help texts in character creation fit on the screen again, so the Finish button shows. Thanks to Lin for the reports.
 - World of Daggerfall's rocks and mountains are back. They had been missing since 0.3.x.
 - SphincterVision Snowless Swamp and Jungle (asphinctersayswhat) replaces the snowless option I made for the Vita: in winter, swamps and jungles keep snow-free ground and buildings, and it rains there instead of snowing. If you used the old option, turn the new mod on in Mods.
 - Smaller VPK: the testing code no longer ships with the game.
-
-<details>
-<summary>Older versions</summary>
 
 ### v.0.4.0-alpha
 
@@ -82,7 +89,7 @@ Mostly smoother play: towns build a little at a time while you walk, hidden civi
 
 Daggerfall Unity Vita is an unofficial fan project. It is not affiliated with or endorsed by Bethesda Softworks, Sony or Unity.
 
-You need your own copy of Daggerfall to play. DOS Daggerfall is free on [Steam](https://store.steampowered.com/app/1812390/The_Elder_Scrolls_II_Daggerfall/).
+You need your own copy of Daggerfall to play. DOS Daggerfall is free on [Steam](https://store.steampowered.com/app/1812390/The_Elder_Scrolls_II_Daggerfall/). Only the Steam version works. The GOG and CD versions don't.
 
 Please report bugs in this port here, not to the Daggerfall Unity team.
 
@@ -110,7 +117,7 @@ The game keeps saves and settings in `ux0:data/DaggerfallUnity/UserData`.
 <p align="center"><img src="./.github/images/menus.png"></p>
 <p align="center"><img src="./.github/images/rings.png"></p>
 
-A new game starts with the HUD hidden. Hold Select to pick a HUD style, move left or right to choose one, then let go. In a text box, Triangle reopens the system keyboard.
+A new game starts with the HUD hidden. Hold Select to pick a HUD style, move left or right to choose one, then let go. The game remembers your choice. In a text box, Triangle reopens the system keyboard.
 
 ### Quick menu (hold L)
 
@@ -125,7 +132,7 @@ By default the game pauses while the ring is open. You can change that to real t
 
 ### Action ring (hold D-pad Down)
 
-Hold D-pad Down for a second ring with Talk, Info, Grab, Steal, Rest, the Travel Map and the Automap. Point the right stick at one and let go of Down to choose it. A quick tap of Down still crouches or stands up.
+Hold D-pad Down for a second ring with Talk, Info, Grab, Steal, Rest, Status, the Travel Map and the Automap. Point the right stick at one and let go of Down to choose it. A quick tap of Down still crouches or stands up.
 
 ### Dragon Rider controls
 

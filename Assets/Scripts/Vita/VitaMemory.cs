@@ -28,6 +28,7 @@ public static class VitaMemory
 {
     public static bool RegexCacheOff;       // test harness A/B
     public static bool NoBuildingUnload;    // test switch (entry/exit cost): skip the unload on building entry and exit
+    public static bool AlwaysBuildingUnload;    // test switch: unload at every building door, whatever memory is left
     // The development player crashes at startup on consumer Vitas,
 #if VITA_PROBES
     public static readonly bool Probes = Debug.isDebugBuild ||
@@ -40,6 +41,11 @@ public static class VitaMemory
     static void Init()
     {
         SceneManager.sceneLoaded += (scene, mode) => { if (Probes) { CheckLeaks(scene.name); periodicDumps = 12; } Unload("scene " + scene.name); };
+        // Item pictures: keep one building's stock at a time (cleared before the unloads so they can free them)
+        PlayerEnterExit.OnTransitionInterior += args => ClearItemImages();
+        PlayerEnterExit.OnTransitionExterior += args => ClearItemImages();
+        PlayerEnterExit.OnTransitionDungeonInterior += args => ClearItemImages();
+        PlayerEnterExit.OnTransitionDungeonExterior += args => ClearItemImages();
         PlayerEnterExit.OnTransitionDungeonInterior += args => Unload("dungeon");
         PlayerEnterExit.OnTransitionInterior += args => BuildingUnload("interior");
         PlayerEnterExit.OnTransitionExterior += args => BuildingUnload("exterior");
@@ -927,6 +933,12 @@ public static class VitaMemory
         createdTotal = createdReadable = 0;
     }
 
+    static void ClearItemImages()
+    {
+        if (DaggerfallUnity.HasInstance)
+            DaggerfallUnity.Instance.ItemHelper.VitaClearImages();
+    }
+
     // Trial (revert candidate): UnloadUnusedAssets cost 0.6-0.7 s at each building door, so doors only unload when memory
     // runs low. Dungeons, fast travel and scene loads still always unload, and DFU's own 180 s unload keeps running.
     const long BuildingUnloadMain = 50L << 20, BuildingUnloadCdram = 20L << 20;
@@ -936,13 +948,15 @@ public static class VitaMemory
             return;
 #if !UNITY_EDITOR
         long main = FreeMain(), cdram = (long)Diagnostics.GetFreeMemoryCDRAM();
-        bool low = main < BuildingUnloadMain || cdram < BuildingUnloadCdram;
+        bool low = AlwaysBuildingUnload || main < BuildingUnloadMain || cdram < BuildingUnloadCdram;
         if (!low)
         {
             ActiveGameObjectDatabase.VitaClearEnemyList();
             return;
         }
 #endif
+        if (Probes)
+            Debug.Log("VITAMEM building unload: " + tag);
         Unload(tag);
     }
 
@@ -965,8 +979,33 @@ public static class VitaMemory
         Mark(tag);
         if (Probes)
             Dump(tag + " before unload");
+#if VITA_PROBES
+        if (UnloadDiff)
+        {
+            var before = new Dictionary<int, string>();
+            foreach (Object o in Resources.FindObjectsOfTypeAll<Object>())
+            {
+                Texture2D t = o as Texture2D;
+                before[o.GetInstanceID()] = o.GetType().Name + " '" + o.name + "'" + (t ? string.Format(" {0}x{1} {2}", t.width, t.height, t.format) : "");
+            }
+            Resources.UnloadUnusedAssets().completed += op =>
+            {
+                foreach (Object o in Resources.FindObjectsOfTypeAll<Object>())
+                    before.Remove(o.GetInstanceID());
+                var sb = new StringBuilder();
+                sb.AppendFormat("VITAMEM unload diff [{0}]: {1} objects gone\n", tag, before.Count);
+                foreach (var g in before.Values.GroupBy(v => v).OrderByDescending(g => g.Count()))
+                    sb.AppendFormat("VITAMEM   {0}x {1}\n", g.Count(), g.Key);
+                Debug.Log(sb.ToString());
+            };
+            return;
+        }
+#endif
         Resources.UnloadUnusedAssets().completed += op => { if (Probes) Dump(tag); };
     }
+#if VITA_PROBES
+    public static bool UnloadDiff;      // test switch: log every object an unload destroyed
+#endif
 
     public static void Dump(string tag)
     {

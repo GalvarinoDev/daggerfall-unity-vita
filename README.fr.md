@@ -14,15 +14,22 @@ C'est une alpha, attendez-vous donc à des bugs. Sauvegardez vos parties avant c
 
 ## Nouveautés
 
+### v.0.4.2-alpha
+
+- Correction d'un blocage en ville après beaucoup d'achats : l'image se figeait mais la musique continuait. Les menus laissaient de petites textures derrière eux, et en libérer plus d'un millier d'un coup bloquait la Vita. Merci à DownTriangle pour le signalement.
+- Le style de HUD choisi avec Select est conservé d'une session à l'autre.
+- L'anneau d'actions a une case État qui ouvre l'état de votre personnage.
+- Seule la version Steam de Daggerfall fonctionne. Les versions GOG et CD ne marchent pas.
+
+<details>
+<summary>Versions précédentes</summary>
+
 ### v.0.4.1-alpha
 
 - Chinois : les petits textes du menu rapide, de l'anneau d'actions, de la fenêtre de style du HUD, de la fenêtre des effets et de celle des commandes ne perdent plus de traits, et les infos d'objet de l'inventaire s'affichent dans un cadre sous le portrait. Les longs textes d'aide de la création de personnage tiennent de nouveau à l'écran, et le bouton de fin est visible. Merci à Lin pour les signalements.
 - Les rochers et les montagnes de World of Daggerfall sont de retour. Ils manquaient depuis la 0.3.x.
 - SphincterVision Snowless Swamp and Jungle (asphinctersayswhat) remplace l'option sans neige que j'avais faite pour la Vita : en hiver, les marais et les jungles gardent un sol et des bâtiments sans neige, et il y pleut au lieu de neiger. Si vous utilisiez l'ancienne option, activez le nouveau mod dans Mods.
 - VPK plus léger : le code de test n'est plus livré avec le jeu.
-
-<details>
-<summary>Versions précédentes</summary>
 
 ### v.0.4.0-alpha
 
@@ -84,7 +91,7 @@ Surtout un jeu plus fluide : les villes se construisent petit à petit pendant q
 
 Daggerfall Unity Vita est un projet de fans non officiel. Il n'est ni affilié à Bethesda Softworks, Sony ou Unity, ni approuvé par eux.
 
-Il vous faut votre propre copie de Daggerfall pour jouer. Daggerfall pour DOS est gratuit sur [Steam](https://store.steampowered.com/app/1812390/The_Elder_Scrolls_II_Daggerfall/).
+Il vous faut votre propre copie de Daggerfall pour jouer. Daggerfall pour DOS est gratuit sur [Steam](https://store.steampowered.com/app/1812390/The_Elder_Scrolls_II_Daggerfall/). Seule la version Steam fonctionne. Les versions GOG et CD ne marchent pas.
 
 Merci de signaler les bugs de ce portage ici, pas à l'équipe de Daggerfall Unity.
 
@@ -112,7 +119,7 @@ Le jeu garde les sauvegardes et les réglages dans `ux0:data/DaggerfallUnity/Use
 <p align="center"><img src="./.github/images/menus.png"></p>
 <p align="center"><img src="./.github/images/rings-fr.png"></p>
 
-Une nouvelle partie commence avec le HUD masqué. Maintenez Select pour choisir un style de HUD, allez à gauche ou à droite pour en choisir un, puis relâchez. Dans une zone de texte, Triangle rouvre le clavier du système.
+Une nouvelle partie commence avec le HUD masqué. Maintenez Select pour choisir un style de HUD, allez à gauche ou à droite pour en choisir un, puis relâchez. Le jeu retient votre choix. Dans une zone de texte, Triangle rouvre le clavier du système.
 
 ### Menu rapide (L maintenu)
 
@@ -127,7 +134,7 @@ Par défaut, le jeu est en pause tant que l'anneau est ouvert. Vous pouvez chois
 
 ### Anneau d'actions (bas de la croix maintenu)
 
-Maintenez le bas de la croix pour un second anneau avec Parler, Info, Prendre, Voler, Se reposer, la carte de voyage et la carte automatique. Pointez-en un avec le stick droit et relâchez le bas pour le choisir. Un appui bref vers le bas sert toujours à s'accroupir ou se relever.
+Maintenez le bas de la croix pour un second anneau avec Parler, Info, Prendre, Voler, Se reposer, État, la carte de voyage et la carte automatique. Pointez-en un avec le stick droit et relâchez le bas pour le choisir. Un appui bref vers le bas sert toujours à s'accroupir ou se relever.
 
 ### Commandes de Dragon Rider
 

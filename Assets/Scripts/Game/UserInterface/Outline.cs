@@ -118,6 +118,23 @@ namespace DaggerfallWorkshop.Game.UserInterface
             outlineThickness = value;
         }
 
+#if UNITY_PSP2
+        // Every Panel has an Outline, so each window makes hundreds of these 1x1 textures (~240 in a trade window) that wait for the
+        // next UnloadUnusedAssets. After a few shop visits, freeing ~1700 at once hung the Vita renderer. The pixel is only drawn
+        // tinted, so all outlines share one, kept by the static.
+        static Texture2D vitaSharedTexture;
+
+        void CreateTexture()
+        {
+            if (!vitaSharedTexture)
+            {
+                vitaSharedTexture = new Texture2D(1, 1);
+                vitaSharedTexture.SetPixels32(new Color32[] { Color.white });
+                vitaSharedTexture.Apply(false, true);
+            }
+            outlineTexture = vitaSharedTexture;
+        }
+#else
         void CreateTexture()
         {
             Color32[] colors = new Color32[1];
@@ -127,6 +144,7 @@ namespace DaggerfallWorkshop.Game.UserInterface
             outlineTexture.SetPixels32(colors);
             outlineTexture.Apply(false, true);
         }
+#endif
 
         #endregion
     }

@@ -14,15 +14,22 @@ Es una alfa, así que habrá errores. Haz copia de tus partidas antes de actuali
 
 ## Novedades
 
+### v.0.4.2-alpha
+
+- Arreglado un cuelgue en las ciudades tras comprar mucho: la imagen se quedaba quieta pero la música seguía. Los menús dejaban atrás texturas pequeñas, y liberar más de mil a la vez colgaba la Vita. Gracias a DownTriangle por el aviso.
+- El estilo de HUD que eliges con Select se guarda entre sesiones.
+- El anillo de acciones tiene una opción Estado que abre el estado de tu personaje.
+- Solo funciona la versión de Steam de Daggerfall. Las versiones de GOG y de CD no.
+
+<details>
+<summary>Versiones anteriores</summary>
+
 ### v.0.4.1-alpha
 
 - Chino: el texto pequeño del menú rápido, el anillo de acciones, la ventana de estilo del HUD, la ventana de efectos y la de controles ya no pierde trazos, y la información de objetos del inventario ahora va en un recuadro con marco bajo el retrato. Los textos de ayuda largos de la creación de personaje vuelven a caber en la pantalla y se ve el botón de terminar. Gracias a Lin por los avisos.
 - Vuelven las rocas y montañas de World of Daggerfall. Faltaban desde la 0.3.x.
 - SphincterVision Snowless Swamp and Jungle (asphinctersayswhat) sustituye a la opción sin nieve que hice para la Vita: en invierno, los pantanos y las selvas conservan el suelo y los edificios sin nieve, y allí llueve en vez de nevar. Si usabas la opción antigua, activa el nuevo mod en Mods.
 - VPK más pequeño: el código de pruebas ya no viene con el juego.
-
-<details>
-<summary>Versiones anteriores</summary>
 
 ### v.0.4.0-alpha
 
@@ -84,7 +91,7 @@ Sobre todo un juego más fluido: las ciudades se construyen poco a poco mientras
 
 Daggerfall Unity Vita es un proyecto de fans no oficial. No tiene relación con Bethesda Softworks, Sony ni Unity, ni cuenta con su respaldo.
 
-Necesitas tu propia copia de Daggerfall para jugar. Daggerfall para DOS es gratis en [Steam](https://store.steampowered.com/app/1812390/The_Elder_Scrolls_II_Daggerfall/).
+Necesitas tu propia copia de Daggerfall para jugar. Daggerfall para DOS es gratis en [Steam](https://store.steampowered.com/app/1812390/The_Elder_Scrolls_II_Daggerfall/). Solo funciona la versión de Steam. Las versiones de GOG y de CD no.
 
 Por favor, informa de los errores de este port aquí, no al equipo de Daggerfall Unity.
 
@@ -112,7 +119,7 @@ El juego guarda las partidas y los ajustes en `ux0:data/DaggerfallUnity/UserData
 <p align="center"><img src="./.github/images/menus.png"></p>
 <p align="center"><img src="./.github/images/rings-es.png"></p>
 
-Una partida nueva empieza con el HUD oculto. Mantén Select para elegir un estilo de HUD, muévete a la izquierda o a la derecha para escoger uno y suelta. En un cuadro de texto, Triángulo vuelve a abrir el teclado del sistema.
+Una partida nueva empieza con el HUD oculto. Mantén Select para elegir un estilo de HUD, muévete a la izquierda o a la derecha para escoger uno y suelta. El juego recuerda tu elección. En un cuadro de texto, Triángulo vuelve a abrir el teclado del sistema.
 
 ### Menú rápido (mantener L)
 
@@ -127,7 +134,7 @@ Por defecto el juego se pausa mientras el anillo está abierto. Puedes cambiarlo
 
 ### Anillo de acciones (mantener abajo en la cruceta)
 
-Mantén abajo en la cruceta para un segundo anillo con Hablar, Info, Coger, Robar, Descansar, el mapa de viaje y el auto mapa. Apunta a uno con el stick derecho y suelta abajo para elegirlo. Un toque rápido hacia abajo sigue sirviendo para agacharte o levantarte.
+Mantén abajo en la cruceta para un segundo anillo con Hablar, Info, Coger, Robar, Descansar, Estado, el mapa de viaje y el auto mapa. Apunta a uno con el stick derecho y suelta abajo para elegirlo. Un toque rápido hacia abajo sigue sirviendo para agacharte o levantarte.
 
 ### Controles de Dragon Rider
 

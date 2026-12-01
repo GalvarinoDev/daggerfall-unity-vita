@@ -213,12 +213,30 @@ namespace DaggerfallWorkshop.Game.UserInterface
             string backgroundName = GetPaperDollBackground(entity);
             if (lastBackgroundName != backgroundName)
             {
+#if UNITY_PSP2
+                // Every inventory, trade and loot window has its own paper doll, and each one loads the whole background image and cuts a
+                // new piece from it, two textures per window. The Vita keeps one piece per background for the session.
+                Texture2D piece;
+                if (!vitaBackgrounds.TryGetValue(backgroundName, out piece) || !piece)
+                {
+                    Texture2D texture = ImageReader.GetTexture(backgroundName, 0, 0, false);
+                    piece = ImageReader.GetSubTexture(texture, backgroundSubRect, backgroundFullSize);
+                    UnityEngine.Object.Destroy(texture);
+                    vitaBackgrounds[backgroundName] = piece;
+                }
+                backgroundPanel.BackgroundTexture = piece;
+#else
                 Texture2D texture = ImageReader.GetTexture(backgroundName, 0, 0, false);
                 backgroundPanel.BackgroundTexture = ImageReader.GetSubTexture(texture, backgroundSubRect, backgroundFullSize);
+#endif
                 backgroundPanel.Size = new Vector2(paperDollWidth, paperDollHeight);
                 lastBackgroundName = backgroundName;
             }
         }
+
+#if UNITY_PSP2
+        static readonly System.Collections.Generic.Dictionary<string, Texture2D> vitaBackgrounds = new System.Collections.Generic.Dictionary<string, Texture2D>();
+#endif
 
         readonly char[] regionBackgroundIdxChars =
             {'3','1','2','2', '2','0','5','1', '5','2','1','1', '2','2','2','0', '2','0','2','2', '3','0','5','6', '2','2','2','2', '0','0','0','0',

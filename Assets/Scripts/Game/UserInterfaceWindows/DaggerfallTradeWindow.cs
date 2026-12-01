@@ -753,6 +753,41 @@ namespace DaggerfallWorkshop.Game.UserInterfaceWindows
             // Refresh(false);
         }
 
+#if UNITY_PSP2
+        // A new trade window is made for each shop visit and loads these five textures; the Vita loads them once.
+        static readonly Dictionary<string, Texture2D> vitaTextures = new Dictionary<string, Texture2D>();
+
+        static Texture2D VitaTexture(string key, Func<Texture2D> make)
+        {
+            Texture2D texture;
+            if (!vitaTextures.TryGetValue(key, out texture) || !texture)
+                vitaTextures[key] = texture = make();
+            return texture;
+        }
+
+        protected override void LoadTextures()
+        {
+            base.LoadTextures();
+
+            string buttons = null;
+            if (WindowMode == WindowModes.Sell || WindowMode == WindowModes.SellMagic)
+                buttons = sellButtonsTextureName;
+            else if (WindowMode == WindowModes.Buy)
+                buttons = buyButtonsTextureName;
+            else if (WindowMode == WindowModes.Repair)
+                buttons = repairButtonsTextureName;
+            else if (WindowMode == WindowModes.Identify)
+                buttons = identifyButtonsTextureName;
+            if (buttons != null)
+                actionButtonsTexture = VitaTexture(buttons, () => ImageReader.GetTexture(buttons));
+            actionButtonsGoldTexture = VitaTexture(sellButtonsGoldTextureName, () => ImageReader.GetTexture(sellButtonsGoldTextureName));
+            DFSize actionButtonsFullSize = new DFSize(39, 190);
+            selectNotSelected = VitaTexture(buttons + " select", () => ImageReader.GetSubTexture(actionButtonsTexture, selectButtonRect, actionButtonsFullSize));
+            selectSelected = VitaTexture("gold select", () => ImageReader.GetSubTexture(actionButtonsGoldTexture, selectButtonRect, actionButtonsFullSize));
+
+            costPanelTexture = VitaTexture(costPanelTextureName, () => ImageReader.GetTexture(costPanelTextureName));
+        }
+#else
         protected override void LoadTextures()
         {
             base.LoadTextures();
@@ -774,6 +809,7 @@ namespace DaggerfallWorkshop.Game.UserInterfaceWindows
 
             costPanelTexture = ImageReader.GetTexture(costPanelTextureName);
         }
+#endif
 
         #endregion
 

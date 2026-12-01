@@ -49,8 +49,8 @@ namespace DaggerfallWorkshop.Game.UserInterfaceWindows
         // Vita: the HUD style (Select hold box): 0 = none (vitals still come up in combat or at
         // low health), 1 = full (large HUD), 2 = minimal (vitals + compass); tapping Select opens the spellbook
         const float vitaSelectHoldSeconds = 0.5f;
-        int vitaHudMode = 0;
-        public int VitaHudMode { get { return vitaHudMode; } set { vitaHudMode = value; } }   // the Select hold box sets it (VitaHudStyleWindow)
+        // Kept in settings.ini (VitaHudMode): the Select hold box sets it and saves (VitaHudStyleWindow)
+        public int VitaHudMode { get { return DaggerfallUnity.Settings.VitaHudMode; } set { DaggerfallUnity.Settings.VitaHudMode = value; } }
         // Pad buttons with a tap and a hold (VitaTapHold), by joystick button number. Rear touch pad: a quick tap on the left half toggles
         // sneak, both halves held (two fingers) crouch until released
         readonly float[] vitaDownTime = new float[12];
@@ -271,8 +271,8 @@ namespace DaggerfallWorkshop.Game.UserInterfaceWindows
             bool largeHUDwasEnabled = largeHUD.Enabled;
             bool largeHUDEnabled = DaggerfallUnity.Settings.LargeHUD;
 #if UNITY_PSP2
-            largeHUDEnabled = vitaHudMode == 1;
-            if (vitaHudMode == 0)
+            largeHUDEnabled = VitaHudMode == 1;
+            if (VitaHudMode == 0)
             {
                 // Hide the small vitals/compass too, so the screen is clear (bars come back in combat or at low health)
                 vitals.Enabled = ShowVitals && VitaWantVitals();

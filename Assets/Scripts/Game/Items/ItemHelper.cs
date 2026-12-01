@@ -501,11 +501,35 @@ namespace DaggerfallWorkshop.Game.Items
                     ImageReader.UpdateTexture(ref data);
             }
 
+#if UNITY_PSP2
+            // Made here, not imported from a mod: destroyed when the cache is cleared (VitaClearImages)
+            if (data.maskTexture && data.maskTexture != maskTexture)
+                vitaMadeTextures.Add(data.maskTexture);
+            if (data.texture && data.texture != tex)
+                vitaMadeTextures.Add(data.texture);
+#endif
+
             // Add to cache
             itemImages.Add(key, data);
 
             return data;
         }
+
+#if UNITY_PSP2
+        // Each item picture is two readable ARGB32 textures (picture + mask) held in main and video memory for the whole session,
+        // so every shop with new stock adds ~2 MB to both. VitaMemory clears the cache at each door, dungeon and scene change, and the
+        // next window that shows an item makes its picture again. Only textures made here are destroyed.
+        readonly HashSet<Texture2D> vitaMadeTextures = new HashSet<Texture2D>();
+
+        public void VitaClearImages()
+        {
+            foreach (Texture2D t in vitaMadeTextures)
+                if (t)
+                    UnityEngine.Object.Destroy(t);
+            vitaMadeTextures.Clear();
+            itemImages.Clear();
+        }
+#endif
 
         /// <summary>
         /// Gets item image with custom mask colour.

@@ -215,6 +215,7 @@ namespace DaggerfallWorkshop
         public int VitaTorchReach { get; set; }     // the player torch's range in metres (6 = stock)
         public int VitaFarThin { get; set; }        // nature billboards smaller than this many pixels are not drawn (0 = all)
         public int VitaQuickTime { get; set; }      // quick menu (hold L): 0 = paused, 1 = real time, 2 = slow motion
+        public int VitaHudMode { get; set; }        // HUD style (hold Select): 0 = no HUD, 1 = classic, 2 = minimal (DaggerfallHUD)
         public string VitaQuickSpell { get; set; }  // L tap spell: "<character name>|<spell name>"
         public string VitaHotkeys { get; set; }     // D-pad Left/Right tap/hold: "<character name>|<key 1>|..|<key 4>" (VitaQuickMenuWindow)
 #endif
@@ -586,6 +587,8 @@ namespace DaggerfallWorkshop
             VitaFarThin = int.TryParse(GetData(sectionVideo, "VitaFarThin"), out vitaFarThin) ? Mathf.Clamp(vitaFarThin, 0, 8) : 4;
             int vitaQuickTime;
             VitaQuickTime = int.TryParse(GetData(sectionVideo, "VitaQuickTime"), out vitaQuickTime) ? Mathf.Clamp(vitaQuickTime, 0, 2) : 0;
+            int vitaHudMode;
+            VitaHudMode = int.TryParse(GetData(sectionVideo, "VitaHudMode"), out vitaHudMode) ? Mathf.Clamp(vitaHudMode, 0, 2) : 0;
             VitaQuickSpell = GetData(sectionVideo, "VitaQuickSpell") ?? "";
             VitaHotkeys = GetData(sectionVideo, "VitaHotkeys") ?? "";
 #if !VITA_MODS
@@ -844,6 +847,7 @@ namespace DaggerfallWorkshop
             SetInt(sectionVideo, "VitaTorchReach", VitaTorchReach);
             SetInt(sectionVideo, "VitaFarThin", VitaFarThin);
             SetInt(sectionVideo, "VitaQuickTime", VitaQuickTime);
+            SetInt(sectionVideo, "VitaHudMode", VitaHudMode);
             SetString(sectionVideo, "VitaQuickSpell", VitaQuickSpell ?? "");
             SetString(sectionVideo, "VitaHotkeys", VitaHotkeys ?? "");
 #endif

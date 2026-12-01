@@ -213,6 +213,15 @@ namespace DaggerfallWorkshop.Game.UserInterfaceWindows
             float currentScale = 1.0f;
 
             // Convert all book lines to labels
+#if UNITY_PSP2
+            // Destroy the previous book's pictures (made here) before loading this one
+            foreach (TextLabel label in bookLabels)
+            {
+                ImageLabel imageLabel = label as ImageLabel;
+                if (imageLabel != null && imageLabel.Image)
+                    UnityEngine.Object.Destroy(imageLabel.Image);
+            }
+#endif
             bookLabels.Clear();
             string[] lines = localizedBook.Content.Split(newline);
             foreach (string line in lines)
@@ -291,11 +300,18 @@ namespace DaggerfallWorkshop.Game.UserInterfaceWindows
 
             // Get path to localized book file and check it exists
             string path = Path.Combine(Application.streamingAssetsPath, textFolderName, bookImagesPath, filename);
+#if UNITY_PSP2
+            // File.Exists is slow on the Vita: read the file directly and treat an exception as a missing picture
+            byte[] data;
+            try { data = File.ReadAllBytes(path); }
+            catch (IOException) { return label; }
+#else
             if (!File.Exists(path))
                 return label;
 
             // Load image
             byte[] data = File.ReadAllBytes(path);
+#endif
             if (data != null && data.Length > 0)
             {
                 Texture2D image = new Texture2D(0, 0);

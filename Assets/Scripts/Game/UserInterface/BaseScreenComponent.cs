@@ -1381,11 +1381,28 @@ namespace DaggerfallWorkshop.Game.UserInterface
         /// <summary>
         /// Create a white texture for background colour setups.
         /// </summary>
+#if UNITY_PSP2
+        // Each component with a background colour gets its own white texture (~34 in a trade window), freed by the next
+        // UnloadUnusedAssets. Freeing many at once stalls the Vita renderer (see Outline). The texture is only drawn tinted, so all
+        // components share one, kept by the static.
+        static Texture2D vitaSharedColorTexture;
+
+        private void CreateBackgroundColorTexture()
+        {
+            if (backgroundColorTexture == null)
+            {
+                if (!vitaSharedColorTexture)
+                    vitaSharedColorTexture = DaggerfallUI.CreateSolidTexture(Color.white, colorTextureDim);
+                backgroundColorTexture = vitaSharedColorTexture;
+            }
+        }
+#else
         private void CreateBackgroundColorTexture()
         {
             if (backgroundColorTexture == null)
                 backgroundColorTexture = DaggerfallUI.CreateSolidTexture(Color.white, colorTextureDim);
         }
+#endif
 
         /// <summary>
         /// Suppress tooltip.

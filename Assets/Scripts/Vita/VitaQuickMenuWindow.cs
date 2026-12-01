@@ -13,7 +13,7 @@
 //   Any page: D-pad Left/Right tap = put the slice on hotkey 1/2, hold = 3/4 (the same again clears it). In play the D-pad Left/Right
 //            tap/hold uses them (DaggerfallHUD): spells cast at once, weapons are drawn, potions drunk, magic items used.
 // Looks like the classic UI: inventory stone, the large HUD's spell/weapon/magic item buttons as page tabs, the classic font.
-// Action ring (hold D-pad Down, actionRing): Talk, Info, Grab, Rest, Map, Automap, Steal; the right stick picks, releasing Down chooses.
+// Action ring (hold D-pad Down, actionRing): Talk, Info, Grab, Rest, Status, Map, Automap, Steal; the right stick picks, releasing Down chooses.
 // (Use Magic Item is on the L ring's Items page instead.)
 
 #if UNITY_PSP2
@@ -50,7 +50,7 @@ public class VitaQuickMenuWindow : DaggerfallPopupWindow
     static readonly Color32 seamColor = new Color32(40, 40, 40, 255), lightEdge = new Color32(190, 190, 190, 255), darkEdge = new Color32(45, 45, 45, 255),
         discLight = new Color32(115, 112, 105, 255);
 
-    enum Kind { Weapon, SwapHands, Spell, Spellbook, Item, Nothing, Mode, Rest, Map, Automap }
+    enum Kind { Weapon, SwapHands, Spell, Spellbook, Item, Nothing, Mode, Rest, Map, Automap, Status }
     class Entry
     {
         public Kind kind;
@@ -64,7 +64,8 @@ public class VitaQuickMenuWindow : DaggerfallPopupWindow
     // Shared textures, made once (small; the class owns them for the session). The ring (~1.2 MB with its arrays) is freed on close.
     static Texture2D stoneBar, stoneButton, ringTexture;
     static Texture2D[] tabIcons;
-    static Texture2D[] actionIcons;     // Talk, Info, Grab, Steal (the game's own icons, not ours to free), Rest, Automap (MAIN00I0 buttons), Map (TRAV0I00 compass)
+    static Texture2D[] actionIcons;     // Talk, Info, Grab, Steal (the game's own icons, not ours to free), Rest, Automap (MAIN00I0 buttons), Map (TRAV0I00 compass),
+                                        // Status (CMPA00I0, the large HUD compass that opens it)
     static Color32[] stone;
     static int stoneW, stoneH;
     // Ring pixels for the current slice count: slice index per pixel (255 = clear, 254 = inner disc, 253 = seam/edge) and base colours
@@ -214,7 +215,7 @@ public class VitaQuickMenuWindow : DaggerfallPopupWindow
     {
         if (actionIcons != null)
             return;
-        actionIcons = new Texture2D[7];
+        actionIcons = new Texture2D[8];
         string[] names = { "classic-talk", "classic-info", "classic-grab", "classic-steal" };
         for (int k = 0; k < 4; k++)
         {
@@ -235,6 +236,8 @@ public class VitaQuickMenuWindow : DaggerfallPopupWindow
         }
         if (actionIcons[6] == null)
             actionIcons[6] = IconTexture(CompassPixels(), compassW, compassH);
+        actionIcons[7] = ImageReader.GetTexture("CMPA00I0.BSS", 0, 0, true);
+        actionIcons[7].filterMode = FilterMode.Point;
     }
 
     static Texture2D IconTexture(Color32[] pixels, int w, int h)
@@ -359,6 +362,7 @@ public class VitaQuickMenuWindow : DaggerfallPopupWindow
             UnityEngine.Object.Destroy(actionIcons[4]);     // 0-3 are the game's own icons
             UnityEngine.Object.Destroy(actionIcons[5]);
             UnityEngine.Object.Destroy(actionIcons[6]);
+            UnityEngine.Object.Destroy(actionIcons[7]);
         }
         actionIcons = null;
         stone = null;
@@ -861,6 +865,7 @@ public class VitaQuickMenuWindow : DaggerfallPopupWindow
         entries.Add(new Entry { kind = Kind.Mode, mode = PlayerActivateModes.Info, name = Text("vitaModeInfo") });
         entries.Add(new Entry { kind = Kind.Mode, mode = PlayerActivateModes.Grab, name = Text("vitaModeGrab") });
         entries.Add(new Entry { kind = Kind.Rest, name = Text("vitaRest") });
+        entries.Add(new Entry { kind = Kind.Status, name = Text("vitaStatus") });
         entries.Add(new Entry { kind = Kind.Map, name = Text("vitaMap"), above = Text("vitaMapAbove") });
         entries.Add(new Entry { kind = Kind.Automap, name = Text("vitaAutomap") });
         entries.Add(new Entry { kind = Kind.Mode, mode = PlayerActivateModes.Steal, name = Text("vitaModeSteal") });
@@ -1071,6 +1076,8 @@ public class VitaQuickMenuWindow : DaggerfallPopupWindow
                 return actionIcons[5];
             case Kind.Map:
                 return actionIcons[6];
+            case Kind.Status:
+                return actionIcons[7];
             default:
                 return null;
         }
@@ -1253,6 +1260,8 @@ public class VitaQuickMenuWindow : DaggerfallPopupWindow
             DaggerfallUI.PostMessage(DaggerfallUIMessages.dfuiOpenTravelMapWindow);
         else if (e.kind == Kind.Automap)
             DaggerfallUI.PostMessage(DaggerfallUIMessages.dfuiOpenAutomap);
+        else if (e.kind == Kind.Status)
+            DaggerfallUI.PostMessage(DaggerfallUIMessages.dfuiStatusInfo);
     }
 
     void Use(Entry e, EquipSlots hand)

@@ -108,6 +108,22 @@ namespace DaggerfallWorkshop.Game.UserInterface
             cursorThickness = value;
         }
 
+#if UNITY_PSP2
+        // Each text box (quantity popups, bank amounts, save names) makes a 1x1 texture, which piles up the same way as Outline's.
+        // The pixel is only drawn tinted, so all cursors share one, kept by the static.
+        static Texture2D vitaSharedTexture;
+
+        void CreateTexture()
+        {
+            if (!vitaSharedTexture)
+            {
+                vitaSharedTexture = new Texture2D(1, 1);
+                vitaSharedTexture.SetPixels32(new Color32[] { Color.white });
+                vitaSharedTexture.Apply(false, true);
+            }
+            cursorTexture = vitaSharedTexture;
+        }
+#else
         void CreateTexture()
         {
             Color32[] colors = new Color32[1];
@@ -117,6 +133,7 @@ namespace DaggerfallWorkshop.Game.UserInterface
             cursorTexture.SetPixels32(colors);
             cursorTexture.Apply(false, true);
         }
+#endif
 
         #endregion
     }

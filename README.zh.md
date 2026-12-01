@@ -14,15 +14,22 @@
 
 ## 更新日志
 
+### v.0.4.2-alpha
+
+- 修复了在城市里大量购物后画面卡住的问题：画面停住，但音乐还在播放。菜单会留下许多小贴图，一次释放一千多个就会让 Vita 卡死。感谢 DownTriangle 的反馈。
+- 按住 Select 选的界面样式现在会保存，下次启动时不变。
+- 行动轮盘新增“状态”一格，可打开角色状态。
+- 只有 Steam 版 Daggerfall 可以使用，GOG 版和 CD 版都不行。
+
+<details>
+<summary>更早的版本</summary>
+
 ### v.0.4.1-alpha
 
 - 中文：快捷菜单、行动轮盘、界面样式框、效果窗口和操作窗口里的小字不再缺笔画；物品栏的物品信息现在显示在头像下方带边框的框里。创建角色时较长的说明文字又能完整显示在屏幕上，“完成”按钮也露出来了。感谢 Lin 的反馈。
 - World of Daggerfall 的岩石和山峦回来了。它们从 0.3.x 起就一直缺失。
 - SphincterVision Snowless Swamp and Jungle（asphinctersayswhat）取代了我为 Vita 做的无雪选项：冬天沼泽和丛林的地面与建筑不再积雪，那里下雨而不是下雪。如果你用过旧选项，请在 Mods 里打开这个新 mod。
 - VPK 更小：游戏不再附带测试代码。
-
-<details>
-<summary>更早的版本</summary>
 
 ### v.0.4.0-alpha
 
@@ -84,7 +91,7 @@
 
 Daggerfall Unity Vita 是非官方的粉丝项目，与 Bethesda Softworks、Sony 和 Unity 均无关联，也未获得它们的认可。
 
-你需要自己拥有一份 Daggerfall 才能游玩。DOS 版 Daggerfall 在 [Steam](https://store.steampowered.com/app/1812390/The_Elder_Scrolls_II_Daggerfall/) 上免费。
+你需要自己拥有一份 Daggerfall 才能游玩。DOS 版 Daggerfall 在 [Steam](https://store.steampowered.com/app/1812390/The_Elder_Scrolls_II_Daggerfall/) 上免费。只有 Steam 版可以使用，GOG 版和 CD 版都不行。
 
 这个移植版的 bug 请在这里反馈，不要报给 Daggerfall Unity 团队。
 
@@ -112,7 +119,7 @@ ux0:data/DaggerfallUnity/ARENA2
 <p align="center"><img src="./.github/images/menus.png"></p>
 <p align="center"><img src="./.github/images/rings-zh.png"></p>
 
-新游戏开始时界面（HUD）是隐藏的。按住 Select 选择界面样式，左右移动挑一个，然后松开。在文本框里按三角键可以重新打开系统键盘。
+新游戏开始时界面（HUD）是隐藏的。按住 Select 选择界面样式，左右移动挑一个，然后松开。游戏会记住你的选择。在文本框里按三角键可以重新打开系统键盘。
 
 ### 快捷菜单（按住 L）
 
@@ -127,7 +134,7 @@ ux0:data/DaggerfallUnity/ARENA2
 
 ### 行动轮盘（按住十字键下）
 
-按住十字键下打开第二个轮盘，里面有交谈、信息、拿取、偷窃、休息、旅行地图和自动地图。用右摇杆指向一个，松开十字键下即可选择。轻按一下十字键下仍然是蹲下或站起。
+按住十字键下打开第二个轮盘，里面有交谈、信息、拿取、偷窃、休息、状态、旅行地图和自动地图。用右摇杆指向一个，松开十字键下即可选择。轻按一下十字键下仍然是蹲下或站起。
 
 ### Dragon Rider 操作
 
