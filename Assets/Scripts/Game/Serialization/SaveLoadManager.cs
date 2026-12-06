@@ -912,6 +912,8 @@ namespace DaggerfallWorkshop.Game.Serialization
             yield return StartCoroutine(VitaSaveGame(GameManager.Instance.PlayerEntity.Name, "Relaunch", false, path, done));
         }
 
+        public static bool VitaUnpausedLoad;    // test switch: the relaunch load unpauses as Load(key) does (the old behaviour)
+
         /// <summary>VitaRelaunch: Load(key) for a save file given by path.</summary>
         public void VitaLoadFile(string path)
         {
@@ -920,7 +922,11 @@ namespace DaggerfallWorkshop.Game.Serialization
             if (loadInProgress)
                 return;
             loadInProgress = true;
-            GameManager.Instance.PauseGame(false);
+            // Stays paused: the boot's loading window is already up, so LoadGame doesn't push its own (whose push pauses a load from
+            // the pause menu). Unpaused, the game ran for the whole respawn and city build (~30 s with mods) and the player died in
+            // it. Closing the loading window when the world is built unpauses.
+            if (VitaUnpausedLoad)
+                GameManager.Instance.PauseGame(false);
             StartCoroutine(LoadGame(path));
         }
 

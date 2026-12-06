@@ -29,6 +29,7 @@ public class VitaLoadingWindow : DaggerfallBaseWindow
     // mapped into WorldFrom..WorldTo. The bar eases towards it on real time (the game is paused).
     public float WorldFrom = 0, WorldTo = 1;
     float progress, shown;
+    public bool EmptyBar;   // VitaRelaunch: the window copied for the next boot, whose own bar starts from empty
     Panel barBack, barFill;
 
     public float Progress
@@ -104,7 +105,7 @@ public class VitaLoadingWindow : DaggerfallBaseWindow
         VitaBootSplash.Hide();     // a relaunch's boot drew this picture until now (no-op otherwise)
         if (Time.realtimeSinceStartup - lastTick > 5)
             KeepScreenOn();
-        if (GameManager.HasInstance && GameManager.Instance.StreamingWorld.VitaIsBuilding)
+        if (!EmptyBar && GameManager.HasInstance && GameManager.Instance.StreamingWorld.VitaIsBuilding)
             Progress = WorldFrom + (WorldTo - WorldFrom) * GameManager.Instance.StreamingWorld.VitaBuildProgress;
         // Half the gap per drawn frame: smooth at 30 FPS, and still on time through a load's long frames (a per-second cap left the bar
         // at 5% with the load at 73%, loadbar1)

@@ -648,7 +648,12 @@ namespace DaggerfallWorkshop.Game
                 }
                 else
                 {
+#if UNITY_PSP2
+                    // Not over a loading screen: VitaRelaunch copies that screen for the next boot, and the arrow came with it
+                    Cursor.visible = !(DaggerfallUI.UIManager.TopWindow is VitaLoadingWindow);
+#else
                     Cursor.visible = true;
+#endif
                 }
             }
             else

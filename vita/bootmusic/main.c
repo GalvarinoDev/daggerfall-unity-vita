@@ -3,8 +3,10 @@
 // default MusicVolume 0.5) on its own audio port, scaled by settings.ini's MusicVolume, and fades out when the game creates
 // UserData/bootmusic.stop (VitaBootMusic.cs: first video or the setup wizard), then removes the flag and ends its thread.
 // Start times go to TTY and UserData/bootmusic.log. Silent when UserData/relaunch.marker exists: a memory relaunch (VitaRelaunch.cs) goes
-// straight back to a loading screen, like any other load.
+// straight back to a loading screen, like any other load. On a relaunch it shows UserData/relaunch.screen (the loading window the game
+// saved, VitaRelaunch.SaveScreen) from process start until Unity shows its first frame, which covers the engine start-up's black screen.
 #include <psp2/audioout.h>
+#include <psp2/display.h>
 #include <psp2/io/fcntl.h>
 #include <psp2/io/stat.h>
 #include <psp2/kernel/clib.h>
@@ -14,11 +16,18 @@
 #include <psp2/kernel/threadmgr.h>
 
 #define DIR "ux0:data/DaggerfallUnity/"
+#ifdef DFU_SPLASH
+// The copy the game loads itself (sce_module/dfusplash.suprx, started by a stub in the eboot): music only from the VPK, so a taiHEN copy
+// on the same Vita doesn't play it a second time
+#define MUSIC "app0:bootmusic.raw"
+#else
 #define MUSIC DIR "bootmusic.raw"
+#endif
 #define STOP_FLAG DIR "UserData/bootmusic.stop"
 #define SETTINGS DIR "UserData/settings.ini"
 #define LOG DIR "UserData/bootmusic.log"
 #define RELAUNCH_MARKER DIR "UserData/relaunch.marker"
+#define SCREEN DIR "UserData/relaunch.screen"
 
 // 85 ms per output call: the hardware queues about two, so the thread may run ~85 ms late before a gap. With 21 ms grains it
 // crackled all through the engine load even with the data in memory: Unity's start-up threads keep the CPU.
@@ -209,6 +218,103 @@ static int music_thread(SceSize args, void *argp)
     return 0;
 }
 
+// relaunch.screen: int width, int height, then RGB565 rows bottom-up (ReadPixels order). The game's boot splash reads and deletes it
+// later, so it is only read here.
+#define FB_W 960
+#define FB_H 544
+#define FB_SIZE (2 * 1024 * 1024)          // 960x544 RGBA8 rounded up to CDRAM's 256 KiB blocks
+#define SCREEN_SIZE (FB_W * FB_H * 2)      // 4 KiB multiple, as a main memblock needs
+
+static int read_all(SceUID fd, void *dst, int size)
+{
+    int done = 0;
+    while (done < size)
+    {
+        int got = sceIoRead(fd, (char *)dst + done, size - done);
+        if (got <= 0)
+            break;
+        done += got;
+    }
+    return done;
+}
+
+static SceUID fbBlock = -1;
+static unsigned int *fb;
+
+// Runs inside module_start: the game deletes the file once its own boot splash has read it
+static int splash_show(void)
+{
+    SceUID fd = sceIoOpen(SCREEN, SCE_O_RDONLY, 0);
+    if (fd < 0)
+    {
+        LOGF("DFUBOOT splash: no screen (0x%08x)\n", fd);
+        return 0;
+    }
+    int size[2] = { 0, 0 };
+    unsigned short *src = NULL;
+    SceUID srcBlock = -1;
+    if (read_all(fd, size, 8) != 8 || size[0] != FB_W || size[1] != FB_H ||
+        (srcBlock = sceKernelAllocMemBlock("DFUBootSplashFile", SCE_KERNEL_MEMBLOCK_TYPE_USER_RW, SCREEN_SIZE, NULL)) < 0 ||
+        sceKernelGetMemBlockBase(srcBlock, (void **)&src) < 0 || read_all(fd, src, SCREEN_SIZE) != SCREEN_SIZE)
+    {
+        LOGF("DFUBOOT splash: bad screen %dx%d (block 0x%08x)\n", size[0], size[1], srcBlock);
+        sceIoClose(fd);
+        if (srcBlock >= 0)
+            sceKernelFreeMemBlock(srcBlock);
+        return 0;
+    }
+    sceIoClose(fd);
+
+    fbBlock = sceKernelAllocMemBlock("DFUBootSplash", SCE_KERNEL_MEMBLOCK_TYPE_USER_CDRAM_RW, FB_SIZE, NULL);
+    if (fbBlock < 0 || sceKernelGetMemBlockBase(fbBlock, (void **)&fb) < 0)
+    {
+        LOGF("DFUBOOT splash: framebuffer alloc failed 0x%08x\n", fbBlock);
+        sceKernelFreeMemBlock(srcBlock);
+        if (fbBlock >= 0)
+            sceKernelFreeMemBlock(fbBlock);
+        return 0;
+    }
+    for (int y = 0; y < FB_H; y++)
+    {
+        const unsigned short *row = src + (FB_H - 1 - y) * FB_W;
+        unsigned int *out = fb + y * FB_W;
+        for (int x = 0; x < FB_W; x++)
+        {
+            unsigned int c = row[x], r = c >> 11, g = (c >> 5) & 63, b = c & 31;
+            out[x] = 0xFF000000u | ((b << 3 | b >> 2) << 16) | ((g << 2 | g >> 4) << 8) | (r << 3 | r >> 2);
+        }
+    }
+    sceKernelFreeMemBlock(srcBlock);
+
+    SceDisplayFrameBuf frame = { sizeof(frame), fb, FB_W, SCE_DISPLAY_PIXELFORMAT_A8B8G8R8, FB_W, FB_H };
+    int shown = sceDisplaySetFrameBuf(&frame, SCE_DISPLAY_SETBUF_NEXTFRAME);
+    LOGF("DFUBOOT splash shown 0x%08x, process_us=%llu\n", shown, (unsigned long long)sceKernelGetProcessTimeWide());
+    if (shown < 0)
+        sceKernelFreeMemBlock(fbBlock);
+    return shown >= 0;
+}
+
+// Frees the framebuffer once Unity has put up its own: freeing it while it is still scanned out would show garbage
+static int splash_thread(SceSize args, void *argp)
+{
+    for (int waited = 0; waited < 3000; waited++)     // 50 ms steps, 150 s at most
+    {
+        sceKernelDelayThread(50000);
+        SceDisplayFrameBuf now = { sizeof(now) };
+        if (sceDisplayGetFrameBuf(&now, SCE_DISPLAY_SETBUF_NEXTFRAME) >= 0 && now.base != fb)
+        {
+            sceDisplayWaitVblankStart();
+            sceDisplayWaitVblankStart();
+            sceKernelFreeMemBlock(fbBlock);
+            LOGF("DFUBOOT splash replaced by 0x%08x, freed, process_us=%llu\n", (unsigned int)now.base,
+                (unsigned long long)sceKernelGetProcessTimeWide());
+            return 0;
+        }
+    }
+    LOGF("DFUBOOT splash never replaced: 2 MiB of CDRAM kept\n");
+    return 0;
+}
+
 void _start() __attribute__((weak, alias("module_start")));
 int module_start(SceSize args, void *argp)
 {
@@ -218,6 +324,9 @@ int module_start(SceSize args, void *argp)
     if (exists(RELAUNCH_MARKER))
     {
         LOGF("DFUBOOT relaunch: no music\n");
+        SceUID splash = splash_show() ? sceKernelCreateThread("DFUBootSplash", splash_thread, 64, 0x2000, 0, SCE_KERNEL_CPU_MASK_USER_2, NULL) : -1;
+        if (splash >= 0)
+            sceKernelStartThread(splash, 0, NULL);
         return SCE_KERNEL_START_SUCCESS;
     }
     // Audio: highest user priority band, which must be pinned to one core (64-127)

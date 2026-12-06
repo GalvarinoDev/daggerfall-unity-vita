@@ -58,7 +58,6 @@ public class VitaRelaunch : MonoBehaviour
     float nextJourneyCheck;
 
     static string JourneyPath { get { return Path.Combine(DaggerfallUnityApplication.PersistentDataPath, "relaunch.journey"); } }
-    const float NoticeSeconds = 2.5f;     // the notice stays up at least this long (readable before the screen goes dark)
     static string ScreenPath { get { return Path.Combine(DaggerfallUnityApplication.PersistentDataPath, "relaunch.screen"); } }
     static string MarkerPath { get { return Path.Combine(DaggerfallUnityApplication.PersistentDataPath, "relaunch.marker"); } }
 
@@ -382,27 +381,16 @@ public class VitaRelaunch : MonoBehaviour
         Debug.LogFormat("VITARELAUNCH {0}: {1}, GC heap {2:F1} MB, at {3} in {4}", why, VitaMemory.FreeMem(), System.GC.GetTotalMemory(false) / 1048576f,
             GameManager.Instance.PlayerObject.transform.position, GameManager.Instance.PlayerGPS.CurrentLocation.Name);
         VitaLoadingWindow window = new VitaLoadingWindow(DaggerfallUI.UIManager, null);
+        window.EmptyBar = true;
         DaggerfallUI.UIManager.PushWindow(window);
         yield return null;
         yield return null;      // the window drawn before the save's long frames
-        // The loading window is copied for the next boot before this frame is shown, then the frame is cleared: what the player sees
-        // is black with a notice (the dark restart looked like the Vita switching off)
+        // The loading window is copied for the next boot (shown from process start) and stays up through the save: the restart looks
+        // like any other load, with a short black blink while the old process ends
         yield return new WaitForEndOfFrame();
         SaveScreen();
-        GL.Clear(true, true, Color.black);
-        window.ShowBlack();
-        DaggerfallMessageBox notice = new DaggerfallMessageBox(DaggerfallUI.UIManager, window);
-        notice.SetText(new string[] { TextManager.Instance.GetLocalizedText("vitaRelaunch1"), TextManager.Instance.GetLocalizedText("vitaRelaunch2") });
-        notice.ClickAnywhereToClose = false;
-        notice.AllowCancel = false;
-        DaggerfallUI.UIManager.PushWindow(notice);
-        float noticeFrom = Time.realtimeSinceStartup;
-        yield return null;
-        yield return null;      // the notice drawn before the save's long frames
         bool saved = false;
         yield return StartCoroutine(SaveLoadManager.Instance.VitaHiddenSave(SavePath, ok => saved = ok));
-        while (saved && Time.realtimeSinceStartup - noticeFrom < NoticeSeconds)
-            yield return null;
         if (saved)
         {
             try
@@ -430,8 +418,6 @@ public class VitaRelaunch : MonoBehaviour
         ForceNext = false;
         journeyStopped = false;
         Off = true;
-        if (DaggerfallUI.UIManager.TopWindow == notice)
-            notice.CloseWindow();
         if (DaggerfallUI.UIManager.TopWindow == window)
             window.CloseWindow();
         busy = false;

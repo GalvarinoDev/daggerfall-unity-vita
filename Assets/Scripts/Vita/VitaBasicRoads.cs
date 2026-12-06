@@ -1,10 +1,11 @@
 // Project:         Daggerfall Unity - PS Vita port
 // License:         MIT License (http://www.opensource.org/licenses/mit-license.php)
 //
-// BasicRoads mod (Hazelnut) built in: roads and dirt tracks painted onto the terrain (BasicRoads/BasicRoadsTexturing.cs).
-// settings.ini [Video] VitaBasicRoads = True turns it on (default off until it's measured on hardware). Read each time the game
-// scene loads, so the setup wizard's Options page applies it without a restart. Off = upstream's DefaultTerrainTexturing and
-// no path data loaded. Cost when on: 1 MB main (road + track maps, read from VitaMods/basicroads.pak), CPU only for terrain tiles a path crosses.
+// BasicRoads mod (Hazelnut) built in: paints roads and dirt tracks onto the terrain (BasicRoads/BasicRoadsTexturing.cs).
+// settings.ini [Video] VitaBasicRoads = True turns it on; it's off by default. The setting is read each time the game scene loads, so
+// the setup wizard's Options page applies it without a restart. When off, upstream's DefaultTerrainTexturing is used and no path data
+// is loaded. When on, it costs 1 MB of main memory (road and track maps from VitaMods/basicroads.pak) and CPU time only on terrain
+// tiles a path crosses.
 
 #if UNITY_PSP2 && VITA_MODS     // the mod's code (BasicRoads/) ships only in the VPK
 using UnityEngine;

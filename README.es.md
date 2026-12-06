@@ -14,15 +14,23 @@ Es una alfa, así que habrá errores. Haz copia de tus partidas antes de actuali
 
 ## Novedades
 
+### v.0.4.3-alpha
+
+- Arreglada la muerte justo después del reinicio que hace el juego para liberar memoria. La carga posterior corría sin pausa, así que podías ahogarte antes de que la ciudad terminara de construirse. Gracias a DownTriangle por el aviso.
+- En el reinicio por memoria se queda la pantalla de carga, salvo un parpadeo corto. Antes la pantalla se quedaba en negro unos 15 segundos.
+- La distancia del terreno está limitada a 1 en la Vita, porque los valores más altos agotaban la memoria con mods. Gracias a energy_underthesun por el informe del cuelgue.
+- El tema del título suena mientras carga el motor.
+- Nueva opción en el menú de pausa: un toque arriba en la cruceta puede abrir el auto mapa en lugar del mapa de viaje. Mantenerlo abre el otro.
+
+<details>
+<summary>Versiones anteriores</summary>
+
 ### v.0.4.2-alpha
 
 - Arreglado un cuelgue en las ciudades tras comprar mucho: la imagen se quedaba quieta pero la música seguía. Los menús dejaban atrás texturas pequeñas, y liberar más de mil a la vez colgaba la Vita. Gracias a DownTriangle por el aviso.
 - El estilo de HUD que eliges con Select se guarda entre sesiones.
 - El anillo de acciones tiene una opción Estado que abre el estado de tu personaje.
 - Solo funciona la versión de Steam de Daggerfall. Las versiones de GOG y de CD no.
-
-<details>
-<summary>Versiones anteriores</summary>
 
 ### v.0.4.1-alpha
 

@@ -1,10 +1,10 @@
 // Project:         Daggerfall Unity - PS Vita port
 // License:         MIT License (http://www.opensource.org/licenses/mit-license.php)
-// Boot music: the optional taiHEN plugin vita/bootmusic (*DFUV00001 in tai/config.txt) plays the title theme from process start,
-// through the ~60 s engine load. It fades out when UserData/bootmusic.stop appears, which Stop() creates when the first video or
+// Boot music: the native module vita/bootmusic (sce_module/dfusplash.suprx, loaded by the eboot itself) plays the title theme from
+// process start, through the ~60 s engine load. It fades out when UserData/bootmusic.stop appears, which Stop() creates when the first video or
 // the setup wizard starts. Upstream DFU is silent on the title menu after the intro, so the menu plays the title song here and the
 // next video (new game cinematic) stops it again, on a player of its own: the game scene's DaggerfallUI has no song player (its
-// SoundFont, so the extra player costs no extra bank. Without the plugin the flag file is harmless.
+// SoundFont, so the extra player costs no extra bank. Without the module the flag file is harmless.
 // RGB565, ~1 MB) on screen until Stop(). Unity keeps the last frame up during its blocking loads, but the startup scene does ~20 s
 // of setup before its first frame, which was black after Unity's own splash. So the empty VitaBoot
 // scene (build index 0) draws the art for a few frames first, then loads the startup scene.

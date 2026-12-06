@@ -7,8 +7,6 @@ vitaUseMagicItem,Use Magic Item
 vitaMap,Map
 vitaMapAbove,Travel
 vitaAutomap,Automap
-vitaRelaunch1,Freeing up memory.
-vitaRelaunch2,The screen goes dark for a few seconds.
 vitaLauncherOn,Launcher at next boot: On
 vitaLauncherOff,Launcher at next boot: Off
 vitaDungeonLight,Dungeon light: {0:F0}%
@@ -34,6 +32,7 @@ Fast"
 vitaGpuSpeed,CPU/GPU speed: {0}
 vitaLowPolyTreesOn,Low poly trees: On (next area)
 vitaLowPolyTreesOff,Low poly trees: Off
+vitaDpadUp,D-pad Up tap: {0}
 vitaQuickTime,Quick menu: {0}
 vitaQuickTimes,"Paused
 Real time

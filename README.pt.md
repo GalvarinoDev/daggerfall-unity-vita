@@ -14,15 +14,23 @@ O port roda no próprio player Unity do Vita, então nada é emulado. Passei o c
 
 ## Novidades
 
+### v.0.4.3-alpha
+
+- Corrigida a morte logo depois do reinício que o jogo faz para liberar memória. O carregamento seguinte rodava sem pausa, então você podia se afogar antes de a cidade terminar de ser construída. Obrigado ao DownTriangle pelo aviso.
+- No reinício por memória, a tela de carregamento continua aparecendo, tirando uma piscada curta. Antes a tela ficava preta por uns 15 segundos.
+- A distância do terreno fica limitada a 1 no Vita, porque valores maiores esgotavam a memória com mods. Obrigado ao energy_underthesun pelo relatório do travamento.
+- O tema da tela de título toca enquanto o motor carrega.
+- Nova opção no menu de pausa: um toque para cima no direcional pode abrir o mapa automático em vez do mapa de viagem. Segurar abre o outro.
+
+<details>
+<summary>Versões anteriores</summary>
+
 ### v.0.4.2-alpha
 
 - Corrigido um travamento nas cidades depois de muitas compras: a imagem parava, mas a música continuava. Os menus deixavam texturas pequenas para trás, e liberar mais de mil de uma vez travava o Vita. Obrigado ao DownTriangle pelo aviso.
 - O estilo de HUD que você escolhe com Select fica salvo entre as sessões.
 - O anel de ações tem uma opção Estado que abre o estado do seu personagem.
 - Só a versão da Steam de Daggerfall funciona. As versões da GOG e em CD não.
-
-<details>
-<summary>Versões anteriores</summary>
 
 ### v.0.4.1-alpha
 

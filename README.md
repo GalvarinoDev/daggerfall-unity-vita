@@ -12,15 +12,23 @@ This is an alpha, so expect bugs. Back up your saves before updating.
 
 ## Changelog
 
+### v.0.4.3-alpha
+
+- Fixed dying right after the game restarts itself to free memory. The load after the restart ran unpaused, so you could drown before the city finished building. Thanks to DownTriangle for the report.
+- During the memory restart the loading screen stays up, apart from a short blink. It used to go black for about 15 seconds.
+- Terrain Distance is capped at 1 on the Vita, because higher values ran out of memory with mods on. Thanks to energy_underthesun for the crash report.
+- The title theme plays while the engine loads.
+- New pause menu option: a tap of D-pad Up can open the Automap instead of the Travel Map. Holding it opens the other one.
+
+<details>
+<summary>Older versions</summary>
+
 ### v.0.4.2-alpha
 
 - Fixed a freeze in cities after a lot of shopping, where the picture stopped but the music kept playing. Menus left small textures behind, and clearing over a thousand at once hung the Vita. Thanks to DownTriangle for the report.
 - The HUD style you pick with Select is saved between sessions.
 - The action ring has a Status slice that opens your character status.
 - Only the Steam copy of Daggerfall works. The GOG and CD versions don't.
-
-<details>
-<summary>Older versions</summary>
 
 ### v.0.4.1-alpha
 
@@ -267,7 +275,7 @@ vita/build.sh && python3 vita/tools/pack_vpk.py
 
 Vita-only changes to upstream's files sit behind `#if UNITY_PSP2` with upstream's original lines kept beside them, so upstream merges stay readable. `vita/tools/guard_diff.py` helps keep them that way. Neither the mods' converted data nor their code is in this repository; they're only in the VPK releases. Before building, take `VITA_MODS`, `VITA_DRAGONRIDER` and `VITA_TRAVELOPTIONS` out of `Assets/csc.rsp`. I haven't tested a build without them yet.
 
-`vita/bootmusic` is an optional taiHEN plugin that plays the title theme during the engine load.
+`vita/bootmusic` builds the module that plays the title theme during the engine load and keeps the loading screen up through a memory restart. The game loads it from its own package, so no taiHEN plugin is needed.
 
 </details>
 

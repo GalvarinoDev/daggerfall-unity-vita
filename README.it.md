@@ -14,15 +14,23 @@ Il port gira sul player Unity della Vita stessa, quindi non viene emulato nulla.
 
 ## Novità
 
+### v.0.4.3-alpha
+
+- Risolta la morte subito dopo il riavvio che il gioco fa per liberare memoria. Il caricamento successivo andava senza pausa, quindi potevi annegare prima che la città fosse costruita. Grazie a DownTriangle per la segnalazione.
+- Durante il riavvio per la memoria resta la schermata di caricamento, a parte un breve sfarfallio. Prima lo schermo restava nero per circa 15 secondi.
+- La distanza del terreno è limitata a 1 sulla Vita, perché i valori più alti esaurivano la memoria con le mod. Grazie a energy_underthesun per la segnalazione del crash.
+- Il tema del titolo suona mentre il motore carica.
+- Nuova opzione nel menu di pausa: un tocco su sulla croce può aprire la mappa automatica invece della mappa di viaggio. Tenerla premuta apre l'altra.
+
+<details>
+<summary>Versioni precedenti</summary>
+
 ### v.0.4.2-alpha
 
 - Risolto un blocco nelle città dopo molti acquisti: l'immagine si fermava ma la musica continuava. I menu lasciavano indietro piccole texture, e liberarne più di mille in una volta bloccava la Vita. Grazie a DownTriangle per la segnalazione.
 - Lo stile dell'HUD che scegli con Select resta salvato tra una sessione e l'altra.
 - L'anello delle azioni ha una voce Stato che apre lo stato del personaggio.
 - Funziona solo la versione Steam di Daggerfall. Le versioni GOG e CD no.
-
-<details>
-<summary>Versioni precedenti</summary>
 
 ### v.0.4.1-alpha
 

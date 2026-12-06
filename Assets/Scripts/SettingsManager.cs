@@ -216,6 +216,7 @@ namespace DaggerfallWorkshop
         public int VitaFarThin { get; set; }        // nature billboards smaller than this many pixels are not drawn (0 = all)
         public int VitaQuickTime { get; set; }      // quick menu (hold L): 0 = paused, 1 = real time, 2 = slow motion
         public int VitaHudMode { get; set; }        // HUD style (hold Select): 0 = no HUD, 1 = classic, 2 = minimal (DaggerfallHUD)
+        public bool VitaDpadUpAutomap { get; set; } // D-pad Up: false = tap travel map, hold automap; true = the other way round
         public string VitaQuickSpell { get; set; }  // L tap spell: "<character name>|<spell name>"
         public string VitaHotkeys { get; set; }     // D-pad Left/Right tap/hold: "<character name>|<key 1>|..|<key 4>" (VitaQuickMenuWindow)
 #endif
@@ -375,6 +376,11 @@ namespace DaggerfallWorkshop
 
         // [Experimental]
         public int TerrainDistance { get; set; }
+#if UNITY_PSP2
+        // Larger values run out of memory with mods on: 4 died in a NULL memcpy building a terrain texture, and 2 left 52 MB less
+        // free main memory than 1 after a Daggerfall load. A settings.ini carried over from an older install or edited by hand is clamped too.
+        public const int VitaMaxTerrainDistance = 1;
+#endif
         public float TerrainHeightmapPixelError { get; set; }
         public bool SmallerDungeons { get; set; }
         public int AssetCacheThreshold { get; set; }
@@ -589,6 +595,7 @@ namespace DaggerfallWorkshop
             VitaQuickTime = int.TryParse(GetData(sectionVideo, "VitaQuickTime"), out vitaQuickTime) ? Mathf.Clamp(vitaQuickTime, 0, 2) : 0;
             int vitaHudMode;
             VitaHudMode = int.TryParse(GetData(sectionVideo, "VitaHudMode"), out vitaHudMode) ? Mathf.Clamp(vitaHudMode, 0, 2) : 0;
+            VitaDpadUpAutomap = GetData(sectionVideo, "VitaDpadUpAutomap") == "True";
             VitaQuickSpell = GetData(sectionVideo, "VitaQuickSpell") ?? "";
             VitaHotkeys = GetData(sectionVideo, "VitaHotkeys") ?? "";
 #if !VITA_MODS
@@ -740,7 +747,11 @@ namespace DaggerfallWorkshop
             StartCellY = GetInt(sectionStartup, "StartCellY", 2, 497);
             StartInDungeon = GetBool(sectionStartup, "StartInDungeon");
 
+#if UNITY_PSP2
+            TerrainDistance = GetInt(sectionExperimental, "TerrainDistance", 1, VitaMaxTerrainDistance);
+#else
             TerrainDistance = GetInt(sectionExperimental, "TerrainDistance", 1, 4);
+#endif
             TerrainHeightmapPixelError = GetFloat(sectionExperimental, "TerrainHeightmapPixelError", 1, 10);
             SmallerDungeons = GetBool(sectionExperimental, "SmallerDungeons");
             AssetCacheThreshold = GetInt(sectionExperimental, "AssetCacheThreshold", 0, 120);
@@ -848,6 +859,7 @@ namespace DaggerfallWorkshop
             SetInt(sectionVideo, "VitaFarThin", VitaFarThin);
             SetInt(sectionVideo, "VitaQuickTime", VitaQuickTime);
             SetInt(sectionVideo, "VitaHudMode", VitaHudMode);
+            SetBool(sectionVideo, "VitaDpadUpAutomap", VitaDpadUpAutomap);
             SetString(sectionVideo, "VitaQuickSpell", VitaQuickSpell ?? "");
             SetString(sectionVideo, "VitaHotkeys", VitaHotkeys ?? "");
 #endif

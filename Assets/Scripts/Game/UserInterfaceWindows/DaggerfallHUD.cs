@@ -432,12 +432,11 @@ namespace DaggerfallWorkshop.Game.UserInterfaceWindows
             else if (press == 2)
                 GameManager.Instance.WeaponManager.VitaToggleHand();
 
-            // D-pad Up: tap = travel map, hold = automap
+            // D-pad Up: tap = travel map, hold = automap (swapped by the pause menu's VitaDpadUpAutomap option)
             press = VitaTapHold(KeyCode.JoystickButton8);
-            if (press == 1)
-                DaggerfallUI.PostMessage(DaggerfallUIMessages.dfuiOpenTravelMapWindow);
-            else if (press == 2)
-                DaggerfallUI.PostMessage(DaggerfallUIMessages.dfuiOpenAutomap);
+            if (press > 0)
+                DaggerfallUI.PostMessage((press == 1) != DaggerfallUnity.Settings.VitaDpadUpAutomap
+                    ? DaggerfallUIMessages.dfuiOpenTravelMapWindow : DaggerfallUIMessages.dfuiOpenAutomap);
 
             // D-pad Left / Right: tap = hotkey 1 / 2, hold = hotkey 3 / 4 (set in the quick menu)
             press = VitaTapHold(KeyCode.JoystickButton11);

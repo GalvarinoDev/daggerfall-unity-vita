@@ -369,6 +369,17 @@ namespace DaggerfallWorkshop.Game.UserInterface
                 DaggerfallUnity.Settings.SaveSettings();
                 quickTime.textLabel.Text = QuickTimeText();
             });
+
+            // Vita: what a D-pad Up tap opens (a hold opens the other map)
+            ListBox.ListItem dpadUp;
+            dropdownList.AddItem(DpadUpText(), out dpadUp);
+            UpdateMaxWidth(dpadUp.textLabel.TextWidth);
+            clickHandlers.Add(() =>
+            {
+                DaggerfallUnity.Settings.VitaDpadUpAutomap = !DaggerfallUnity.Settings.VitaDpadUpAutomap;
+                DaggerfallUnity.Settings.SaveSettings();
+                dpadUp.textLabel.Text = DpadUpText();
+            });
 #endif
 
             foreach (var opt in DaggerfallUI.Instance.GetPauseOptionsDropdownItems())
@@ -430,6 +441,12 @@ namespace DaggerfallWorkshop.Game.UserInterface
         static string TorchReachText()
         {
             return string.Format(TextManager.Instance.GetLocalizedText("vitaTorchReach"), DaggerfallUnity.Settings.VitaTorchReach);
+        }
+
+        static string DpadUpText()
+        {
+            return string.Format(TextManager.Instance.GetLocalizedText("vitaDpadUp"),
+                TextManager.Instance.GetLocalizedText(DaggerfallUnity.Settings.VitaDpadUpAutomap ? "vitaAutomap" : "vitaMap"));
         }
 
         static string QuickTimeText()

@@ -14,15 +14,23 @@ Das ist eine Alpha, rechne also mit Fehlern. Sichere deine Spielstände vor jede
 
 ## Änderungen
 
+### v.0.4.3-alpha
+
+- Behoben: Direkt nach dem Neustart, mit dem das Spiel Speicher freigibt, konntest du sterben. Das Laden danach lief ohne Pause, sodass du ertrinken konntest, bevor die Stadt fertig aufgebaut war. Danke an DownTriangle für die Meldung.
+- Beim Speicher-Neustart bleibt der Ladebildschirm bis auf ein kurzes Flackern stehen. Vorher war der Bildschirm etwa 15 Sekunden schwarz.
+- Die Terrain-Entfernung ist auf der Vita auf 1 begrenzt, weil höhere Werte mit Mods den Speicher aufgebraucht haben. Danke an energy_underthesun für den Absturzbericht.
+- Das Titellied läuft, während die Engine lädt.
+- Neue Option im Pausenmenü: Antippen von Steuerkreuz oben kann die Automap statt der Reisekarte öffnen. Halten öffnet die andere.
+
+<details>
+<summary>Ältere Versionen</summary>
+
 ### v.0.4.2-alpha
 
 - Ein Einfrieren in Städten nach längerem Einkaufen ist behoben: Das Bild blieb stehen, die Musik lief weiter. Menüs ließen kleine Texturen zurück, und mehr als tausend auf einmal freizugeben hat die Vita aufgehängt. Danke an DownTriangle für die Meldung.
 - Der HUD-Stil, den du mit Select wählst, bleibt beim nächsten Start erhalten.
 - Der Aktionsring hat einen Eintrag Status, der deinen Charakterstatus öffnet.
 - Nur die Steam-Version von Daggerfall funktioniert, die GOG- und CD-Versionen nicht.
-
-<details>
-<summary>Ältere Versionen</summary>
 
 ### v.0.4.1-alpha
 

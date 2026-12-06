@@ -18,8 +18,16 @@ target_link_libraries(dfubootmusic
   SceIofilemgr_stub
   SceKernelThreadMgr_stub
   SceAudio_stub
+  SceDisplay_stub
   SceSysmem_stub
 )
 set_target_properties(dfubootmusic PROPERTIES LINK_FLAGS "-nostdlib")
 
 vita_create_self(dfubootmusic.suprx dfubootmusic CONFIG exports.yml UNSAFE)
+
+# Same code, loaded by the game itself from app0:sce_module (no taiHEN)
+add_executable(dfusplash main.c)
+target_compile_options(dfusplash PRIVATE -O2 -Wall -DDFU_SPLASH)
+target_link_libraries(dfusplash SceLibKernel_stub SceIofilemgr_stub SceKernelThreadMgr_stub SceAudio_stub SceDisplay_stub SceSysmem_stub)
+set_target_properties(dfusplash PROPERTIES LINK_FLAGS "-nostdlib")
+vita_create_self(dfusplash.suprx dfusplash CONFIG exports.yml UNSAFE)
