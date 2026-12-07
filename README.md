@@ -119,6 +119,14 @@ The original 1996 manual is included. Open it with the Manual button on the game
 
 The game keeps saves and settings in `ux0:data/DaggerfallUnity/UserData`.
 
+## New to Daggerfall?
+
+- The [Unofficial Daggerfall FAQ on UESP](https://en.uesp.net/wiki/Daggerfall:Unofficial_Daggerfall_FAQ) answers most questions about quests, character creation, skills and spells.
+- Shpan's [Complete Daggerfall Unity Settings and Beginner's Guide 2026](https://www.youtube.com/watch?v=rv5-9PAu_OU) is a video guide for new players. It covers the PC version, so some settings look different on the Vita or aren't there.
+- More help is on this project's [wiki](https://github.com/GalvarinoDev/daggerfall-unity-vita/wiki).
+
+[![The Complete Daggerfall Unity Settings and Beginner's Guide 2026](https://img.youtube.com/vi/rv5-9PAu_OU/hqdefault.jpg)](https://www.youtube.com/watch?v=rv5-9PAu_OU)
+
 ## Controls
 
 <p align="center"><img src="./.github/images/controls.png"></p>
