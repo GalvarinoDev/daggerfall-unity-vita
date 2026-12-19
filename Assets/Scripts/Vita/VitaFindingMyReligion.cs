@@ -22,33 +22,29 @@ public static class VitaFindingMyReligion
         if (!DaggerfallUnity.Settings.VitaFindingMyReligion)
             return;
         GuildManager.RegisterCustomGuild(FactionFile.GuildGroups.HolyOrder, typeof(TempleFMR));
-        Statue(new[] { 10, 11 }, "Mara, the Mother Goddess", "'Live soberly and peacefully.", "Honor your parents, and preserve the peace",
-            "and security of home and family.'");
-        Statue(new[] { 3, 4 }, "Arkay, Birth and Death God", "'Honor the earth, its creatures, and the spirits, living and dead.",
-            "Guard and tend the bounties of the mortal world, and do not", "profane the spirits of the dead.'");
-        Statue(new[] { 18, 19, 20, 21, 22 }, "Zenithar, God of Commerce", "'Work hard, and you will be rewarded.",
-            "Spend wisely, and you will be comfortable.", "Never steal, or you will be punished.'");
-        Statue(new[] { 5 }, "Stendarr, God of Mercy", "'Be kind and generous to the people of Tamriel.",
-            "Protect the weak, heal the sick, and give to the needy.'");
-        Statue(new[] { 13, 14, 15, 16, 17 }, "Kynareth, Goddess of Air", "'Use Nature's gifts wisely.", "Respect her power, and fear her fury.'");
-        Statue(new[] { 6, 7, 8 }, "Julianos, God of Logic", "'Know the truth. Observe the law.", "When in doubt, seek wisdom from the wise.'");
-        Statue(new[] { 9 }, "Dibella, Goddess of Beauty", "'Open your heart to the noble secrets of art and love.", "Treasure the gifts of friendship.",
-            "Seek joy and inspiration in the mysteries of love.'");
-        Statue(new[] { 2 }, "Akatosh, God of Time", "'Serve and obey your Emperor. Study the Covenants.", "Worship the Eight, do your duty, and heed the",
-            "commands of the saints and priests.'");
-        Statue(new[] { 12 }, "Talos, hero-god of Mankind", "'Be strong for war..", "Be bold against enemies and evil,", "and defend the people of Tamriel.'");
+        // Heading and plaque per deity from the string tables (vitaFmr<Deity>, vitaFmr<Deity>Plaque), so each language has its own
+        Statue(new[] { 10, 11 }, "Mara");
+        Statue(new[] { 3, 4 }, "Arkay");
+        Statue(new[] { 18, 19, 20, 21, 22 }, "Zenithar");
+        Statue(new[] { 5 }, "Stendarr");
+        Statue(new[] { 13, 14, 15, 16, 17 }, "Kynareth");
+        Statue(new[] { 6, 7, 8 }, "Julianos");
+        Statue(new[] { 9 }, "Dibella");
+        Statue(new[] { 2 }, "Akatosh");
+        Statue(new[] { 12 }, "Talos");
     }
 
     // The mod registers under its Mod object; there is none on the Vita and no other mod competes for these flats (PlayerActivate only
     // reads the provider when a second registration comes in)
-    static void Statue(int[] records, string deity, params string[] plaque)
+    static void Statue(int[] records, string deity)
     {
         PlayerActivate.CustomActivation show = hit =>
         {
-            DaggerfallUI.AddHUDText("You see a statue of " + deity, 5);
+            TextManager text = TextManager.Instance;
+            DaggerfallUI.AddHUDText(string.Format(text.GetLocalizedText("vitaFmrStatue"), text.GetLocalizedText("vitaFmr" + deity)), 5);
             DaggerfallUI.AddHUDText("", 5);
-            DaggerfallUI.AddHUDText("A plaque reads :", 5);
-            foreach (string line in plaque)
+            DaggerfallUI.AddHUDText(text.GetLocalizedText("vitaFmrPlaque"), 5);
+            foreach (string line in text.GetLocalizedText("vitaFmr" + deity + "Plaque").Split('\n'))
                 DaggerfallUI.AddHUDText(line, 5);
         };
         foreach (int record in records)
@@ -72,8 +68,7 @@ public static class VitaFindingMyReligion
         {
             var tokens = new List<TextFile.Token>(base.TokensWelcome());
             tokens.Add(newLine);
-            foreach (string line in new[] { "Please feel free to make use of the beds", "for your rest and comfort. Your well-being is",
-                "important to us. Before I let you go, read the", "your deity's mantra on the statue. Recite it", "every morning and before resting." })
+            foreach (string line in TextManager.Instance.GetLocalizedText("vitaFmrWelcome").Split('\n'))
             {
                 tokens.Add(TextFile.CreateTextToken(line));
                 tokens.Add(newLine);

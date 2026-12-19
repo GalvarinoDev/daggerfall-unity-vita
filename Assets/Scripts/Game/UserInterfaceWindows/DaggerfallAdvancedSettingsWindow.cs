@@ -99,6 +99,7 @@ namespace DaggerfallWorkshop.Game.UserInterfaceWindows
         Checkbox spellShadows;
         Checkbox bowDrawback;
         Checkbox toggleSneak;
+        Checkbox toggleRun;
         Checkbox alternateMusic;
 
         // Interface
@@ -154,6 +155,7 @@ namespace DaggerfallWorkshop.Game.UserInterfaceWindows
         HorizontalSlider vitaTextureLimit;
         HorizontalSlider vitaGpuMode;
         HorizontalSlider vitaFrameLimit;
+        Checkbox vitaTouchScreen;
 #endif
         HorizontalSlider guiFilterMode;
         HorizontalSlider videoFilterMode;
@@ -215,6 +217,9 @@ namespace DaggerfallWorkshop.Game.UserInterfaceWindows
             closeButton.BackgroundColor = closeButtonColor;
             closeButton.Outline.Enabled = true;
             closeButton.Label.Text = TextManager.Instance.GetLocalizedText("close", TextCollections.TextSettings);
+#if UNITY_PSP2
+            closeButton.VitaFitLabel(0.5f);
+#endif
             closeButton.OnMouseClick += CloseButton_OnMouseClick;
             closeButton.Hotkey = DaggerfallShortcut.GetBinding(DaggerfallShortcut.Buttons.GameSetupClose);
             NativePanel.Components.Add(closeButton);
@@ -268,6 +273,7 @@ namespace DaggerfallWorkshop.Game.UserInterfaceWindows
             weaponAttackThreshold = AddTextbox(leftPanel, "weaponAttackThreshold", DaggerfallUnity.Settings.WeaponAttackThreshold.ToString());
             bowDrawback = AddCheckbox(leftPanel, "bowDrawback", DaggerfallUnity.Settings.BowDrawback);
             toggleSneak = AddCheckbox(leftPanel, "toggleSneak", DaggerfallUnity.Settings.ToggleSneak);
+            toggleRun = AddCheckbox(leftPanel, "toggleRun", DaggerfallUnity.Settings.ToggleRun);
 
             y = 0;
 
@@ -330,6 +336,9 @@ namespace DaggerfallWorkshop.Game.UserInterfaceWindows
             geographicBackgrounds = AddCheckbox(rightPanel, "geographicBackgrounds", DaggerfallUnity.Settings.EnableGeographicBackgrounds);
             dungeonExitWagonPrompt = AddCheckbox(rightPanel, "dungeonExitWagonPrompt", DaggerfallUnity.Settings.DungeonExitWagonPrompt);
             travelMapLocationsOutline = AddCheckbox(rightPanel, "travelMapLocationsOutline", DaggerfallUnity.Settings.TravelMapLocationsOutline);
+#if UNITY_PSP2
+            vitaTouchScreen = AddCheckbox(rightPanel, "vitaTouchScreen", DaggerfallUnity.Settings.VitaTouchScreen);   // no room left under Controls
+#endif
         }
 
         private void Enhancements(Panel leftPanel, Panel rightPanel)
@@ -478,6 +487,10 @@ namespace DaggerfallWorkshop.Game.UserInterfaceWindows
                 DaggerfallUnity.Settings.WeaponAttackThreshold = Mathf.Clamp(weaponAttackThresholdValue, 0.001f, 1.0f);
             DaggerfallUnity.Settings.BowDrawback = bowDrawback.IsChecked;
             DaggerfallUnity.Settings.ToggleSneak = toggleSneak.IsChecked;
+            DaggerfallUnity.Settings.ToggleRun = toggleRun.IsChecked;
+#if UNITY_PSP2
+            DaggerfallUnity.Settings.VitaTouchScreen = vitaTouchScreen.IsChecked;
+#endif
 
             DaggerfallUnity.Settings.AlternateMusic = alternateMusic.IsChecked;
             DaggerfallUnity.Settings.SoundVolume = soundVolume.GetValue() / 100f;
@@ -755,6 +768,8 @@ namespace DaggerfallWorkshop.Game.UserInterfaceWindows
 
 #if UNITY_PSP2
         // Translated labels can be wider than the slots made for English: shrink any label that doesn't fit its slot
+        const float vitaColorBoxWidth = 40;     // as DaggerfallUI.AddColorPicker makes it
+
         static void VitaFit(TextLabel label, float width)
         {
             if (width > 0 && label.TextWidth > width)
@@ -844,9 +859,12 @@ namespace DaggerfallWorkshop.Game.UserInterfaceWindows
         {
             AddLabel(panel, key);
 #if UNITY_PSP2
-            VitaFit((TextLabel)panel.Components[panel.Components.Count - 1], panel.Size.x / 2 - 2);
-#endif
+            // Colour box at the right edge: more room for translated labels
+            VitaFit((TextLabel)panel.Components[panel.Components.Count - 1], panel.Size.x - vitaColorBoxWidth - 4);
+            Button colorPicker = DaggerfallUI.AddColorPicker(new Vector2(panel.Size.x - vitaColorBoxWidth, y), color, uiManager, this, panel);
+#else
             Button colorPicker = DaggerfallUI.AddColorPicker(new Vector2(panel.Size.x / 2, y), color, uiManager, this, panel);
+#endif
 
             y += itemSpacing;
             return colorPicker;
@@ -856,6 +874,10 @@ namespace DaggerfallWorkshop.Game.UserInterfaceWindows
         {
             Button button = DaggerfallUI.AddButton(new Vector2(panel.Size.x / 2, y), new Vector2(30, 8), panel);
             button.Label.Text = label;
+#if UNITY_PSP2
+            button.Position = new Vector2(panel.Size.x - button.Size.x, y);     // under the colour boxes
+            button.VitaFitLabel(1);
+#endif
             button.OnMouseClick += onMouseClickHandler;
             button.Outline.Enabled = true;
             button.BackgroundColor = new Color(0.0f, 0.5f, 0.0f, 0.4f);

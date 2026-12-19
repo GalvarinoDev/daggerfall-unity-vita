@@ -5,6 +5,8 @@
 // Vita/VitaBlockDataBaker.cs runs DFU's own BlocksFile.LoadBlock on the PC into StreamingAssets/VitaNative/blockdata.pak ("VBKD", VitaPack
 // layout, LZ4 by vita/tools/lz4pack.py): per classic record name (key = VitaPack.NameKey) the finished DFBlock, written by VitaFields.
 // Mod blocks (WorldDataReplacement) are read before LoadBlock as upstream. Miss: "VITANATIVE miss blockdata <name>", the record is parsed.
+// First choice: the plugin parses the player's BLOCKS.BSA record into the same bytes (vita/nativereaders/dfblockdata.c, every record
+// byte-compared with the bake by blockdatacheck.sh), so the pack only needs records the C does not make (none for vanilla data).
 #if UNITY_PSP2
 using System;
 using System.IO;
@@ -24,14 +26,33 @@ public static class VitaBlockData
         get { return Path.Combine(Path.Combine(Application.streamingAssetsPath, "VitaNative"), "blockdata.pak"); }
     }
 
-    /// <summary>The block as LoadBlock parses it; false if there is no pack (silent) or it isn't baked (logged).</summary>
-    public static unsafe bool Read(string name, ref DFBlock dfBlock)
+    /// <summary>The block as LoadBlock parses it, made from the player's BLOCKS.BSA by the plugin's C copy of the parse
+    /// (VitaTextureFiles.BlockData) or else from the pack; false if neither has it (logged when the pack is there).</summary>
+    public static unsafe bool Read(string name, int index, long position, int recordSize, ref DFBlock dfBlock)
     {
+        VitaMemory.LoadCollect();   // dungeon layouts read every block in one frame
+        IntPtr record;
+        int recordLength;
+        if (VitaTextureFiles.BlockData(name, index, position, recordSize, out record, out recordLength))
+        {
+            try
+            {
+                object made = Parse(new UnmanagedMemoryStream((byte*)record, recordLength), VitaPack.NameKey(name));
+                if (made != null)
+                {
+                    dfBlock = (DFBlock)made;
+                    return true;
+                }
+            }
+            finally
+            {
+                VitaTextureFiles.BlockDataFree();
+            }
+        }
         if (pack == null)
             pack = new VitaPack(PackPath, PackMagic);
         if (pack.Count == 0)
             return false;
-        VitaMemory.LoadCollect();   // dungeon layouts read every block in one frame
         uint key = VitaPack.NameKey(name);
         IntPtr memory = IntPtr.Zero, data;
         int length;

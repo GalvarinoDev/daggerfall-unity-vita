@@ -25,7 +25,7 @@ Shader "Daggerfall/Vita/TreeLeavesPalette" {
 		#include "VitaFill.cginc"
 
 		// Both faces lit (the mod's SpeedTree leaves flip the normal on back faces; abs(N.L) is that without VFACE, and also lights a
-		// face turned away from the sun: look-alike). Unity's Lambert lit the back of every card with ambient only (tree3: dark trees)
+		// face turned away from the sun: look-alike). Unity's Lambert lit the back of every card with ambient only (dark trees)
 		half4 LightingVitaLeaf (SurfaceOutput s, half3 lightDir, half atten)
 		{
 			half4 c;

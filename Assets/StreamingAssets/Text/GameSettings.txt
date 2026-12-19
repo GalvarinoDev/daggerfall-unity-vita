@@ -59,7 +59,9 @@ instantRepairsInfo,                                 Disables waiting for repairs
 bowDrawback,                                        Bows - draw and release
 bowDrawbackInfo,                                    Enables bow drawback while holding RH mouse; release to fire
 toggleSneak,                                        Toggle Sneak
-toggleSneakInfo,                                    Allows the Sneak action to be toggled rather than held
+toggleSneakInfo,                                    The Sneak key becomes a toggle instead of pressing it continuously to sneak
+toggleRun,                                          Toggle Run
+toggleRunInfo,                                      The Run key becomes a toggle between walking and running instead of pressing it continuously to run
 meleeAttackDetection,                               Hit Detection
 meleeAttackDetectionInfo,                           Complexity of melee attack targeting
 meleeAttackFriendlyProtection,                      Protect Friendlies and Neutrals
@@ -169,6 +171,8 @@ vitaGpuMode,                                        CPU/GPU Speed
 vitaGpuModeInfo,                                    Fast modes = more FPS and more battery use. No Wi-Fi: Wi-Fi may stay off after quitting (PS Vita)
 vitaFrameLimit,                                     Frame Rate
 vitaFrameLimitInfo,                                 30 FPS = even frame times and smoother motion but a lower top speed (PS Vita)
+vitaTouchScreen,                                    Touch Screen
+vitaTouchScreenInfo,                                Off: taps on the front screen do nothing and menus use the buttons (PS Vita)
 guiFilterMode,                                      GUI Filter
 guiFilterModeInfo,                                  Filter for HUD images
 videoFilterMode,                                    Video Filter

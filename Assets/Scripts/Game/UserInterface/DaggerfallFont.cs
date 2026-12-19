@@ -501,12 +501,19 @@ namespace DaggerfallWorkshop.Game.UserInterface
             return codes;
         }
 
+        // Cyrillic U+0410-U+044F (А-я), then Ё and ё: slots no code page letter uses, where vita/tools/lang_fonts.py draws them for the
+        // Russian VPK (vita/tools/cyrillic_glyphs.py SLOTS; keep the two in step). Other VPKs' fonts leave them empty.
+        static readonly byte[] vitaCyrillicCodes = { 155, 156, 157, 158, 159, 167, 169, 170, 171, 172, 174, 175, 180, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 211, 213, 216, 217, 218, 219, 220, 221, 222, 223, 224, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244 };
+
         static byte VitaGlyphCode(char c)
         {
             if (c < 127)
                 return (byte)c;
+            if (c >= '\u0410' && c <= '\u044f')
+                return vitaCyrillicCodes[c - '\u0410'];
             switch (c)
             {
+                case '\u0401': return 245; case '\u0451': return 246;
                 case 'Ç': return 128; case 'ü': return 129; case 'é': return 130; case 'â': return 131; case 'ä': return 132;
                 case 'à': return 133; case 'å': return 134; case 'ç': return 135; case 'ê': return 136; case 'ë': return 137;
                 case 'è': return 138; case 'ï': return 139; case 'î': return 140; case 'ì': return 141; case 'Ä': return 142;

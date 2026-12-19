@@ -515,10 +515,16 @@ namespace DaggerfallWorkshop.Game.UserInterfaceWindows
         static readonly Color vitaInfoTextColor = new Color32(230, 200, 80, 255);
         static readonly List<TextFile.Token> vitaLeft = new List<TextFile.Token>(), vitaRight = new List<TextFile.Token>();
 
+        static bool VitaWrapped(MultiFormatTextLabel label)
+        {
+            foreach (var l in label.TextLabels)
+                if (l.NumTextLines > 1)
+                    return true;
+            return false;
+        }
+
         void VitaSetWideInfo(TextFile.Token[] tokens)
         {
-            vitaLeft.Clear();
-            vitaRight.Clear();
             // Split into lines: text tokens between line breaks
             var lines = new List<List<TextFile.Token>>();
             var line = new List<TextFile.Token>();
@@ -535,20 +541,28 @@ namespace DaggerfallWorkshop.Game.UserInterfaceWindows
             }
             if (line.Count > 0)
                 lines.Add(line);
-            bool columns = lines.Count <= 4;
+            float w = vitaWideInfoRect.width, h = 0;
             var newLine = new TextFile.Token() { formatting = TextFile.Formatting.NewLine };
-            for (int i = 0; i < lines.Count; i++)
+            // A line too long for its column (heavy items' weight) would wrap mid-word: then lay out at full width instead
+            for (int pass = lines.Count <= 4 ? 0 : 1; pass < 2; pass++)
             {
-                var col = columns && (i & 1) == 1 ? vitaRight : vitaLeft;
-                if (col.Count > 0)
-                    col.Add(newLine);
-                col.AddRange(lines[i]);
+                bool columns = pass == 0;
+                vitaLeft.Clear();
+                vitaRight.Clear();
+                for (int i = 0; i < lines.Count; i++)
+                {
+                    var col = columns && (i & 1) == 1 ? vitaRight : vitaLeft;
+                    if (col.Count > 0)
+                        col.Add(newLine);
+                    col.AddRange(lines[i]);
+                }
+                itemInfoPanelLabel.MaxTextWidth = columns ? (int)w / 2 - 5 : (int)w - 6;
+                itemInfoPanelLabel.SetText(vitaLeft.ToArray());
+                vitaInfoRight.SetText(vitaRight.ToArray());
+                h = Mathf.Max(vitaWideInfoRect.height, Mathf.Max(itemInfoPanelLabel.Size.y, vitaInfoRight.Size.y) + 4);
+                if (!VitaWrapped(itemInfoPanelLabel) && !VitaWrapped(vitaInfoRight))
+                    break;
             }
-            float w = vitaWideInfoRect.width;
-            itemInfoPanelLabel.MaxTextWidth = columns ? (int)w / 2 - 5 : (int)w - 6;
-            itemInfoPanelLabel.SetText(vitaLeft.ToArray());
-            vitaInfoRight.SetText(vitaRight.ToArray());
-            float h = Mathf.Max(vitaWideInfoRect.height, Mathf.Max(itemInfoPanelLabel.Size.y, vitaInfoRight.Size.y) + 4);
             itemInfoPanel.Size = new Vector2(w, h);
             vitaInfoFill.Size = new Vector2(w - 1.5f, h - 1.5f);
             itemInfoPanel.Position = new Vector2(vitaWideInfoRect.x, vitaWideInfoRect.yMax - h);
@@ -1126,7 +1140,8 @@ namespace DaggerfallWorkshop.Game.UserInterfaceWindows
             }
             FilterMode filter = DaggerfallUI.Instance.GlobalFilterMode;
             foreach (Texture2D t in vitaTextures)
-                t.filterMode = filter;
+                if (t)      // the two large ones can have been freed (VitaHiImages.FreeClosed); the window's draw reloads the one it shows
+                    t.filterMode = filter;
             int i = 0;
             baseTexture = vitaTextures[i++]; goldTexture = vitaTextures[i++];
             weaponsAndArmorNotSelected = vitaTextures[i++]; magicItemsNotSelected = vitaTextures[i++];

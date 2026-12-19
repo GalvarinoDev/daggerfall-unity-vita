@@ -555,6 +555,13 @@ namespace DaggerfallWorkshop.Game.UserInterfaceWindows
 
             // Update spell name label
             spellNameLabel.Text = spellSettings.Name;
+#if UNITY_PSP2
+            // Long translated names ran into the spell points: shrink a little, then clip
+            float nameRoom = spellPointsLabel != null ? spellPointsLabelPos.x - spellNameLabelPos.x - 3 : 110;
+            spellNameLabel.TextScale = 1;
+            spellNameLabel.TextScale = Mathf.Clamp(nameRoom / Mathf.Max(1, spellNameLabel.TextWidth), 0.7f, 1);
+            spellNameLabel.RectRestrictedRenderArea = new Rect(spellNameLabelPos, new Vector2(nameRoom, 10));
+#endif
 
             // Update effect labels
             if (spellSettings.Effects != null && spellSettings.Effects.Length > 0)

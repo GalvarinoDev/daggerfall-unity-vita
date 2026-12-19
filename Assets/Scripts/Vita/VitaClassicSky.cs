@@ -6,6 +6,8 @@
 // ("VSKY", VitaPack layout, LZ4 by vita/tools/lz4pack.py): per day frame (sky << 8 | frame, frames 0-31) and night sky (NightFlag | n) the
 // 768-byte RGB palette, then each hemisphere as a 512x256 Alpha8 level with GetColor32's row order (bottom-up; rows from the image height up
 // unused). DaggerfallSky uploads them as they are and draws them through Daggerfall/Vita/UIPalette.
+// Day frames are read straight from ARENA2's SKY00-31.DAT (ReadDay): their records are the file's own bytes in another order, so the pack
+// only needs the night skies and keeps the day frames out of the download. A pack with day frames still works when a file can't be read.
 #if UNITY_PSP2
 using System.Collections.Generic;
 using System.IO;
@@ -27,6 +29,21 @@ public static class VitaClassicSky
     static readonly byte[] east = new byte[Width * Height], west = new byte[Width * Height];
     static readonly Color32[] colours = new Color32[256];
 
+#if !UNITY_EDITOR
+    [DllImport("__Internal")] static extern int sceIoOpen(string path, int flags, int mode);
+    [DllImport("__Internal")] static extern int sceIoClose(int fd);
+    [DllImport("__Internal")] static extern int sceIoPread(int fd, System.IntPtr buffer, int size, long offset);
+#else
+    static int sceIoOpen(string path, int flags, int mode) { return -1; }
+    static int sceIoClose(int fd) { return 0; }
+    static int sceIoPread(int fd, System.IntPtr buffer, int size, long offset) { return -1; }
+#endif
+    // SkyFile's layout: the frame's palette (768 RGB bytes after an 8-byte header, 776 per frame), then 64 index frames of 512x220 from
+    // 549120, east hemisphere = frames 0-31, west = 32-63
+    const int DayHeight = 220, FrameBytes = Width * DayHeight, ImageData = 549120;
+    static int dayFd = -1, daySky = -1;     // the SKY file of the current climate, open while its frames are in use (one fd)
+    static System.IntPtr dayBuffer;         // palette + both frames, native, for the session
+
     public static string PackPath
     {
         get { return Path.Combine(Path.Combine(Application.streamingAssetsPath, "VitaNative"), "skies.pak"); }
@@ -43,6 +60,14 @@ public static class VitaClassicSky
         palette = null;
         eastIndices = westIndices = null;
         height = 0;
+        if (key < NightFlag && ReadDay((int)(key >> 8), (int)(key & 0xff)))
+        {
+            palette = colours;
+            eastIndices = east;
+            westIndices = west;
+            height = DayHeight;
+            return true;
+        }
         if (pack == null)
             pack = new VitaPack(PackPath, PackMagic);
         if (pack.Count == 0)
@@ -77,6 +102,40 @@ public static class VitaClassicSky
             if (memory != System.IntPtr.Zero)
                 Marshal.FreeHGlobal(memory);
         }
+    }
+
+    // One day frame from SKY<sky>.DAT into the shared buffers, as the pack record holds it (rows bottom-up, rows from 220 up zero)
+    static bool ReadDay(int sky, int frame)
+    {
+        if (sky != daySky)
+        {
+            if (dayFd >= 0)
+                sceIoClose(dayFd);
+            daySky = sky;
+            string arena2 = DaggerfallWorkshop.DaggerfallUnity.Instance.Arena2Path;
+            dayFd = string.IsNullOrEmpty(arena2) ? -1 : sceIoOpen(Path.Combine(arena2, DaggerfallConnect.Arena2.SkyFile.IndexToFileName(sky)), 1, 0);
+            if (dayFd < 0 && missed.Add((uint)sky << 8))
+                Debug.LogFormat("VITANATIVE sky file {0} not readable ({1:x8}): baked frames if the pack has them", sky, dayFd);
+        }
+        if (dayFd < 0 || frame >= 32)
+            return false;
+        if (dayBuffer == System.IntPtr.Zero)
+            dayBuffer = Marshal.AllocHGlobal(768 + 2 * FrameBytes);
+        System.IntPtr frames = new System.IntPtr(dayBuffer.ToInt64() + 768);
+        if (sceIoPread(dayFd, dayBuffer, 768, 776 * frame + 8) != 768 ||
+            sceIoPread(dayFd, frames, FrameBytes, ImageData + (long)FrameBytes * frame) != FrameBytes ||
+            sceIoPread(dayFd, new System.IntPtr(frames.ToInt64() + FrameBytes), FrameBytes, ImageData + (long)FrameBytes * (32 + frame)) != FrameBytes)
+            return false;
+        for (int i = 0; i < 256; i++)
+            colours[i] = new Color32(Marshal.ReadByte(dayBuffer, i * 3), Marshal.ReadByte(dayBuffer, i * 3 + 1), Marshal.ReadByte(dayBuffer, i * 3 + 2), 255);
+        for (int y = 0; y < DayHeight; y++)
+        {
+            Marshal.Copy(new System.IntPtr(frames.ToInt64() + y * Width), east, (DayHeight - 1 - y) * Width, Width);
+            Marshal.Copy(new System.IntPtr(frames.ToInt64() + FrameBytes + y * Width), west, (DayHeight - 1 - y) * Width, Width);
+        }
+        System.Array.Clear(east, FrameBytes, Width * Height - FrameBytes);
+        System.Array.Clear(west, FrameBytes, Width * Height - FrameBytes);
+        return true;
     }
 
     /// <summary>Bake (editor): one record from source bitmaps (rows top-down, as SkyFile/ImgFile give them).</summary>

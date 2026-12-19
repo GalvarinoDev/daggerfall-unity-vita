@@ -31,6 +31,9 @@ namespace DaggerfallWorkshop.Game.UserInterfaceWindows
         const float moveUpstairsDownstairsSpeed = 500.0f; // left mouse on button upstairs/downstairs makes geometry move with this speed
         const float rotateSpeed = 150.0f; // left mouse on button rotate left/rotate right makes geometry rotate around the rotation pivot axis with this speed
         const float zoomSpeed = 50.0f; // zoom with this speed when keyboard hotkey is pressed        
+#if UNITY_PSP2
+        float vitaZoomHeld;     // seconds Cross or Triangle has been down
+#endif
         const float zoomSpeedMouseWheel = 2.0f; // mouse wheel inside main area of the automap window will zoom with this speed
         const float dragSpeed = 0.00345f; //= 0.002f; // hold left mouse button down and move mouse to move geometry with this speed
         const float dragRotateSpeed = 5.0f; // hold right mouse button down and move left/right to rotate geometry with this speed        
@@ -279,12 +282,9 @@ namespace DaggerfallWorkshop.Game.UserInterfaceWindows
             panelCaption.BackgroundTexture = nativeTextureCaption;
 
 #if UNITY_PSP2
-            int width = (int)(320 * (nativeTexture.width / 320f));
-            int height = (int)((200 - 29) * (nativeTexture.height / 200f));
-            Color32[] vitaFill = new Color32[width * height];
-            textureBackgroundAlternative1 = DaggerfallAutomapWindow.VitaSolidTexture(vitaFill, width, height, new Color(0.0f, 0.0f, 0.0f, 1.0f));
-            textureBackgroundAlternative2 = DaggerfallAutomapWindow.VitaSolidTexture(vitaFill, width, height, new Color(0.2f, 0.1f, 0.3f, 1.0f));
-            textureBackgroundAlternative3 = DaggerfallAutomapWindow.VitaSolidTexture(vitaFill, width, height, new Color(0.7f, 0.52f, 0.18f, 1.0f));
+            textureBackgroundAlternative1 = DaggerfallAutomapWindow.VitaSolidTexture(new Color(0.0f, 0.0f, 0.0f, 1.0f));
+            textureBackgroundAlternative2 = DaggerfallAutomapWindow.VitaSolidTexture(new Color(0.2f, 0.1f, 0.3f, 1.0f));
+            textureBackgroundAlternative3 = DaggerfallAutomapWindow.VitaSolidTexture(new Color(0.7f, 0.52f, 0.18f, 1.0f));
 #else
             // store background graphics from from background image            
             int width = (int)(320 * (nativeTexture.width / 320f));
@@ -732,10 +732,17 @@ namespace DaggerfallWorkshop.Game.UserInterfaceWindows
                 ActionZoom(zoomSpeed * Time.unscaledDeltaTime);
             }
 #if UNITY_PSP2
-            // Vita: R/L zoom in/out, the D-pad pans (VitaMenuNav leaves it alone here; only Circle closes)
-            if (Input.GetKey(KeyCode.JoystickButton5))
-                ActionZoom(-zoomSpeed * Time.unscaledDeltaTime);
+            // Vita: L/R rotate, holding Cross/Triangle zooms in/out, the D-pad pans (VitaMenuNav leaves it alone here; only Circle closes).
+            // Cross and Triangle also click, and double taps add notes and move the rotation axis: no zoom until held a moment
+            bool zoomIn = Input.GetKey(KeyCode.JoystickButton0), zoomOut = Input.GetKey(KeyCode.JoystickButton3);
+            vitaZoomHeld = zoomIn || zoomOut ? vitaZoomHeld + Time.unscaledDeltaTime : 0;
             if (Input.GetKey(KeyCode.JoystickButton4))
+                ActionRotateLeft();
+            if (Input.GetKey(KeyCode.JoystickButton5))
+                ActionRotateRight();
+            if (zoomIn && vitaZoomHeld > 0.2f)
+                ActionZoom(-zoomSpeed * Time.unscaledDeltaTime);
+            if (zoomOut && vitaZoomHeld > 0.2f)
                 ActionZoom(zoomSpeed * Time.unscaledDeltaTime);
             if (Input.GetKey(KeyCode.JoystickButton8))
                 ActionMoveForward();

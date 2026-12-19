@@ -2441,6 +2441,9 @@ namespace DaggerfallWorkshop.Game
         {
             if (data == null)
                 data = new SaveDataConversation();
+#if UNITY_PSP2
+            VitaSaveNames.Conversation(data);
+#endif
 
             dictQuestInfo = data.dictQuestInfo;
             if (dictQuestInfo == null)

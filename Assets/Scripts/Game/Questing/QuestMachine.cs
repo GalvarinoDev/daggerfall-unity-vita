@@ -125,7 +125,11 @@ namespace DaggerfallWorkshop.Game.Questing
         /// </summary>
         public static string QuestSourceFolder
         {
+#if UNITY_PSP2
+            get { return Path.Combine(VitaLanguage.Root, questSourceFolderName); }
+#else
             get { return Path.Combine(Application.streamingAssetsPath, questSourceFolderName); }
+#endif
         }
 
         /// <summary>
@@ -1009,10 +1013,23 @@ namespace DaggerfallWorkshop.Game.Questing
         /// <returns>True if person1 and person2 are considered the same.</returns>
         public bool IsNPCDataEqual(StaticNPC.NPCData person1, StaticNPC.NPCData person2)
         {
+#if UNITY_PSP2
+            // Saves from before the StaticNPC.SetRuntimeData fix hold building questors with buildingKey 0. The name seed is made from the
+            // real building key, so hash + map + seed still pin the same NPC: let a 0 on either side match, or those quests never pay out
+            if (person1.hash == person2.hash &&
+                person1.mapID == person2.mapID &&
+                person1.nameSeed == person2.nameSeed &&
+                (person1.buildingKey == person2.buildingKey ||
+#if VITA_PROBES
+                !StaticNPC.VitaQuestorFixOff &&
+#endif
+                (person1.buildingKey == 0 || person2.buildingKey == 0)))
+#else
             if (person1.hash == person2.hash &&
                 person1.mapID == person2.mapID &&
                 person1.nameSeed == person2.nameSeed &&
                 person1.buildingKey == person2.buildingKey)
+#endif
             {
                 return true;
             }
@@ -1711,8 +1728,13 @@ namespace DaggerfallWorkshop.Game.Questing
             if (lines == null)
             {
                 // Get path to localized quest file and check it exists
+#if UNITY_PSP2
+                string path = Path.Combine(VitaLanguage.Root, textFolderName, questsFolderName, filename);
+                if (!File.Exists(path))
+#else
                 string path = Path.Combine(Application.streamingAssetsPath, textFolderName, questsFolderName, filename);
                 if (!File.Exists(path))
+#endif
                     return false;
 
                 // Attempt to load file from StreamingAssets/Text/Quests

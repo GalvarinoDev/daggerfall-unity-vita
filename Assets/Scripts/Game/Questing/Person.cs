@@ -620,7 +620,11 @@ namespace DaggerfallWorkshop.Game.Questing
             {
                 // Set a name seed if not configured
                 if (nameSeed == -1)
+#if UNITY_PSP2
+                    nameSeed = VitaClock.Now.Millisecond;
+#else
                     nameSeed = DateTime.Now.Millisecond;
+#endif
 
                 // Generate a random name based on gender and race name bank
                 DFRandom.srand(nameSeed);

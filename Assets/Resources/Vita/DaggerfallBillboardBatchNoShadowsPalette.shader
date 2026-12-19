@@ -87,7 +87,7 @@ Shader "Daggerfall/Vita/BillboardBatchNoShadowsPalette" {
 			half3 emission = albedo.rgb * tex2D(_EmissionMap, IN.uv_MainTex).a * _EmissionColor; // Alpha8 mask of the glowing frames (TextureReader.TryPackAtlasOnCpu)
 			o.Albedo = albedo.rgb - emission; // Emission cancels out other lights
 			o.Emission = emission;
-			o.Emission += o.Albedo * IN.vitaFill;   // after the emission (amb2 had it before: no ambient on trees)
+			o.Emission += o.Albedo * IN.vitaFill;   // after the emission (before it, trees got no ambient)
 			o.Alpha = albedo.a;
 		}
 		ENDCG

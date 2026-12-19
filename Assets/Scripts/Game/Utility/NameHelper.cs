@@ -382,7 +382,11 @@ namespace DaggerfallWorkshop.Game.Utility
                 string nameGenText = nameGenAsset.text;
 
                 // Look for a replacement NameGen file from StreamingAssets/Text
+#if UNITY_PSP2
+                string streamingPath = Path.Combine(VitaLanguage.Root, textString, nameGenFilename + txtExt);
+#else
                 string streamingPath = Path.Combine(Application.streamingAssetsPath, textString, nameGenFilename + txtExt);
+#endif
                 if (File.Exists(streamingPath))
                     nameGenText = File.ReadAllText(streamingPath);
 
@@ -400,8 +404,8 @@ namespace DaggerfallWorkshop.Game.Utility
         // the first city load. A replacement in StreamingAssets/Text still goes through the JSON. False = use the JSON
         bool VitaLoadBakedNameGen()
         {
-            string bakedPath = Path.Combine(Path.Combine(Application.streamingAssetsPath, "VitaNative"), "namegen.bin");
-            if (File.Exists(Path.Combine(Path.Combine(Application.streamingAssetsPath, textString), nameGenFilename + txtExt)) || !File.Exists(bakedPath))
+            string bakedPath = Path.Combine(Path.Combine(VitaLanguage.Root, "VitaNative"), "namegen.bin");
+            if (File.Exists(Path.Combine(Path.Combine(VitaLanguage.Root, textString), nameGenFilename + txtExt)) || !File.Exists(bakedPath))
                 return false;
             try
             {

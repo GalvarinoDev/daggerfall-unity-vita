@@ -31,6 +31,9 @@ namespace DaggerfallWorkshop.Game.UserInterfaceWindows
         const float rotateCameraSpeed = 50.0f; // right mouse on button rotate left/rotate right makes camera rotate around itself with this speed
         const float rotateCameraOnCameraYZplaneAroundObjectSpeedInView3D = 50.0f; // rotate camera on camera YZ-plane around object with this speed when keyboard hotkey is pressed
         const float zoomSpeed = 3.0f; // zoom with this speed when keyboard hotkey is pressed
+#if UNITY_PSP2
+        float vitaZoomHeld;     // seconds Cross or Triangle has been down
+#endif
         const float zoomSpeedMouseWheel = 0.06f; // mouse wheel inside main area of the automap window will zoom with this speed
         const float dragSpeedInView3D = 0.002f; // hold left mouse button down and move mouse to move geometry with this speed) - in 3D view mode
         const float dragSpeedInTopView = 0.0002f; // hold left mouse button down and move mouse to move geometry with this speed) - in top view mode (2D view mode)
@@ -304,13 +307,11 @@ namespace DaggerfallWorkshop.Game.UserInterfaceWindows
             nativeTextureGrid2D.Apply(false, false);
 
 #if UNITY_PSP2
-            // Upstream read the background back (GetPixels, used only for its length) and kept three full-size Color[] fills: ~3.5 MB of
-            width = (int)(320 * (nativeTexture.width / 320f));
-            height = (int)((200 - 29) * (nativeTexture.height / 200f));
-            Color32[] vitaFill = new Color32[width * height];
-            textureBackgroundAlternative1 = VitaSolidTexture(vitaFill, width, height, new Color(0.0f, 0.0f, 0.0f, 1.0f));
-            textureBackgroundAlternative2 = VitaSolidTexture(vitaFill, width, height, new Color(0.2f, 0.1f, 0.3f, 1.0f));
-            textureBackgroundAlternative3 = VitaSolidTexture(vitaFill, width, height, new Color(0.3f, 0.1f, 0.2f, 1.0f));
+            // One pixel of each colour, stretched by the panel: upstream's fills are as large as the background picture (5 MB of video memory per
+            // window with a translation's high-resolution one) and it kept their colour arrays
+            textureBackgroundAlternative1 = VitaSolidTexture(new Color(0.0f, 0.0f, 0.0f, 1.0f));
+            textureBackgroundAlternative2 = VitaSolidTexture(new Color(0.2f, 0.1f, 0.3f, 1.0f));
+            textureBackgroundAlternative3 = VitaSolidTexture(new Color(0.3f, 0.1f, 0.2f, 1.0f));
 #else
             // store background graphics from from background image            
             width = (int)(320 * (nativeTexture.width / 320f));
@@ -887,10 +888,17 @@ namespace DaggerfallWorkshop.Game.UserInterfaceWindows
                 ActionZoomOut(zoomSpeed * Time.unscaledDeltaTime);
             }
 #if UNITY_PSP2
-            // Vita: R/L zoom in/out, the D-pad pans (VitaMenuNav leaves it alone here; only Circle closes)
-            if (Input.GetKey(KeyCode.JoystickButton5))
-                ActionZoomIn(zoomSpeed * Time.unscaledDeltaTime);
+            // Vita: L/R rotate, holding Cross/Triangle zooms in/out, the D-pad pans (VitaMenuNav leaves it alone here; only Circle closes).
+            // Cross and Triangle also click, and double taps add notes and move the rotation axis: no zoom until held a moment
+            bool zoomIn = Input.GetKey(KeyCode.JoystickButton0), zoomOut = Input.GetKey(KeyCode.JoystickButton3);
+            vitaZoomHeld = zoomIn || zoomOut ? vitaZoomHeld + Time.unscaledDeltaTime : 0;
             if (Input.GetKey(KeyCode.JoystickButton4))
+                ActionRotateLeft();
+            if (Input.GetKey(KeyCode.JoystickButton5))
+                ActionRotateRight();
+            if (zoomIn && vitaZoomHeld > 0.2f)
+                ActionZoomIn(zoomSpeed * Time.unscaledDeltaTime);
+            if (zoomOut && vitaZoomHeld > 0.2f)
                 ActionZoomOut(zoomSpeed * Time.unscaledDeltaTime);
             if (Input.GetKey(KeyCode.JoystickButton8))
                 ActionMoveForward();
@@ -1329,14 +1337,10 @@ namespace DaggerfallWorkshop.Game.UserInterfaceWindows
         /// updates the automap view - signals Automap class to update and renders the automap level geometry afterwards into the automap render panel
         /// </summary>
 #if UNITY_PSP2
-        internal static Texture2D VitaSolidTexture(Color32[] fill, int width, int height, Color colour)
+        internal static Texture2D VitaSolidTexture(Color colour)
         {
-            Color32 c = colour;
-            for (int i = 0; i < fill.Length; i++)
-                fill[i] = c;
-            Texture2D texture = new Texture2D(width, height, TextureFormat.ARGB32, false);
-            texture.SetPixels32(fill);
-            texture.filterMode = DaggerfallUI.Instance.GlobalFilterMode;
+            Texture2D texture = new Texture2D(1, 1, TextureFormat.ARGB32, false);
+            texture.SetPixel(0, 0, colour);
             texture.Apply(false, true);
             return texture;
         }

@@ -71,6 +71,9 @@ namespace DaggerfallWorkshop
         const string settingsIniName = "settings.ini";
         const string settingsBakExt = ".bak";
         const string settingsDistIniName = "settings-{0}.ini";
+        const string controllerActionKeyNamesIniName = "ControllerActionKeyNames.ini";
+        const string controllerActionKeyNamesIniXBoxName = "ControllerActionKeyNames - XBox.ini";
+        const string controllerActionKeyNamesIniDS4Name = "ControllerActionKeyNames - DualShock 4.ini";
 
         const string sectionDaggerfall = "Daggerfall";
         const string sectionVideo = "Video";
@@ -161,7 +164,8 @@ namespace DaggerfallWorkshop
         public bool UseMipMapsInRetroMode { get; set; }
         public int RetroModeAspectCorrection { get; set; }
         public int PalettizationLUTShift { get; set; }
-        public bool VSync { get; set; }
+        public bool VSync { get { return VSyncRate >= 1; } }
+        public int VSyncRate { get; set; }
         public int TargetFrameRate { get; set; }
         public bool Fullscreen { get; set; }
         public bool ExclusiveFullscreen { get; set; }
@@ -196,6 +200,7 @@ namespace DaggerfallWorkshop
         public bool VitaWorldOfDaggerfall { get; set; }
         public bool VitaWodTerrain { get; set; }
         public bool VitaSnowlessSwampJungle { get; set; }
+        public bool VitaDungeonVariety { get; set; }
         public bool VitaWorldOfDaggerfallBiomes { get; set; }
         public bool VitaDistantTerrain { get; set; }
         public bool VitaDistantTerrainReference { get; set; }
@@ -215,8 +220,9 @@ namespace DaggerfallWorkshop
         public int VitaTorchReach { get; set; }     // the player torch's range in metres (6 = stock)
         public int VitaFarThin { get; set; }        // nature billboards smaller than this many pixels are not drawn (0 = all)
         public int VitaQuickTime { get; set; }      // quick menu (hold L): 0 = paused, 1 = real time, 2 = slow motion
-        public int VitaHudMode { get; set; }        // HUD style (hold Select): 0 = no HUD, 1 = classic, 2 = minimal (DaggerfallHUD)
-        public bool VitaDpadUpAutomap { get; set; } // D-pad Up: false = tap travel map, hold automap; true = the other way round
+        public int VitaHudMode { get; set; }        // HUD style (hold Select): 0 = no HUD, 1 = classic, 2 = minimal (default; DaggerfallHUD)
+        public bool VitaDpadUpAutomap { get; set; } // D-pad Up: true = tap automap, hold travel map (default since 0.5.0); false = the other way round
+        public bool VitaTouchScreen { get; set; } // Front touch screen: false = taps do nothing (InputManager), menus use the buttons
         public string VitaQuickSpell { get; set; }  // L tap spell: "<character name>|<spell name>"
         public string VitaHotkeys { get; set; }     // D-pad Left/Right tap/hold: "<character name>|<key 1>|..|<key 4>" (VitaQuickMenuWindow)
 #endif
@@ -346,6 +352,7 @@ namespace DaggerfallWorkshop
         //public float WeaponSensitivity { get; set; }
         public bool MovementAcceleration { get; set; }
         public bool ToggleSneak { get; set; }
+        public bool ToggleRun { get; set; }
         public int WeaponSwingMode { get; set; }
         public int CameraRecoilStrength { get; set; }
         public float MusicVolume { get; set; }
@@ -404,6 +411,9 @@ namespace DaggerfallWorkshop
         public bool GuildQuestListBox { get; set; }
         public bool BowLeftHandWithSwitching { get; set; }
         public int LoiterLimitInHours { get; set; }
+
+        // Controller action key names
+        public static Dictionary<String, String> ControllerActionKeyNames = new Dictionary<String, String>();
 
         #endregion
 
@@ -481,13 +491,18 @@ namespace DaggerfallWorkshop
                 ResolutionHeight = 544;
             }
 #endif
-#endif
+            // Vita: modes 3-7 render larger than the screen and present through a 4K texture, so only off, 320x200 and 640x400
             RetroRenderingMode = GetInt(sectionVideo, "RetroRenderingMode", 0, 2);
+#else
+            RetroRenderingMode = GetInt(sectionVideo, "RetroRenderingMode", 0, 7);
+#endif
             PostProcessingInRetroMode = GetInt(sectionVideo, "PostProcessingInRetroMode");
             UseMipMapsInRetroMode = GetBool(sectionVideo, "UseMipMapsInRetroMode");
             RetroModeAspectCorrection = GetInt(sectionVideo, "RetroModeAspectCorrection", 0, 2);
             PalettizationLUTShift = GetInt(sectionVideo, "PalettizationLUTShift");
-            VSync = GetBool(sectionVideo, "VSync");
+            bool VSyncTemp = GetBool(sectionVideo, "VSync");
+            VSyncRate = GetInt(sectionVideo, "VSyncRate");
+            if (VSyncTemp && VSyncRate == 0) VSyncRate = 1; //Case VSyncRate not present into Settings.ini
             TargetFrameRate = GetInt(sectionVideo, "TargetFrameRate", 0, 300);
             Fullscreen = GetBool(sectionVideo, "Fullscreen");
             ExclusiveFullscreen = GetBool(sectionVideo, "ExclusiveFullscreen");
@@ -564,6 +579,8 @@ namespace DaggerfallWorkshop
             VitaWodTerrain = GetData(sectionVideo, "VitaWodTerrain") == "True";
             // Vita: SphincterVision Snowless Swamp and Jungle (snowless.pak, VitaWorldTextures); off unless "True"
             VitaSnowlessSwampJungle = GetData(sectionVideo, "VitaSnowlessSwampJungle") == "True";
+            // Vita: Daggerfall Dungeon Variety (VitaDungeonVariety.cs); off unless "True"
+            VitaDungeonVariety = GetData(sectionVideo, "VitaDungeonVariety") == "True";
             VitaWorldOfDaggerfallBiomes = GetData(sectionVideo, "VitaWorldOfDaggerfallBiomes") != "False";
             // Vita: Distant Terrain mod (VitaDistantTerrain.cs); off unless "True"
             VitaDistantTerrain = GetData(sectionVideo, "VitaDistantTerrain") == "True";
@@ -594,8 +611,10 @@ namespace DaggerfallWorkshop
             int vitaQuickTime;
             VitaQuickTime = int.TryParse(GetData(sectionVideo, "VitaQuickTime"), out vitaQuickTime) ? Mathf.Clamp(vitaQuickTime, 0, 2) : 0;
             int vitaHudMode;
-            VitaHudMode = int.TryParse(GetData(sectionVideo, "VitaHudMode"), out vitaHudMode) ? Mathf.Clamp(vitaHudMode, 0, 2) : 0;
-            VitaDpadUpAutomap = GetData(sectionVideo, "VitaDpadUpAutomap") == "True";
+            VitaHudMode = int.TryParse(GetData(sectionVideo, "VitaHudMode"), out vitaHudMode) ? Mathf.Clamp(vitaHudMode, 0, 2) : 2;
+            // Saved as VitaDpadUpTravelMap since the default became the automap: the old key held everyone's old default
+            VitaDpadUpAutomap = GetData(sectionVideo, "VitaDpadUpTravelMap") != "True";
+            VitaTouchScreen = GetData(sectionVideo, "VitaTouchScreen") != "False";
             VitaQuickSpell = GetData(sectionVideo, "VitaQuickSpell") ?? "";
             VitaHotkeys = GetData(sectionVideo, "VitaHotkeys") ?? "";
 #if !VITA_MODS
@@ -603,7 +622,7 @@ namespace DaggerfallWorkshop
             VitaLowPolyTrees = VitaDynamicSkies = VitaBasicRoads = VitaLoadScreenArt = VitaWindmills = VitaDragonRider = VitaTravelOptions = false;
             VitaWorldOfDaggerfall = VitaWodTerrain = VitaSnowlessSwampJungle = VitaWorldOfDaggerfallBiomes = VitaDistantTerrain = VitaDistantTerrainReference = false;
             VitaBeautifulCities = VitaBeautifulVillages = VitaFindingMyReligion = VitaFixedDesertArchitecture = VitaFixedDungeonExteriors = false;
-            VitaRedguards = VitaExpandedTextures = VitaRmbResourcePack = VitaDiep = VitaNewPaintings = VitaHarvestableCrops = false;
+            VitaDungeonVariety = VitaRedguards = VitaExpandedTextures = VitaRmbResourcePack = VitaDiep = VitaNewPaintings = VitaHarvestableCrops = false;
 #endif
 #endif
             DungeonLightShadows = GetBool(sectionVideo, "DungeonLightShadows");
@@ -717,6 +736,7 @@ namespace DaggerfallWorkshop
             JoystickDeadzone = GetFloat(sectionControls, "JoystickDeadzone", 0.001f, 1.0f);
             EnableController = GetBool(sectionControls, "EnableController");
             ToggleSneak = GetBool(sectionControls, "ToggleSneak");
+            ToggleRun = GetBool(sectionControls, "ToggleRun");
             HeadBobbing = GetBool(sectionControls, "HeadBobbing");
             Handedness = GetInt(sectionControls, "Handedness", 0, 3);
             WeaponAttackThreshold = GetFloat(sectionControls, "WeaponAttackThreshold", 0.001f, 1.0f);
@@ -774,6 +794,10 @@ namespace DaggerfallWorkshop
             GuildQuestListBox = GetBool(sectionEnhancements, "GuildQuestListBox");
             BowLeftHandWithSwitching = GetBool(sectionEnhancements, "BowLeftHandWithSwitching");
             LoiterLimitInHours = GetInt(sectionEnhancements, "LoiterLimitInHours");
+
+            // Load action key names for controllers
+            LoadControllerActionKeyNames();
+
         }
 
         /// <summary>
@@ -804,6 +828,7 @@ namespace DaggerfallWorkshop
             SetInt(sectionVideo, "RetroModeAspectCorrection", RetroModeAspectCorrection);
             SetInt(sectionVideo, "PalettizationLUTShift", PalettizationLUTShift);
             SetBool(sectionVideo, "VSync", VSync);
+            SetInt(sectionVideo, "VSyncRate", VSyncRate);
             SetInt(sectionVideo, "TargetFrameRate", TargetFrameRate);
             SetBool(sectionVideo, "Fullscreen", Fullscreen);
             SetBool(sectionVideo, "ExclusiveFullscreen", ExclusiveFullscreen);
@@ -839,6 +864,7 @@ namespace DaggerfallWorkshop
             SetBool(sectionVideo, "VitaWorldOfDaggerfall", VitaWorldOfDaggerfall);
             SetBool(sectionVideo, "VitaWodTerrain", VitaWodTerrain);
             SetBool(sectionVideo, "VitaSnowlessSwampJungle", VitaSnowlessSwampJungle);
+            SetBool(sectionVideo, "VitaDungeonVariety", VitaDungeonVariety);
             SetBool(sectionVideo, "VitaWorldOfDaggerfallBiomes", VitaWorldOfDaggerfallBiomes);
             SetBool(sectionVideo, "VitaDistantTerrain", VitaDistantTerrain);
             SetBool(sectionVideo, "VitaDistantTerrainReference", VitaDistantTerrainReference);
@@ -859,7 +885,8 @@ namespace DaggerfallWorkshop
             SetInt(sectionVideo, "VitaFarThin", VitaFarThin);
             SetInt(sectionVideo, "VitaQuickTime", VitaQuickTime);
             SetInt(sectionVideo, "VitaHudMode", VitaHudMode);
-            SetBool(sectionVideo, "VitaDpadUpAutomap", VitaDpadUpAutomap);
+            SetBool(sectionVideo, "VitaDpadUpTravelMap", !VitaDpadUpAutomap);
+            SetBool(sectionVideo, "VitaTouchScreen", VitaTouchScreen);
             SetString(sectionVideo, "VitaQuickSpell", VitaQuickSpell ?? "");
             SetString(sectionVideo, "VitaHotkeys", VitaHotkeys ?? "");
 #endif
@@ -974,6 +1001,7 @@ namespace DaggerfallWorkshop
             SetFloat(sectionControls, "JoystickDeadzone", JoystickDeadzone);
             SetBool(sectionControls, "EnableController", EnableController);
             SetBool(sectionControls, "ToggleSneak", ToggleSneak);
+            SetBool(sectionControls, "ToggleRun", ToggleRun);
             SetBool(sectionControls, "HeadBobbing", HeadBobbing);
             SetInt(sectionControls, "Handedness", Handedness);
             SetFloat(sectionControls, "WeaponAttackThreshold", WeaponAttackThreshold);
@@ -1145,6 +1173,48 @@ namespace DaggerfallWorkshop
                     Debug.LogFormat("Failed to write {0}", name);
                 }
             }
+        }
+
+        void CreateDefaultActionKeyNamesFile(string userIniPath, string iniName)
+        {
+            // Load the ini file put into Resources folder at build time.
+            TextAsset asset = Resources.Load<TextAsset>(iniName);
+
+            // Convert to string with UTF8 encoding and create file with UTF8 encoding.
+            // Needed to keep non-ASCII characters used by other languages than English.
+            string iniText = System.Text.Encoding.UTF8.GetString(asset.bytes);
+            File.WriteAllText(userIniPath, iniText, System.Text.Encoding.UTF8);
+
+            Debug.LogFormat("Creating new '{0}' at path '{1}'", iniName, PersistentDataPath);
+        }
+
+        void LoadControllerActionKeyNames()
+        {
+            // Must have ControllerActionKeyNames.ini in persistent data path
+            string controllerIniPath = Path.Combine(PersistentDataPath, controllerActionKeyNamesIniName);
+            if (!File.Exists(controllerIniPath))
+                CreateDefaultActionKeyNamesFile(controllerIniPath, controllerActionKeyNamesIniName);
+
+            // Load controller key names from ini file
+            IniData controllerIniData;
+            controllerIniData = iniParser.ReadFile(controllerIniPath);
+
+            // Store controller key names into dictionary
+            ControllerActionKeyNames = controllerIniData.Global.ToDictionary(kd => kd.KeyName, kd => kd.Value);
+
+            // Log ini path in use
+            Debug.LogFormat("Using '{0}' at path '{1}'", controllerActionKeyNamesIniName, controllerIniPath);
+
+            // Check if both ini file examples are present in the persistent data path.
+            // If not, extract them from the Resources folder and create them in the persistent data path.
+
+            controllerIniPath = Path.Combine(PersistentDataPath, controllerActionKeyNamesIniXBoxName);
+            if (!File.Exists(controllerIniPath))
+                CreateDefaultActionKeyNamesFile(controllerIniPath, controllerActionKeyNamesIniXBoxName);
+
+            controllerIniPath = Path.Combine(PersistentDataPath, controllerActionKeyNamesIniDS4Name);
+            if (!File.Exists(controllerIniPath))
+                CreateDefaultActionKeyNamesFile(controllerIniPath, controllerActionKeyNamesIniDS4Name);
         }
 
         string GetData(string sectionName, string valueName)

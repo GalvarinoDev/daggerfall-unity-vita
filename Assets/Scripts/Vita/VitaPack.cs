@@ -19,6 +19,7 @@ public sealed class VitaPack
 #if !UNITY_EDITOR
     [DllImport("__Internal")] static extern int sceIoOpen(string path, int flags, int mode);
     [DllImport("__Internal")] static extern int sceIoPread(int fd, System.IntPtr buffer, int size, long offset);
+    [DllImport("__Internal")] static extern int sceIoClose(int fd);
 #endif
 
     readonly string path;
@@ -29,7 +30,7 @@ public sealed class VitaPack
         public int offset, stored, raw;
     }
     readonly Dictionary<uint, Entry> index = new Dictionary<uint, Entry>();   // key -> offset, stored length, raw length
-    readonly int fd = -1;                                                      // app0: (not invalidated by suspend), one for the session
+    int fd = -1;                                                      // app0: (not invalidated by suspend), one for the session
     readonly bool lz4;
 
     /// <summary>Reads the index of the pack at path; an empty pack (Count 0) if it's missing or not a pack with this magic.</summary>
@@ -53,7 +54,7 @@ public sealed class VitaPack
                     index[key] = new Entry { offset = offset, stored = length, raw = lz4 ? reader.ReadInt32() : length };
                 }
             }
-            // streamingAssetsPath is "/app0/Media/StreamingAssets": FileStream takes it, sceIoOpen needs the device form (atp1: 0x80010016)
+            // streamingAssetsPath is "/app0/Media/StreamingAssets": FileStream takes it, sceIoOpen needs the device form (0x80010016 otherwise)
             string device = path.StartsWith("/app0/") ? "app0:" + path.Substring(6) : path;
             fd = sceIoOpen(device, 1, 0);   // SCE_O_RDONLY
             if (fd < 0)
@@ -75,6 +76,17 @@ public sealed class VitaPack
         foreach (char c in name.ToUpperInvariant())
             hash = (hash ^ c) * 16777619;
         return hash;
+    }
+
+    /// <summary>Closes the pack's file (one of the process's 64 fds); it reads nothing afterwards.</summary>
+    public void Close()
+    {
+#if !UNITY_EDITOR
+        if (fd >= 0)
+            sceIoClose(fd);
+#endif
+        fd = -1;
+        index.Clear();
     }
 
     public int Count

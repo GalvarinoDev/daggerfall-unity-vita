@@ -1002,6 +1002,11 @@ namespace DaggerfallWorkshop.Utility.AssetInjection
         private static bool TryImportTexture(string path, string name, bool readOnly, TextureMap? textureMap, out Texture2D tex)
         {
             bool isLinear = textureMap != null && IsLinearTextureMap(textureMap.Value);
+#if UNITY_PSP2 && !UNITY_EDITOR
+            // The translation's own high-resolution UI pictures (VitaHiImages.cs): part of the language, so also with texture packs off
+            if (VitaHiImages.TryLoad(name, readOnly, out tex))
+                return true;
+#endif
             if (DaggerfallUnity.Settings.AssetInjection)
             {
 #if UNITY_PSP2 && VITA_MODS

@@ -4,9 +4,10 @@
 // RMBLayout.CreateBaseGameObject on the PC for every RMB block of BLOCKS.BSA and of the built-in world-data packs, and writes what it
 // built into StreamingAssets/VitaNative/blocks.pak (records deflated: 296 -> 34 MB, so fewer bytes from the card too): the CombinedModels data as ModelCombiner.Apply() made it, the static doors and
 // buildings, and the standalone models (gates, bulletin boards). RMBLayout then builds a block from its record instead of reading
-// every model from ARCH3D and merging them (~16 s per city, mp1). Records are keyed by block name + a hash of the block's model records,
+// every model from ARCH3D and merging them (~16 s per city). Records are keyed by block name + a hash of the block's model records,
 // runtime, in their place in the hierarchy. A block with another mod model or a model custom activation falls back to DFU's path. Every
-// fallback logs "VITANATIVE miss block".
+// fallback logs "VITANATIVE miss block". Records the PC check (vita/nativereaders/blockcheck.sh) shows the C makes identically are left
+// out of the pack and made on the Vita (Native below).
 
 #if UNITY_PSP2
 using System;
@@ -167,12 +168,13 @@ public static class VitaBlockBake
         long probeT0 = System.Diagnostics.Stopwatch.GetTimestamp();     // probe
 #endif
         bool probeTown = false;
-        if (DaggerfallUnity.Instance.Option_CombineRMB && NeedsRuntimePath(ref blockData) == null && Index().TryGetValue(Key(blockData.Name, Hash(ref blockData)), out entry))
+        string key = null;
+        if (DaggerfallUnity.Instance.Option_CombineRMB && NeedsRuntimePath(ref blockData) == null && Index().TryGetValue(key = Key(blockData.Name, Hash(ref blockData)), out entry))
         {
             if (!(probeTown = TownInflate(entry)))
                 Read(entry[0], entry[1], entry[2]);
         }
-        else
+        else if (key == null || !Native(ref blockData, key))
             bufferOffset = -1;  // PrefetchedTextures: nothing prefetched for this block
         // probe: slow prefetches, and whether the worker had the record
 #if VITA_PROBES
@@ -341,10 +343,22 @@ public static class VitaBlockBake
             return false;
 
         uint hash = Hash(ref blockData);
+        string key = Key(blockData.Name, hash);
         string reason = NeedsRuntimePath(ref blockData);
         int[] entry = null;
-        if (reason == null && !Index().TryGetValue(Key(blockData.Name, hash), out entry))
-            reason = "not baked";
+        bool native = false;
+        if (reason == null && !Index().TryGetValue(key, out entry))
+        {
+            if (bufferOffset == NativeRecord && nativeKey == key)
+            {
+                pos = 0;    // Prefetch made it on an earlier frame
+                native = true;
+            }
+            else
+                native = Native(ref blockData, key);
+            if (!native)
+                reason = "not baked";
+        }
         if (reason != null)
         {
             Debug.LogFormat("VITANATIVE miss block {0} {1:x8} ({2})", blockData.Name, hash, reason);
@@ -356,10 +370,13 @@ public static class VitaBlockBake
         double vtRepl = 0, vtModels = 0;
         int vtReplN = 0, vtModelsN = 0;
 #endif
-        if (bufferOffset == entry[0])
-            pos = 0;    // Prefetch read it on an earlier frame
-        else
-            Read(entry[0], entry[1], entry[2]);
+        if (!native)
+        {
+            if (bufferOffset == entry[0])
+                pos = 0;    // Prefetch read it on an earlier frame
+            else
+                Read(entry[0], entry[1], entry[2]);
+        }
 
         int vertexCount;
         ModelCombiner.CombinedModel combined = ReadCombined(out vertexCount);
@@ -477,18 +494,66 @@ public static class VitaBlockBake
         uint hash = RdbHash(ref blockData, allowExitDoors);
         string reason = NeedsRuntimePathRdb(ref blockData);
         int[] entry = null;
-        if (reason == null && !Index().TryGetValue(Key(blockData.Name, hash), out entry))
+        bool native = false;
+        if (reason == null && !Index().TryGetValue(Key(blockData.Name, hash), out entry) && !(native = NativeRdb(ref blockData, allowExitDoors)))
             reason = "not baked";
         if (reason != null)
         {
             Debug.LogFormat("VITANATIVE miss block {0} {1:x8} ({2})", blockData.Name, hash, reason);
             return false;
         }
-        Read(entry[0], entry[1], entry[2]);
+        if (!native)
+            Read(entry[0], entry[1], entry[2]);
         int vertexCount;
         combiner.VitaSetCombined(ReadCombined(out vertexCount));
         return true;
     }
+
+    // The models RDBLayout.AddModels combines (exit doors when not allowed, action doors, the exit door, tapestries and action models stay
+    // out), made into the record on the Vita (dfblock.c dfb_rdb). Mod models and custom activations never get here (NeedsRuntimePathRdb).
+    static bool NativeRdb(ref DFBlock blockData, bool allowExitDoors)
+    {
+        rdbInput = true;
+        inputCount = 0;
+        Put(0);
+        DFBlock.RdbModelReference[] references = blockData.RdbBlock.ModelReferenceList;
+        if (blockData.RdbBlock.ObjectRootList != null)
+            foreach (DFBlock.RdbObjectRoot root in blockData.RdbBlock.ObjectRootList)
+                if (root.RdbObjects != null)
+                    foreach (DFBlock.RdbObject obj in root.RdbObjects)
+                    {
+                        if (obj.Type != DFBlock.RdbResourceTypes.Model)
+                            continue;
+                        DFBlock.RdbModelReference reference = references[obj.Resources.ModelResource.ModelIndex];
+                        uint modelId = reference.ModelIdNum;
+                        if (modelId == ExitDoorModelID && !allowExitDoors)
+                            continue;
+                        if (modelId != RedBrickDoorModelID && (reference.Description == "DOR" || reference.Description == "DDR" ||
+                            reference.Description == "NEW" || reference.Description == "CAV"))
+                            continue;   // RDBLayout.IsActionDoor
+                        bool hasAction = obj.Resources.ModelResource.ActionResource.Flags != 0;
+                        if (modelId == ExitDoorModelID || (modelId >= MinTapestryID && modelId <= MaxTapestryID && !hasAction) || hasAction)
+                            continue;   // standalone
+                        Put((int)modelId);
+                        Put(obj.XPos);
+                        Put(obj.YPos);
+                        Put(obj.ZPos);
+                        Put(obj.Resources.ModelResource.XRotation);
+                        Put(obj.Resources.ModelResource.YRotation);
+                        Put(obj.Resources.ModelResource.ZRotation);
+                        input[0]++;
+                    }
+        bufferOffset = -1;
+        int length = GiveModels() ? VitaTextureFiles.BlockRecord(true, input, inputCount, CacheKey(true), ref buffer) : 0;
+        FreeModels();
+        if (length <= 0)
+            return false;
+        pos = 0;
+        return true;
+    }
+
+    // RDBLayout's private constants
+    const uint ExitDoorModelID = 70300, RedBrickDoorModelID = 72100, MinTapestryID = 42500, MaxTapestryID = 42571;
 
     // Same decisions as RDBLayout.AddModels makes per model
     static string NeedsRuntimePathRdb(ref DFBlock blockData)
@@ -595,6 +660,199 @@ public static class VitaBlockBake
                     return "custom activation " + obj.ModelIdNum;
             }
         return null;
+    }
+
+    // Records not in the pack are made on the Vita from the block data and ARCH3D.BSA (VitaTextureFiles.BlockRecord, the C translation of
+    // AddModels/AddProps + ModelCombiner: vita/nativereaders/dfblock.c). The pack keeps what the PC check didn't show identical (mod blocks).
+    const int NativeRecord = int.MaxValue;     // bufferOffset of a record made here; nativeKey says which
+    static string nativeKey;
+    static int[] input = new int[0];
+    static int inputCount;
+
+    static bool Native(ref DFBlock blockData, string key)
+    {
+        if (bufferOffset == NativeRecord && nativeKey == key)
+            return true;
+        Encode(ref blockData);
+        bufferOffset = -1;
+        int length = GiveModels() ? VitaTextureFiles.BlockRecord(false, input, inputCount, CacheKey(false), ref buffer) : 0;
+        FreeModels();
+        if (length <= 0)
+            return false;
+        bufferOffset = NativeRecord;
+        nativeKey = key;
+        pos = 0;
+        return true;
+    }
+
+    /// <summary>First-start install (VitaRecordInstall's worker thread, before the game makes any block): makes the RMB block
+    /// whose dfb_rmb input this is (as RmbInput gave it to the PC dump), so VitaRecordCache holds it. False if it can't be made here.</summary>
+    public static bool InstallRmb(int[] values, int count)
+    {
+        rdbInput = false;
+        if (input.Length < count)
+            input = new int[count];
+        Array.Copy(values, input, count);
+        inputCount = count;
+        int length = 0;
+        if (GiveModels())
+        {
+            // A block the dump holds twice (same layout and models): cached already, nothing to read back (each read waited ~40 ms on the
+            // card behind the writer: 644 of them, 26 s)
+            uint key = CacheKey(false);
+            length = VitaRecordCache.Block.Contains(key) ? 1 : VitaTextureFiles.BlockRecord(false, input, inputCount, key, ref installBuffer);
+        }
+        FreeModels();
+        return length > 0;
+    }
+
+    static byte[] installBuffer = new byte[0];     // the install's own: the game's buffer may hold the record it reads
+
+    /// <summary>The block as dfb_rmb's input (vita/nativereaders/dfblock.h); null when it needs DFU's path. For the editor's check dump.</summary>
+    public static int[] RmbInput(ref DFBlock blockData)
+    {
+        if (NeedsRuntimePath(ref blockData) != null)
+            return null;
+        Encode(ref blockData);
+        var copy = new int[inputCount];
+        Array.Copy(input, copy, inputCount);
+        return copy;
+    }
+
+    static void Encode(ref DFBlock blockData)
+    {
+        rdbInput = false;
+        inputCount = 0;
+        DFBlock.RmbSubRecord[] subRecords = blockData.RmbBlock.SubRecords;
+        DFBlock.RmbBlock3dObjectRecord[] misc = blockData.RmbBlock.Misc3dObjectRecords;
+        Put(subRecords == null ? 0 : subRecords.Length);
+        if (subRecords != null)
+            foreach (DFBlock.RmbSubRecord sub in subRecords)
+            {
+                DFBlock.RmbBlock3dObjectRecord[] objects = sub.Exterior.Block3dObjectRecords;
+                Put(sub.XPos);
+                Put(sub.ZPos);
+                Put(sub.YRotation);
+                Put(objects == null ? 0 : objects.Length);
+                if (objects != null)
+                    foreach (DFBlock.RmbBlock3dObjectRecord obj in objects)
+                        PutObject(obj, false);
+            }
+        Put(misc == null ? 0 : misc.Length);
+        if (misc != null)
+            foreach (DFBlock.RmbBlock3dObjectRecord obj in misc)
+                PutObject(obj, true);
+    }
+
+    // Mod models (VitaDetModels' packs, as MeshReader.GetModelData takes them before ARCH3D) handed to the plugin for the next build
+    static readonly List<System.IntPtr> given = new List<System.IntPtr>();
+    static readonly HashSet<uint> givenIds = new HashSet<uint>();
+
+    static uint givenHash;      // FNV-1a over the ids of the mod models given for this block
+
+    // VitaRecordCache key of the block about to be made: its encoded input and the mod models it was given (a mod switched on or off
+    // gives another key)
+    static uint CacheKey(bool rdb)
+    {
+        uint hash = 2166136261 ^ givenHash;
+        hash = (hash ^ (rdb ? 1u : 0u)) * 16777619;
+        for (int i = 0; i < inputCount; i++)
+            hash = (hash ^ (uint)input[i]) * 16777619;
+        return hash;
+    }
+
+    static bool GiveModels()
+    {
+        givenIds.Clear();
+        givenHash = 2166136261;
+        bool rdb = rdbInput;
+        int at = 0;
+        if (rdb)
+        {
+            for (int i = 0; i < input[0]; i++)
+                if (!Give((uint)input[1 + i * 7]))
+                    return false;
+            return true;
+        }
+        int subRecords = input[at++];
+        for (int part = 0; part < 2; part++)
+        {
+            int groups = part == 0 ? subRecords : 1;
+            for (int g = 0; g < groups; g++)
+            {
+                if (part == 0)
+                    at += 3;
+                int objects = input[at++];
+                for (int o = 0; o < objects; o++, at += 11)
+                    if (input[at] != 1 && !Give((uint)input[at + 1]))  // 1 = DFB_SKIP
+                        return false;
+            }
+        }
+        return true;
+    }
+
+    static bool Give(uint id)
+    {
+#if VITA_MODS
+        if (!givenIds.Add(id))
+            return true;
+        System.IntPtr memory, data;
+        int length;
+        int found = VitaDetModels.Record(id, out memory, out data, out length);
+        if (found == 0)
+            return true;
+        if (found < 0)
+            return false;
+        givenHash = (givenHash ^ id) * 16777619;
+        given.Add(memory);
+        return VitaTextureFiles.BlockModel(id, data, length);
+#else
+        return true;
+#endif
+    }
+
+    static void FreeModels()
+    {
+        if (given.Count > 0)
+            VitaTextureFiles.BlockModelsFree();
+        foreach (System.IntPtr memory in given)
+            Marshal.FreeHGlobal(memory);
+        given.Clear();
+    }
+
+    static bool rdbInput;
+
+    static void Put(int v)
+    {
+        if (inputCount == input.Length)
+            Array.Resize(ref input, Math.Max(256, input.Length * 2));
+        input[inputCount++] = v;
+    }
+
+    // dfblock.h's object: flags (what AddModels/AddProps decide from things only the C# knows), then the record's fields
+    static void PutObject(DFBlock.RmbBlock3dObjectRecord obj, bool prop)
+    {
+        int flags = 0;  // DFB_COMBINE
+#if VITA_MODS
+        if (!prop && VitaChimneys.Is(obj.ModelIdNum))
+            flags = 1;  // DFB_SKIP
+        else if (VitaWindmills.HasModel(obj.ModelIdNum))
+            flags = 3;  // DFB_UNSUPPORTED: replacement model
+#endif
+        if (prop && VitaFlatBatch.IsCropField(obj.ModelIdNum))
+            flags = 1;
+        FloatBits bits = new FloatBits();
+        Put(flags);
+        Put((int)obj.ModelIdNum);
+        Put(obj.XPos);
+        Put(obj.YPos);
+        Put(obj.ZPos);
+        Put(obj.XRotation);
+        Put(obj.YRotation);
+        Put(obj.ZRotation);
+        bits.f = obj.XScale; Put(bits.i);
+        bits.f = obj.YScale; Put(bits.i);
+        bits.f = obj.ZScale; Put(bits.i);
     }
 
     static Dictionary<string, int[]> Index()

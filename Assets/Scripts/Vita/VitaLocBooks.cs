@@ -23,7 +23,7 @@ public static class VitaLocBooks
 
     public static string PackPath
     {
-        get { return Path.Combine(Path.Combine(Application.streamingAssetsPath, "VitaNative"), "locbooks.pak"); }
+        get { return Path.Combine(Path.Combine(VitaLanguage.Root, "VitaNative"), "locbooks.pak"); }
     }
 
     static bool Ready()

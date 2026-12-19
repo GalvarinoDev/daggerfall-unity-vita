@@ -390,7 +390,7 @@ namespace Unity.Jobs
             Pump(budgetMs, null);
         }
 
-        /// <summary>What the deferred queue holds (the test bot logs it with a long stall).</summary>
+        /// <summary>What the deferred queue holds (test builds log it with a long stall).</summary>
         public static string VitaQueueInfo()
         {
             if (deferredQueue.Count == 0)

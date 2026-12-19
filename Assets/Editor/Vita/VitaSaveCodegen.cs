@@ -114,6 +114,15 @@ public static class VitaSaveCodegen
         // Runtime types that can sit in a declared slot: subclasses of every generated class, and the quest system's SaveData_vN structs
         // (stored in object fields; an object slot itself adds nothing else); repeat until nothing new turns up
         Type[] game = typeof(SaveLoadManager).Assembly.GetTypes();
+        // VITA_CODEGEN_SKIP: a file of class names (one per line) left to the JSON fallback, so the codec matches the public tree.
+        // The save check passes the classes of git-ignored sources (mod code that ships only in the VPK).
+        string skipPath = Environment.GetEnvironmentVariable("VITA_CODEGEN_SKIP");
+        if (!string.IsNullOrEmpty(skipPath))
+        {
+            var skip = new HashSet<string>(File.ReadAllLines(skipPath).Select(l => l.Trim()));
+            Func<Type, Type> outer = t => { while (t.DeclaringType != null) t = t.DeclaringType; return t; };
+            game = game.Where(t => !skip.Contains(outer(t).Name)).ToArray();
+        }
         for (int before = -1; before != nodes.Count;)
         {
             before = nodes.Count;

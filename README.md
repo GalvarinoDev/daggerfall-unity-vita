@@ -1,6 +1,6 @@
 # Daggerfall Unity Vita
 
-English | [Deutsch](README.de.md) | [Español](README.es.md) | [Français](README.fr.md) | [Italiano](README.it.md) | [Português](README.pt.md) | [中文](README.zh.md)
+English | [Deutsch](README.de.md) | [Español](README.es.md) | [Français](README.fr.md) | [Italiano](README.it.md) | [Português](README.pt.md) | [Русский](README.ru.md) | [中文](README.zh.md)
 
 <p align="center"><img src="./.github/images/intro.png"></p>
 
@@ -12,6 +12,22 @@ This is an alpha, so expect bugs. Back up your saves before updating.
 
 ## Changelog
 
+### v.0.5.0-alpha
+
+- One VPK (`DFU.vpk`, about 125 MB) for every language. The first start asks for yours, and the launcher or the pause menu changes it later. Your saves switch with it.
+- Russian is new, with Jagget's translation. Chinese now uses Pack Rat's translation, art and font, and the menu pictures are lettered again in every language.
+- Random quest characters no longer all share one name, and quest givers pay you when you come back. Thanks to DownTriangle and fatherfigure.
+- Fixed a black screen after leaving a building, saves inside modded towns not loading, and a 5 to 10 minute wait on the start screen on some networks. Thanks to DownTriangle, fatherfigure and Jsjsjdjdusie.
+- Your HUD style and other settings no longer reset on every start. Thanks to snoman_003 and DownTriangle.
+- The system keyboard opens in your language, and riddles and the palace guard take answers in every language.
+- Follow Road in the transport menu (hold Circle), with or without Dragon Rider.
+- New optional mod: Daggerfall Dungeon Variety by demifiend000.
+- New Touch Screen setting, the console with the system keyboard, and automap rotation with L and R.
+- Music plays from the game's own MIDI songs, and the code is merged with the latest Daggerfall Unity.
+
+<details>
+<summary>Older versions</summary>
+
 ### v.0.4.3-alpha
 
 - Fixed dying right after the game restarts itself to free memory. The load after the restart ran unpaused, so you could drown before the city finished building. Thanks to DownTriangle for the report.
@@ -19,9 +35,6 @@ This is an alpha, so expect bugs. Back up your saves before updating.
 - Terrain Distance is capped at 1 on the Vita, because higher values ran out of memory with mods on. Thanks to energy_underthesun for the crash report.
 - The title theme plays while the engine loads.
 - New pause menu option: a tap of D-pad Up can open the Automap instead of the Travel Map. Holding it opens the other one.
-
-<details>
-<summary>Older versions</summary>
 
 ### v.0.4.2-alpha
 
@@ -103,9 +116,9 @@ Please report bugs in this port here, not to the Daggerfall Unity team.
 
 ## Setup for players
 
-You need a Vita running HENkaku or Enso with [VitaShell](https://github.com/TheOfficialFloW/VitaShell/releases) installed, and about 2 GB free on `ux0:` for the install. The game and its data take about 1.4 GB once you delete the VPK.
+You need a Vita running HENkaku or Enso with [VitaShell](https://github.com/TheOfficialFloW/VitaShell/releases) installed, and about 1 GB free on `ux0:` for the install. The game and its data take about 0.8 GB once you delete the VPK.
 
-- Download one VPK from the [Releases](https://github.com/GalvarinoDev/daggerfall-unity-vita/releases) page: `DFU-en.vpk` (English), `DFU-fr.vpk` (French), `DFU-de.vpk` (German), `DFU-it.vpk` (Italian), `DFU-es.vpk` (Spanish), `DFU-pt.vpk` (Portuguese) or `DFU-zh.vpk` (Chinese). Install it with VitaShell. All seven install as the same app, so switching languages keeps your saves and settings.
+- Download `DFU.vpk` from the [Releases](https://github.com/GalvarinoDev/daggerfall-unity-vita/releases) page and install it with VitaShell. It has every language: the first start asks for yours, and the Language button on the launcher or the pause menu changes it later. If you had an earlier version in any language, install over it: your saves and settings stay.
 - Install DOS Daggerfall on your PC. On Steam, the folder you need is `DF/DAGGER/ARENA2` inside the game's install folder.
 - Copy the whole `ARENA2` folder to your Vita, so that you end up with:
 
@@ -115,7 +128,7 @@ ux0:data/DaggerfallUnity/ARENA2
 
 - Launch the game from the LiveArea. The engine load can take about a minute.
 
-The original 1996 manual is included. Open it with the Manual button on the game's LiveArea screen. The Italian VPK has the full Italian manual.
+The original 1996 manual is included. Open it with the Manual button on the game's LiveArea screen. It also has the port's own pages in every language, and the full Italian manual.
 
 The game keeps saves and settings in `ux0:data/DaggerfallUnity/UserData`.
 
@@ -148,7 +161,7 @@ By default the game pauses while the ring is open. You can change that to real t
 
 ### Action ring (hold D-pad Down)
 
-Hold D-pad Down for a second ring with Talk, Info, Grab, Steal, Rest, Status, the Travel Map and the Automap. Point the right stick at one and let go of Down to choose it. A quick tap of Down still crouches or stands up.
+Hold D-pad Down for a second ring with Talk, Info, Grab, Steal, Rest, the Character Sheet, the Travel Map and the Automap. Beside it you see where you are, the date, your legal standing and your health. Point the right stick at one and let go of Down to choose it. A quick tap of Down still crouches or stands up.
 
 ### Dragon Rider controls
 
@@ -162,7 +175,7 @@ These only apply if you turn on the Dragon Rider mod (it's off by default). With
 
 ## Mods
 
-The Vita can't load PC `.dfmod` files, so each mod is converted for it. Turn them on from the Mods button on the setup screen, before the game loads. Mod text stays in English in every language, except Dragon Rider's in the Chinese VPK.
+The Vita can't load PC `.dfmod` files, so each mod is converted for it. Turn them on from the Mods button on the setup screen, before the game loads. The Mods screen, Dragon Rider, Travel Options and the statues and temples of Finding My Religion are translated in every language. Other mod text stays in English.
 
 If a mod breaks on the Vita, it's most likely a mistake I made while converting it. Please report it here, not to the mod's author.
 
@@ -171,13 +184,14 @@ I repackage each mod for the Vita and ship it only inside this port's releases, 
 Dragon Rider and Travel Options are heavy on the Vita and can lower the frame rate.
 
 <details>
-<summary>All 23 mods and their authors</summary>
+<summary>All 24 mods and their authors</summary>
 
 | Mod | Version | By | Links |
 |---|---|---|---|
 | Basic Roads | 1.3.1 | Hazelnut | [Nexus](https://www.nexusmods.com/daggerfallunity/mods/134), [GitHub](https://github.com/ajrb/dfunity-mods) |
 | Beautiful Cities of Daggerfall | 0.5.0 | carademono | [Nexus](https://www.nexusmods.com/daggerfallunity/mods/720) |
 | Beautiful Villages of Daggerfall | 1.4.2 | carademono | [Nexus](https://www.nexusmods.com/daggerfallunity/mods/566), [GitHub](https://github.com/drcarademono/beautiful-villages) |
+| Daggerfall Dungeon Variety | 1.3 | demifiend000 | [Nexus](https://www.nexusmods.com/daggerfallunity/mods/1341) |
 | Daggerfall Expanded Textures | 1.3.0 | Ninelan-Ruinar | [Nexus](https://www.nexusmods.com/daggerfallunity/mods/307) |
 | DET Harvestable Crops | 1.0.1 | carademono, Ninelan and TheLacus | [Nexus](https://www.nexusmods.com/daggerfallunity/mods/882) |
 | DIEP - Rosy's Resources | 1.1 | AlexanderSig, BenGamey974, PRAEst76 and RosyTheRascal | [Nexus](https://www.nexusmods.com/daggerfallunity/mods/1053) |
@@ -248,6 +262,7 @@ None of the runs crashed. The default speed setting raises the CPU to 444 MHz an
 
 ## Known issues
 
+- In Chinese, people's names stay in English, as they do in the Chinese translation on PC. The game makes them up from an English name list.
 - Daggerfall castle still has short hitches at some doorways.
 - The web browser and PlayStation Store can't run alongside the game, because it uses the Vita's extra memory mode.
 - Replacement videos, Post Processing and TextMeshPro fonts from PC Daggerfall Unity are not available. The original cutscenes still play.
@@ -295,11 +310,12 @@ Vita-only changes to upstream's files sit behind `#if UNITY_PSP2` with upstream'
 
 ### Translations
 
-- Chinese: [Czy2007](https://www.nexusmods.com/daggerfallunity/users/230972787), [Chinese translation](https://www.nexusmods.com/daggerfallunity/mods/1418)
+- Chinese: [Pack Rat (驮鼠汉化组)](https://www.nexusmods.com/daggerfallunity/mods/1523), with gaps filled from [Czy2007](https://www.nexusmods.com/daggerfallunity/users/230972787)'s [Chinese translation](https://www.nexusmods.com/daggerfallunity/mods/1418)
 - French: [Daneel53](https://www.nexusmods.com/daggerfallunity/users/6838829) ([GitHub](https://github.com/Daneel53)) and Pango, [French Daggerfall](https://www.nexusmods.com/daggerfallunity/mods/456)
 - German: [Deepfighter](https://github.com/deepfighter) and Numenorean, [Daggerfall Deutsch](https://www.nexusmods.com/daggerfallunity/mods/826)
 - Italian: [XSpettro101X](https://www.nexusmods.com/profile/XSpettro101X?gameId=2927), with images and movies by [Rotary00](https://www.nexusmods.com/profile/Rotary00), [Traduzione Italiana](https://www.nexusmods.com/daggerfallunity/mods/1182)
 - Portuguese (Brazil): Equipe Adaga (Geavy, NecroBardo and Darkuby), uploaded by [Antony827](https://www.nexusmods.com/profile/Antony827?gameId=2927), [Tradução de Daggerfall Unity](https://www.nexusmods.com/daggerfallunity/mods/565)
+- Russian: Jagget, building on Triplay's translation and VorteX DrAgON's work, with thanks to Alexium, [Daggerfall in Russian](https://www.nexusmods.com/daggerfallunity/mods/511)
 - Spanish: [raulpuro](https://forums.dfworkshop.net/memberlist.php?mode=viewprofile&u=1633), with some lines from [NarrodRecandriall](https://github.com/Narrod-Dev)'s [Spanish translation](https://www.nexusmods.com/daggerfallunity/mods/1251)
 
 I'm open to adding more languages if the translators approve. If you made a Daggerfall Unity translation and would like it on the Vita, open an issue here or message me on the Lysandus' Tomb: DFU Fan Server Discord.

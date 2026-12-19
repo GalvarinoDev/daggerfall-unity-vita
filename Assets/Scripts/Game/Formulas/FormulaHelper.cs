@@ -427,6 +427,19 @@ namespace DaggerfallWorkshop.Game.Formulas
             return VampireClans.Lyrezi;
         }
 
+        public static int CalculateFallDamage(DaggerfallEntity entity, float threshold, float distance)
+        {
+            Func<DaggerfallEntity, float, float, int> del;
+            if (TryGetOverride("CalculateFallDamage", out del))
+                return del(entity, threshold, distance);
+
+            float HPPerMetre = 5;
+
+            int damage = (int)(HPPerMetre * (distance - threshold));
+
+            return damage;
+        }
+
         #endregion
 
         #region Combat & Damage
@@ -770,9 +783,14 @@ namespace DaggerfallWorkshop.Game.Formulas
 
         public static int CalculateHandToHandAttackDamage(DaggerfallEntity attacker, DaggerfallEntity target, int damageModifier, bool player)
         {
-            Func<DaggerfallEntity, DaggerfallEntity, int, int> del;
+            Func<DaggerfallEntity, DaggerfallEntity, int, bool, int> del;
             if (TryGetOverride("CalculateHandToHandAttackDamage", out del))
-                return del(attacker, target, damageModifier);
+                return del(attacker, target, damageModifier, player);
+
+            //for compatibility with overrides using old signature
+            Func<DaggerfallEntity, DaggerfallEntity, int, int> delOld;
+            if (TryGetOverride("CalculateHandToHandAttackDamage", out delOld))
+                return delOld(attacker, target, damageModifier);
 
             int minBaseDamage = CalculateHandToHandMinDamage(attacker.Skills.GetLiveSkillValue(DFCareer.Skills.HandToHand));
             int maxBaseDamage = CalculateHandToHandMaxDamage(attacker.Skills.GetLiveSkillValue(DFCareer.Skills.HandToHand));
@@ -3062,6 +3080,13 @@ namespace DaggerfallWorkshop.Game.Formulas
                 if (italian != null)
                     return italian;
             }
+            // French: the French translation's own rules (VitaFrenchNames)
+            if (VitaFrenchNames.Active)
+            {
+                string french = VitaFrenchNames.Generate(seed, type, factionID, locationName, regionName);
+                if (french != null)
+                    return french;
+            }
 #endif
 
             const string firstNameTitleVar = "%ef";
@@ -3163,9 +3188,28 @@ namespace DaggerfallWorkshop.Game.Formulas
                     break;
 
                 case DFLocation.BuildingTypes.Temple:
-                    // Temples get name from faction data - always seem to be first child of factionID
+                    // Temples get name from faction data - always seem to be first child of the top-level factionID
                     if (GameManager.Instance.PlayerEntity.FactionData.GetFactionData(factionID, out factionData))
                     {
+                        // Traverse up to find the top-level faction
+                        while (factionData.parent != 0)
+                        {
+#if UNITY_PSP2
+                            FactionFile.FactionData parentFaction;  // C# 6 has no out variable declarations
+                            if (GameManager.Instance.PlayerEntity.FactionData.GetFactionData(factionData.parent, out parentFaction))
+#else
+                            if (GameManager.Instance.PlayerEntity.FactionData.GetFactionData(factionData.parent, out FactionFile.FactionData parentFaction))
+#endif
+                            {
+                                factionData = parentFaction;
+                            }
+                            else
+                            {
+                                break; // If we can't find the parent, stop the loop
+                            }
+                        }
+
+                        // Now that we have the top-level faction, get its first child
                         if (factionData.children.Count > 0)
                         {
                             FactionFile.FactionData firstChild;

@@ -224,6 +224,45 @@ public static class VitaBlockBaker
         return blocks;
     }
 
+    // Every RMB block Bake() collects, as dfb_rmb's input (VitaBlockBake.RmbInput): name, hash, count, ints. vita/nativereaders/blockcheck.py
+    // checks the mod blocks against blocks.pak with it (DUMP=<file>), so the Vita can make those too.
+    public static void DumpInputs()
+    {
+        string arena2 = Environment.GetEnvironmentVariable("VITA_ARENA2");
+        string output = Environment.GetEnvironmentVariable("VITA_BAKE_OUT");
+        DaggerfallUnity.Settings.AssetInjection = false;
+#if VITA_MODS
+        DaggerfallUnity.Settings.VitaWindmills = true;
+#endif
+        DaggerfallUnity dfUnity = DaggerfallUnity.Instance;
+        dfUnity.Option_CombineRMB = true;
+        dfUnity.ChangeArena2Path(arena2);
+        if (!dfUnity.IsReady)
+        {
+            Debug.Log("VITABAKE failed: ARENA2 not valid: " + arena2);
+            return;
+        }
+        int vanilla, layered, count = 0;
+        List<DFBlock> blocks = Collect(arena2, out vanilla, out layered, new List<DFBlock>());
+        using (var writer = new BinaryWriter(new FileStream(output, FileMode.Create)))
+            for (int i = 0; i < blocks.Count; i++)
+            {
+                DFBlock block = blocks[i];
+                int[] input = VitaBlockBake.RmbInput(ref block);
+                if (input == null)
+                    continue;
+                byte[] name = Encoding.ASCII.GetBytes(block.Name);
+                writer.Write(name.Length);
+                writer.Write(name);
+                writer.Write(VitaBlockBake.Hash(ref block));
+                writer.Write(input.Length);
+                foreach (int v in input)
+                    writer.Write(v);
+                count++;
+            }
+        Debug.LogFormat("VITABAKE dump: {0} of {1} blocks -> {2}", count, blocks.Count, output);
+    }
+
     // Windmill models: a placeholder with the matrix ImportCustomGameobject gets (the model and its climate variant are picked at runtime)
     static void SetPlaceholderImport()
     {

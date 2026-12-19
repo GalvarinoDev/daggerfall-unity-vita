@@ -3,7 +3,7 @@
 
 // PS Vita port: Low Poly Trees leaves from a full-colour RGBA32 copy of the palette atlas (VitaNearTrees.RgbaLeaves trial). The mod's
 // leaves aren't Daggerfall palette art, so the palette shader's two dependent reads and its own mip choice (TreeLeavesPalette) buy
-// nothing here: one plain read, bilinear and mipped as on PC. Leaves are most of the trees' pixel cost (tree2).
+// nothing here: one plain read, bilinear and mipped as on PC. Leaves are most of the trees' pixel cost.
 Shader "Daggerfall/Vita/TreeLeavesRGBA" {
 	Properties {
 		_Cutoff("Alpha Cutoff", Range(0.0, 1.0)) = 0.5
@@ -23,7 +23,7 @@ Shader "Daggerfall/Vita/TreeLeavesRGBA" {
 		#include "VitaFill.cginc"
 
 		// PC (the mod's compiled Nature/SpeedTree, GEOM_TYPE_LEAF): albedo x (light x max(N.L, 0) + SH + vertex lights), the same normal
-		// on both faces, no VFACE. _VitaLeafAbs = 1 (VitaNearTrees.AbsLeafLight) is tree3's abs(N.L), which also lit faces turned away from
+		// on both faces, no VFACE. _VitaLeafAbs = 1 (VitaNearTrees.AbsLeafLight) is abs(N.L), which also lights faces turned away from
 		// the sun; plain Lambert only looked too dark while every tree still carried a 0-50% instance tint PC never applies
 		half _VitaLeafAbs;
 		half4 LightingVitaLeaf (SurfaceOutput s, half3 lightDir, half atten)

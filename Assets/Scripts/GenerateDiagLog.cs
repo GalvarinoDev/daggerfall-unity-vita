@@ -35,8 +35,8 @@ namespace DaggerfallWorkshop
                 return;
             printed = true;
             // Several random seeds use DateTime.Now.Millisecond: if Now never moves, they always seed the same
-            DaggerfallUnity.LogMessage(string.Format("VITACLOCK DateTime.Now {0:yyyy-MM-dd HH:mm:ss.fff}, Vita clock {1:yyyy-MM-dd HH:mm:ss.fff}",
-                DateTime.Now, VitaClock.Now), true);
+            DaggerfallUnity.LogMessage(string.Format("VITACLOCK DateTime.Now {0:yyyy-MM-dd HH:mm:ss.fff}, Vita clock {1:yyyy-MM-dd HH:mm:ss.fff}, TickCount {2}",
+                DateTime.Now, VitaClock.Now, Environment.TickCount), true);
 #endif
             string fileName = "DFTFU_Environment.log";
             StringBuilder builder = new StringBuilder();
@@ -158,9 +158,17 @@ namespace DaggerfallWorkshop
 
                 foreach (var prop in envProps)
                 {
+#if UNITY_PSP2
+                    // On the Vita MachineName and UserDomainName do a reverse DNS lookup: with no answer from the network each read blocks
+                    // for 30 s, and comparing every value with them froze startup for 6 minutes. Skip the names without reading them.
+                    if (prop.Name == "UserName" || prop.Name == "UserDomainName" || prop.Name == "MachineName" || prop.Name == "StackTrace")
+                        continue;
+                    var value = prop.GetValue(currentCult, null);
+#else
                     var value = prop.GetValue(currentCult, null);
                     if (value.ToString() == Environment.UserName || value.ToString() == Environment.UserDomainName || prop.Name == "StackTrace")
                         continue;
+#endif
 #if !UNITY_PSP2   // one block at the end instead: each Debug.Log line cost 7-14 ms on hardware (~230 lines, 1.6-3.3 s of boot)
                     DaggerfallUnity.LogMessage(string.Format("{0} | {1}", prop.Name, value));
 #endif

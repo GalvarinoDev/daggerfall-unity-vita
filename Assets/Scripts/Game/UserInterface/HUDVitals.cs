@@ -215,6 +215,24 @@ namespace DaggerfallWorkshop.Game.UserInterface
             }
         }
 
+#if UNITY_PSP2
+        public override void Draw()
+        {
+            // The bars are opaque and lie on top of each other (loss, gain, then the vital itself): a covered one is not drawn.
+            // Nearly always that is all six loss and gain bars
+            HideCovered(healthBar, healthBarGain, healthBarLoss);
+            HideCovered(fatigueBar, fatigueBarGain, fatigueBarLoss);
+            HideCovered(magickaBar, magickaBarGain, magickaBarLoss);
+            base.Draw();
+        }
+
+        static void HideCovered(VerticalProgress bar, VerticalProgress gain, VerticalProgress loss)
+        {
+            gain.Enabled = gain.Amount > bar.Amount;
+            loss.Enabled = loss.Amount > bar.Amount && loss.Amount > gain.Amount;
+        }
+
+#endif
         void PositionIndicators()
         {
             // Most of this depends on Scale and LiveEndurance only,

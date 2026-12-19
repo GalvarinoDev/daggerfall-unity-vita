@@ -640,6 +640,11 @@ namespace DaggerfallWorkshop.Utility
 
         private string GetSuffix(int day)
         {
+#if UNITY_PSP2
+            // The English ordinal suffix showed in translated dates ("der 4th.", "第4th个"): each translation's format writes its own
+            if (VitaLanguage.Code != "en")
+                return string.Empty;
+#endif
             string suffix = "th";
             if (day == 1 || day == 21)
                 suffix = "st";

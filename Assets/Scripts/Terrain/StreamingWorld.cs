@@ -2485,7 +2485,11 @@ namespace DaggerfallWorkshop
             bool useNearestStartMarker = false,
             bool grounded = true)
         {
+#if UNITY_PSP2
+            UnityEngine.Random.InitState(VitaClock.Now.Millisecond);
+#else
             UnityEngine.Random.InitState(DateTime.Now.Millisecond);
+#endif
 
             int side;
             if (travelStartX == null || travelStartZ == null)

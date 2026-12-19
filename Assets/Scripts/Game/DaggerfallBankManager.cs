@@ -443,8 +443,14 @@ namespace DaggerfallWorkshop.Game.Banking
             SaveLoadManager.StateManager.AddPermanentScene(DaggerfallInterior.GetSceneName(mapID, house.buildingKey));
 
             // Add note to journal
+#if UNITY_PSP2
+            // The town in the player's language, like the region
+            playerEntity.Notebook.AddNote(
+                TextManager.Instance.GetLocalizedText("houseDeed").Replace("%town", TextManager.Instance.GetLocalizedLocationName(mapID, location.Name)).Replace("%region", TextManager.Instance.GetLocalizedRegionName(regionIndex)));
+#else
             playerEntity.Notebook.AddNote(
                 TextManager.Instance.GetLocalizedText("houseDeed").Replace("%town", location.Name).Replace("%region", TextManager.Instance.GetLocalizedRegionName(regionIndex)));
+#endif
         }
 
         public static TransactionResult SellHouse(int regionIndex)

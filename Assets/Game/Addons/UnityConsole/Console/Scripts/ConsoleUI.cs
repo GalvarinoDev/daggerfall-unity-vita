@@ -102,10 +102,46 @@ namespace Wenzil.Console
                 inputField.ActivateInputField();
             else
                 ClearInput();
+#if UNITY_PSP2 && !UNITY_EDITOR
+            vitaOpenKeyboard = VitaOpen = open;
+#endif
 
             if (onToggleConsole != null)
                 onToggleConsole(open);
         }
+
+#if UNITY_PSP2
+        /// <summary>Vita: the console is open, so the HUD leaves the pad alone (DaggerfallHUD.VitaTapHold)</summary>
+        public static bool VitaOpen;
+#endif
+#if UNITY_PSP2 && !UNITY_EDITOR
+        // Vita: no keyboard to type with, so the system keyboard opens with the console (VitaKeyboard); Enter runs the command, Triangle
+        // opens the keyboard again, D-pad Up/Down scroll the output
+        bool vitaOpenKeyboard;
+
+        void Update()
+        {
+            if (VitaKeyboard.IsOpen)
+                VitaKeyboard.Poll();
+            else if (vitaOpenKeyboard || Input.GetKeyDown(KeyCode.JoystickButton3))
+                VitaKeyboard.OpenFor(inputField.text, VitaSubmit);
+            else if (Input.GetKey(KeyCode.JoystickButton8))
+                scrollbar.value += 0.5f * Time.unscaledDeltaTime;
+            else if (Input.GetKey(KeyCode.JoystickButton10))
+                scrollbar.value -= 0.5f * Time.unscaledDeltaTime;
+            vitaOpenKeyboard = false;
+        }
+
+        void VitaSubmit(string input)
+        {
+            if (!enabled)
+                return;
+            if (input.Length > 0 && onSubmitCommand != null)
+                onSubmitCommand(input);
+            scrollbar.value = 0;
+            ClearInput();
+        }
+#endif
 
         private void Show(bool show)
         {

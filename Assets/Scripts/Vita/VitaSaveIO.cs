@@ -1,7 +1,7 @@
 // Project:         Daggerfall Unity - PS Vita port
 // License:         MIT License (http://www.opensource.org/licenses/mit-license.php)
 // Native saves: the stream helpers the generated VitaSaveCodec uses. FullSerializer's reflection walk took
-// 19-21 s per save on the Vita (cmpd1); the codec is plain generated code over these.
+// 19-21 s per save on the Vita; the codec is plain generated code over these.
 // Format, tolerant like JSON: an object is a member count, then per member a key ("name/Type", from a string table: index, or -1 and the
 // string the first time) and the value's byte length, so a reader skips members it doesn't know (upstream renamed or changed a field) and
 // leaves missing ones at their defaults. Class values start with a tag: 0 null, 1 the declared type, 2 another generated type (its name
@@ -138,6 +138,8 @@ public static class VitaSaveIO
     // last save.
     public const string Extension = ".vita";
     const int magic = 0x56554644;   // "DFUV"
+    // Every version a release ever wrote must stay readable: a format change adds a reader for the new version next to the old
+    // ones and never replaces them. Saves from every release are decoded and compared after each save change.
     const int version = 1;
 
     // A part's bytes: strings (bio, mods' JSON) as UTF-8, byte[] as is, save classes through the generated codec

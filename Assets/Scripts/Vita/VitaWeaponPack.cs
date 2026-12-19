@@ -8,6 +8,8 @@
 // Point filtering only (filtering would blend indices); other filter modes keep upstream's ARGB32 atlas.
 // Pack: "VWPN", version, count, then per file: name, atlas width, height, frame count, x/y/w/h per frame (rows bottom-up), index bytes.
 // Version 2 (vita/tools/lz4ownpacks.py): the index bytes as one LZ4 block after its stored length (34.1 -> 1.6 MB, same load time on hardware).
+// A file the pack lacks is packed the same way by the plugin from the player's CIF (vita/nativereaders/dfweapon.c, byte-compared with
+// the bake by weaponcheck.sh), so weapons.pak no longer ships.
 
 #if UNITY_PSP2
 using System.Collections.Generic;
@@ -88,10 +90,18 @@ public static class VitaWeaponPack
         if (entries == null)
             ReadIndex();
         Entry entry;
-        if (!entries.TryGetValue(filename, out entry) || entry.Frames.Length != frameCount * 4)
+        byte[] data;
+        if (!entries.TryGetValue(filename, out entry))
+        {
+            // Not in the pack: the plugin packs the player's file the baker's way (VitaTextureFiles.WeaponAtlas)
+            entry = new Entry();
+            data = VitaTextureFiles.WeaponAtlas(filename, frameCount, out entry.Width, out entry.Height, out entry.Frames);
+            return data != null ? Texture(data, entry, frameCount, out rects) : null;
+        }
+        if (entry.Frames.Length != frameCount * 4)
             return null;
 
-        var data = new byte[entry.Width * entry.Height];
+        data = new byte[entry.Width * entry.Height];
         byte[] block = entry.Stored > 0 ? new byte[entry.Stored] : data;
         using (var stream = File.OpenRead(PackPath))
         {
@@ -102,6 +112,12 @@ public static class VitaWeaponPack
         }
         if (entry.Stored > 0 && !Decode(block, data))
             return null;
+        return Texture(data, entry, frameCount, out rects);
+    }
+
+    static Texture2D Texture(byte[] data, Entry entry, int frameCount, out Rect[] rects)
+    {
+        rects = null;
         Texture2D texture = VitaPalette.AtlasTexture(data, entry.Width, entry.Height, null, 0, false, false);
         if (!texture)
             return null;

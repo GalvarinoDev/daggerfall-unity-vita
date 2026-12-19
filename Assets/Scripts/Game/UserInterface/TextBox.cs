@@ -154,6 +154,14 @@ namespace DaggerfallWorkshop.Game.UserInterface
 #endif
         }
 
+#if UNITY_PSP2
+        /// <summary>Vita: the system keyboard opens only on Triangle, not when the box becomes active (it would cover a question to read first)</summary>
+        public bool VitaKeyboardOnTriangle;
+
+        /// <summary>Vita: the system keyboard's title line (null = the game's name)</summary>
+        public string VitaKeyboardTitle;
+
+#endif
         public TextBox(DaggerfallFont font = null)
         {
             if (font == null)

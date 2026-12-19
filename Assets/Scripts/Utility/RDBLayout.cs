@@ -653,7 +653,14 @@ namespace DaggerfallWorkshop.Utility
                             // Special handling for dungeon exits - collider handled as a special case in DaggerfallStaticDoors startup
                             if (modelId == exitDoorModelID)
                             {
+#if UNITY_PSP2 && VITA_MODS
+                                // Dungeon Variety retextures these too
+                                GameObject vitaModel = AddStandaloneModel(dfUnity, ref modelData, modelMatrix, modelsParent, isAutomapRun, hasAction, true);
+                                if (VitaDungeonVariety.Active)
+                                    vitaModel.GetComponent<DaggerfallMesh>().SetDungeonTextures(textureTable);
+#else
                                 AddStandaloneModel(dfUnity, ref modelData, modelMatrix, modelsParent, isAutomapRun, hasAction, true);
+#endif
                                 continue;
                             }
 
@@ -663,7 +670,14 @@ namespace DaggerfallWorkshop.Utility
                             // Not sure if these object ever actions, but bypass this hack if they do
                             if (modelId >= minTapestryID && modelId <= maxTapestryID && !hasAction)
                             {
+#if UNITY_PSP2 && VITA_MODS
+                                // Dungeon Variety retextures these too
+                                GameObject vitaModel = AddStandaloneModel(dfUnity, ref modelData, modelMatrix, modelsParent, isAutomapRun, hasAction, true);
+                                if (VitaDungeonVariety.Active)
+                                    vitaModel.GetComponent<DaggerfallMesh>().SetDungeonTextures(textureTable);
+#else
                                 AddStandaloneModel(dfUnity, ref modelData, modelMatrix, modelsParent, isAutomapRun, hasAction, true);
+#endif
                                 continue;
                             }
 

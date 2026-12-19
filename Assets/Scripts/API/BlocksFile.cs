@@ -310,7 +310,7 @@ namespace DaggerfallConnect.Arena2
 #if UNITY_PSP2 && !UNITY_EDITOR
             // Baked (VitaBlockData.cs): the DFBlock as parsed below (name, type, position, index, RDB fixes included), no BLOCKS.BSA read.
             // An empty FileProxy marks the block as loaded (nothing reads it after Read).
-            if (VitaBlockData.Read(bsaFile.GetRecordName(block), ref blocks[block].DFBlock))
+            if (VitaBlockData.Read(bsaFile.GetRecordName(block), block, bsaFile.GetRecordPosition(block), bsaFile.GetRecordLength(block), ref blocks[block].DFBlock))
             {
                 blocks[block].MemoryFile = new FileProxy();
                 blocks[block].Name = blocks[block].DFBlock.Name;

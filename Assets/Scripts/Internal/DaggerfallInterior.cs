@@ -434,9 +434,31 @@ namespace DaggerfallWorkshop
             DFLocation location = GameManager.Instance.PlayerGPS.CurrentLocation;
             DFBlock[] blocks = RMBLayout.GetLocationBuildingData(location);
             bool foundBlock = false;
+#if UNITY_PSP2
+            // Mod blocks (World of Daggerfall, Beautiful Cities...) get their index in the order this session first meets them, so a door
+            // saved in another session can hold an index no block has now: the save then loaded outside the building. The building key
+            // holds the block's layout position, so fall back to that block when no index matches
+            int vitaKeyBlock = -1;
+            if (!Array.Exists(blocks, b => b.Index == door.blockIndex))
+            {
+                int layoutX, layoutY, recordIndex;
+                BuildingDirectory.ReverseBuildingKey(door.buildingKey, out layoutX, out layoutY, out recordIndex);
+                int width = location.Exterior.ExteriorData.Width;
+                if (door.buildingKey != 0 && recordIndex == door.recordIndex && layoutX < width && layoutY * width + layoutX < blocks.Length)
+                {
+                    vitaKeyBlock = layoutY * width + layoutX;
+                    Debug.LogFormat("Block index {0} not in this location: using block {1} ({2}) from building key {3}", door.blockIndex,
+                        vitaKeyBlock, blocks[vitaKeyBlock].Index, door.buildingKey);
+                }
+            }
+#endif
             for (int index = 0; index < blocks.Length && !foundBlock; ++index)
             {
+#if UNITY_PSP2
+                if (blocks[index].Index == door.blockIndex || index == vitaKeyBlock)
+#else
                 if (blocks[index].Index == door.blockIndex)
+#endif
                 {
 #if UNITY_PSP2
                     // The location cache keeps building lists only (RMBLayout.VitaSlim): decode this one block for its interior, with the

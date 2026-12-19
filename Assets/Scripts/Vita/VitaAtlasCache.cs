@@ -22,7 +22,7 @@ using DaggerfallWorkshop.Utility;
 public static class VitaAtlasCache
 {
     const int Magic = 0x56415443;   // "VATC"
-    // 3 = 1 again: deflating the pixels (v2, atc4) saved card space but not time (hits 12.9 -> 13.4 s) and added GCs (18 -> 32).
+    // 3 = 1 again: deflating the pixels (format 2) saved card space but not time (hits 12.9 -> 13.4 s) and added GCs (18 -> 32).
     // 4: pixel blocks at 512-byte file offsets, read with sceIoPread into 64-byte-aligned native memory and uploaded from there
     // (v3 hits read ~5 MB/s into managed arrays, 9.6 of 12.9 s)
     // 5: key without the TEXTURE file's contents. 6: the atlas's palette (768 bytes RGB) after the layout: mod flats may have their own
@@ -76,16 +76,50 @@ public static class VitaAtlasCache
     }
 
     // The packed record for key, else the card cache file
-    static bool ReadRecord(int archive, uint key, string path, out bool packed, out System.IntPtr memory, out System.IntPtr data, out int length)
+    static bool ReadRecord(GetTextureSettings settings, bool mips, uint key, string path, out bool packed, out System.IntPtr memory, out System.IntPtr data, out int length)
     {
+        int archive = settings.archive;
         if (pack == null)
             pack = new VitaPack(PackPath, PackMagic);
         packed = pack.Contains(key);
         if (packed)
             return pack.Read(key, out memory, out data, out length);
+        if (Native(settings, mips, key, out memory, out length))
+        {
+            data = memory;
+            return true;
+        }
         if (pack.Count > 0)
             Debug.LogFormat("VITANATIVE miss atlas {0} {1:x8}", archive, key);
         return ReadFile(path, out memory, out data, out length);
+    }
+
+    // Daggerfall's own archives: made on the Vita from the player's TEXTURE files (VitaTextureFiles.AtlasRecord, the C translation of
+    // TryPackAtlasOnCpu), so atlas.pak ships only the mod archives. Only the cases where TryPackAtlasOnCpu makes a palette atlas.
+    static bool Native(GetTextureSettings settings, bool mips, uint key, out System.IntPtr memory, out int length)
+    {
+        memory = System.IntPtr.Zero;
+        length = 0;
+        int archive = settings.archive;
+        if (archive < 0 || archive >= 512 || !settings.vitaPalette || settings.sharpen || settings.copyToOppositeBorder ||
+            settings.createNormalMap || settings.createEmissionMap || archive == TextureReader.FireWallsArchive ||
+            DaggerfallUnity.Instance.MaterialReader.MainFilterMode != FilterMode.Point)
+            return false;
+        short[] header = VitaTextureFiles.Header(archive);
+        bool empty = header == null;
+        if (empty && System.Array.IndexOf(TextureFile.UnsupportedFilenames, TextureFile.IndexToFileName(archive)) < 0)
+            return false;
+        int count = empty ? 0 : header.Length / VitaTextureFiles.HeaderFields;
+        var emissive = new byte[count];
+        TextureReader reader = DaggerfallUnity.Instance.MaterialReader.TextureReader;
+        for (int record = 0; record < count; record++)
+            if (settings.autoEmission && reader.IsEmissive(archive, record))
+            {
+                if (ClimateSwaps.IsExteriorWindow(archive, record))
+                    return false;
+                emissive[record] = 1;
+            }
+        return VitaTextureFiles.AtlasRecord(archive, key, emissive, empty, settings, mips, out memory, out length);
     }
 
     // Key: the archive and every setting that decides the atlas (and whether TryPackAtlasOnCpu makes a palette atlas at all), not the
@@ -172,7 +206,7 @@ public static class VitaAtlasCache
         bool packed;
         try
         {
-            bool read = ReadRecord(settings.archive, key, path, out packed, out memory, out data, out length);
+            bool read = ReadRecord(settings, mips, key, path, out packed, out memory, out data, out length);
             try
             {
                 if (!read)

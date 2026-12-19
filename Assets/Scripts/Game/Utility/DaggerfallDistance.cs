@@ -11,7 +11,11 @@ namespace DaggerfallWorkshop.Game.Utility
             const float suffixWordsPadding = 0.4f;
 
             return new EditDistance(
+#if UNITY_PSP2
+                            s => VitaLanguage.Fold(s.Trim()),    // typed names match with or without accents
+#else
                             s => s.Trim().ToLowerInvariant(),
+#endif
                             // Inserting/deleting separators is cheap
                             c => IsSeparator(c) ? 3f : 12f,
                             c => IsSeparator(c) ? 3f : 12f,

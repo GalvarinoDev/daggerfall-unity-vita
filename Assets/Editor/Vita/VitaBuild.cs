@@ -32,6 +32,8 @@ public static class VitaBuild {
     // PSP2 import override (written to the .meta by Unity); reimports only when it changes
     static void Shrink(string path, int maxSize, TextureImporterFormat format) {
         var importer = (TextureImporter)AssetImporter.GetAtPath(path);
+        if (importer == null)   // vita/build.sh moves files the Vita never loads out of Resources for the build
+            return;
         var s = importer.GetPlatformTextureSettings("PSP2");
         if (s.overridden && s.maxTextureSize == maxSize && s.format == format)
             return;

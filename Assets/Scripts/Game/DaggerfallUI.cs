@@ -325,7 +325,11 @@ namespace DaggerfallWorkshop.Game
 
         public string FontsFolder
         {
+#if UNITY_PSP2
+            get { return Path.Combine(VitaLanguage.Root, fontsFolderName); }
+#else
             get { return Path.Combine(Application.streamingAssetsPath, fontsFolderName); }
+#endif
         }
 
         public PaperDollRenderer PaperDollRenderer

@@ -164,7 +164,11 @@ namespace DaggerfallWorkshop
                     Summary.DungeonType,
                     monsterPower,
                     RandomMonsterVariance,
+#if UNITY_PSP2
+                    (int)VitaClock.Now.Ticks/*Summary.ID*/,      // TODO: Add more options for seed
+#else
                     (int)DateTime.Now.Ticks/*Summary.ID*/,      // TODO: Add more options for seed
+#endif
                     dfUnity.Option_DungeonBlockPrefab,
                     importEnemies);
                 go.transform.parent = this.transform;
@@ -261,6 +265,10 @@ namespace DaggerfallWorkshop
                 else
                     DungeonTextureTable = DungeonTextureTables.RandomTextureTableAlternate(Summary.ID);
             }
+#if UNITY_PSP2 && VITA_MODS
+            if (VitaDungeonVariety.Begin(Summary.DungeonType, mainStoryDungeon))
+                DungeonTextureTable = (int[])DungeonTextureTables.DefaultTextureTable.Clone();
+#endif
             ApplyDungeonTextureTable();
         }
 
@@ -385,7 +393,11 @@ namespace DaggerfallWorkshop
                         Summary.DungeonType,
                         monsterPower,
                         RandomMonsterVariance,
+#if UNITY_PSP2
+                        (int)VitaClock.Now.Ticks/*Summary.ID*/,      // TODO: Add more options for seed
+#else
                         (int)DateTime.Now.Ticks/*Summary.ID*/,      // TODO: Add more options for seed
+#endif
                         dfUnity.Option_DungeonBlockPrefab,
                         importEnemies);
                     go.transform.parent = this.transform;

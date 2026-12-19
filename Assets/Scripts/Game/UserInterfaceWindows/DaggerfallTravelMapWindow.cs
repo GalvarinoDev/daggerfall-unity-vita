@@ -1581,6 +1581,32 @@ namespace DaggerfallWorkshop.Game.UserInterfaceWindows
             return localizedNames.ToArray();
         }
 
+#if UNITY_PSP2
+        // Search names of this region: the name the map shows and the English one, so a player who knows the English name still finds
+        // the place in any language. Own lookup: the location list rebuilds localizedMapNameLookup while this dictionary stays cached
+        Dictionary<string, int> vitaSearchLookup = new Dictionary<string, int>();
+        string[] vitaShownNames;
+
+        string[] VitaSearchNames()
+        {
+            vitaSearchLookup.Clear();
+            vitaShownNames = new string[currentDFRegion.MapNames.Length];
+            List<string> names = new List<string>();
+            for (int l = 0; l < currentDFRegion.MapNames.Length; l++)
+            {
+                string shown = TextManager.Instance.GetLocalizedLocationName(currentDFRegion.MapTable[l].MapId, currentDFRegion.MapNames[l]);
+                vitaShownNames[l] = shown;
+                foreach (string name in new[] { shown, currentDFRegion.MapNames[l] })
+                    if (!vitaSearchLookup.ContainsKey(name))
+                    {
+                        vitaSearchLookup.Add(name, l);
+                        names.Add(name);
+                    }
+            }
+            return names.ToArray();
+        }
+#endif
+
         // Find location by name
         protected virtual bool FindLocation(string name, out List<DistanceMatch> matching)
         {
@@ -1594,15 +1620,31 @@ namespace DaggerfallWorkshop.Game.UserInterfaceWindows
             {
                 distanceRegionName = currentDFRegion.Name;
                 distance = DaggerfallDistance.GetDistance();
+#if UNITY_PSP2
+                distance.SetDictionary(VitaSearchNames());
+#else
                 distance.SetDictionary(GetCurrentRegionLocalizedMapNames());
+#endif
             }
 
             DistanceMatch[] bestMatches = distance.FindBestMatches(name, maxMatchingResults);
+#if UNITY_PSP2
+            HashSet<int> found = new HashSet<int>();
+#endif
 
             // Check if selected locations actually exist/are visible
             MatchesCutOff cutoff = null;
             ContentReader.MapSummary findLocationSummary;
 
+#if UNITY_PSP2
+            foreach (DistanceMatch searchMatch in bestMatches)
+            {
+                // A match on either name stands for the place once, under the name the map shows
+                int index;
+                if (!vitaSearchLookup.TryGetValue(searchMatch.text, out index) || !found.Add(index))
+                    continue;
+                DistanceMatch match = new DistanceMatch(vitaShownNames[index], searchMatch.relevance);
+#else
             foreach (DistanceMatch match in bestMatches)
             {
                 // Must have called GetCurrentRegionLocalizedMapNames() prior to this point
@@ -1612,6 +1654,7 @@ namespace DaggerfallWorkshop.Game.UserInterfaceWindows
                     continue;
                 }
                 int index = localizedMapNameLookup[match.text];
+#endif
                 DFRegion.RegionMapTable locationInfo = currentDFRegion.MapTable[index];
                 DFPosition pos = MapsFile.LongitudeLatitudeToMapPixel((int)locationInfo.Longitude, (int)locationInfo.Latitude);
                 if (DaggerfallUnity.ContentReader.HasLocation(pos.X, pos.Y, out findLocationSummary))

@@ -23,7 +23,7 @@ public static class VitaFonts
 
     public static string PackPath
     {
-        get { return Path.Combine(Path.Combine(Application.streamingAssetsPath, "VitaNative"), "fonts.pak"); }
+        get { return Path.Combine(Path.Combine(VitaLanguage.Root, "VitaNative"), "fonts.pak"); }
     }
 
     /// <summary>The baked atlas (ARGB32, no mips, as CreateFontAtlas makes it) and its glyph rects, or false (logged).</summary>

@@ -31,13 +31,24 @@ public static class VitaQuests
 
     public static string PackPath
     {
-        get { return Path.Combine(Path.Combine(Application.streamingAssetsPath, "VitaNative"), "quests.pak"); }
+        get { return Path.Combine(Path.Combine(VitaLanguage.Root, "VitaNative"), "quests.pak"); }
+    }
+
+    /// <summary>The bake has this quest file of StreamingAssets/Quests (pack_vpk.py leaves the raw file out of the VPK then).</summary>
+    public static bool Contains(string folder, string fileName)
+    {
+        if (folder == null || !string.Equals(folder.TrimEnd('/', '\\'), Path.Combine(VitaLanguage.Root, "Quests"),
+            System.StringComparison.OrdinalIgnoreCase))
+            return false;
+        if (pack == null)
+            pack = new VitaPack(PackPath, PackMagic);
+        return pack.Contains(VitaPack.NameKey(fileName));
     }
 
     /// <summary>The baked split of a quest file in folder, or null: not StreamingAssets/Quests, no pack, or not baked (logged).</summary>
     public static Split Read(string folder, string questName)
     {
-        if (folder == null || !string.Equals(folder.TrimEnd('/', '\\'), Path.Combine(Application.streamingAssetsPath, "Quests"),
+        if (folder == null || !string.Equals(folder.TrimEnd('/', '\\'), Path.Combine(VitaLanguage.Root, "Quests"),
             System.StringComparison.OrdinalIgnoreCase))
             return null;
         if (pack == null)

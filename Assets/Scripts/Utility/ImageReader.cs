@@ -169,7 +169,26 @@ namespace DaggerfallWorkshop.Utility
                 int x = (int)subRect.x, w = (int)subRect.width, h = (int)subRect.height, y = texture.height - (int)subRect.y - h;
                 if (x >= 0 && y >= 0 && w > 0 && h > 0 && x + w <= texture.width && y + h <= texture.height)
                 {
-                    Texture2D piece = new Texture2D(w, h, TextureFormat.ARGB32, false);
+                    Texture2D piece;
+                    if (texture.format == TextureFormat.RGB565 && texture.width * texture.height >= 128 * 1024)
+                    {
+                        // A large 16-bit picture (VitaHiImages.cs): its pieces stay 16-bit, the same pixels, with no copy in main memory.
+                        // Nothing reads them back (the talk window's arrows, which it reads, come from small pictures)
+                        Color[] source = texture.GetPixels(x, y, w, h);
+                        byte[] packed = new byte[w * h * 2];
+                        for (int i = 0; i < source.Length; i++)
+                        {
+                            int p = (int)(source[i].r * 31f + 0.5f) << 11 | (int)(source[i].g * 63f + 0.5f) << 5 | (int)(source[i].b * 31f + 0.5f);
+                            packed[i * 2] = (byte)p;
+                            packed[i * 2 + 1] = (byte)(p >> 8);
+                        }
+                        piece = new Texture2D(w, h, TextureFormat.RGB565, false);
+                        piece.LoadRawTextureData(packed);
+                        piece.Apply(false, true);
+                        piece.filterMode = DaggerfallUI.Instance.GlobalFilterMode;
+                        return piece;
+                    }
+                    piece = new Texture2D(w, h, TextureFormat.ARGB32, false);
                     piece.SetPixels(texture.GetPixels(x, y, w, h), 0);
                     piece.Apply(false, false);
                     piece.filterMode = DaggerfallUI.Instance.GlobalFilterMode;

@@ -43,8 +43,8 @@ public class VitaRelaunch : MonoBehaviour
     const float CriticalCheckSeconds = 5f;
     const float QuietAfterBootSeconds = 300f;
 
-    public static bool Off;              // test bot
-    public static bool ForceNext;        // test bot: relaunch at the next allowed point whatever the memory
+    public static bool Off;              // test builds
+    public static bool ForceNext;        // test builds: relaunch at the next allowed point whatever the memory
     public static bool Relaunched { get; private set; }     // this boot came from a relaunch
     static bool bootLoadPending;
 
@@ -187,8 +187,13 @@ public class VitaRelaunch : MonoBehaviour
     }
 
     float nextBlockLog;
+    float picturesFreed = -1f;
     void Update()
     {
+        if (!busy && VitaHiImages.FreeClosed())
+            picturesFreed = Time.realtimeSinceStartup;
+        if (Time.realtimeSinceStartup < picturesFreed + 1f)     // the GPU gives the memory back some frames later
+            return;
         if (busy || Off || Time.realtimeSinceStartup < (Relaunched ? QuietAfterBootSeconds : 0f))
             return;
 #if VITA_TRAVELOPTIONS
@@ -206,7 +211,7 @@ public class VitaRelaunch : MonoBehaviour
 #endif
         if (!CanSave())
         {
-            if (ForceNext && Time.realtimeSinceStartup >= nextBlockLog)    // test bot: say what holds a forced relaunch back
+            if (ForceNext && Time.realtimeSinceStartup >= nextBlockLog)    // test builds: say what holds a forced relaunch back
             {
                 nextBlockLog = Time.realtimeSinceStartup + 10f;
                 Debug.Log("VITARELAUNCH waiting: " + blocked);
@@ -256,7 +261,7 @@ public class VitaRelaunch : MonoBehaviour
             return Blocked("Travel Options journey");
 #endif
 #if VITA_DRAGONRIDER
-        // The save keeps "mounted, flight mode" but not the altitude: dragon1's reload flew on at ground level. Flights stayed far above
+        // The save keeps "mounted, flight mode" but not the altitude: a reload flew on at ground level. Flights stayed far above
         // the thresholds (lowest free main 67 MB in 40 min), so wait for the landing.
         if (DragonRider.DragonRider.IsFlightSimMode)
             return Blocked("dragon flight");
@@ -271,7 +276,7 @@ public class VitaRelaunch : MonoBehaviour
         string resume = pendingJourney;
         pendingJourney = null;
         // CanSave is true the moment the save's data is in, while the load still finishes (its loading window closes later and takes a
-        // travel window with it: journey2 resumed and was interrupted 0.1 s later), so wait for 3 s of CanSave in a row
+        // travel window with it: a resumed journey was interrupted 0.1 s later), so wait for 3 s of CanSave in a row
         float start = Time.realtimeSinceStartup, readySince = -1;
         while (Time.realtimeSinceStartup - start < 120f)
         {
@@ -327,7 +332,7 @@ public class VitaRelaunch : MonoBehaviour
             shot = new Texture2D(w, h, TextureFormat.RGBA32, false);
             shot.ReadPixels(new Rect(0, 0, w, h), 0, 0, false);
             byte[] px = shot.GetRawTextureData();
-            // ReadPixels from the backbuffer comes back one channel shifted on this player (UNITY_VITA_GUIDE s8): bytes are A, R, G, B
+            // ReadPixels from the backbuffer comes back one channel shifted on this player: bytes are A, R, G, B
             for (int i = 0, o = 0; i < px.Length; i += 4, o += 2)
             {
                 int c = ((px[i + 1] & 0xF8) << 8) | ((px[i + 2] & 0xFC) << 3) | (px[i + 3] >> 3);
@@ -375,6 +380,41 @@ public class VitaRelaunch : MonoBehaviour
         }
     }
 
+    static string language;     // a language switch: written just before its restart
+    static bool rememberLanguage;
+
+    /// <summary>The game goes on at the same spot in another language: every menu closes, then the hidden save and restart of a memory
+    /// relaunch (all text is read at boot).</summary>
+    public static void SwitchLanguage(string code, bool keep)
+    {
+        if (code == VitaLanguage.Code)
+        {
+            VitaLanguage.Choose(code, keep);    // the remember box may have changed
+            DaggerfallUI.UIManager.PopWindow();
+            return;
+        }
+        DaggerfallUI.Instance.PopToHUD();
+        instance.StartCoroutine(instance.Switch(code, keep));
+    }
+
+    IEnumerator Switch(string code, bool keep)
+    {
+        // Up to 3 s for a world still building; a fight, a fall or a journey has to end first, as for any save
+        float until = Time.realtimeSinceStartup + 3f;
+        do
+            yield return null;
+        while ((busy || !CanSave()) && Time.realtimeSinceStartup < until);
+        if (busy || !CanSave())
+        {
+            Debug.Log("VITARELAUNCH language: " + blocked);
+            DaggerfallUI.MessageBox(TextManager.Instance.GetLocalizedText("cannotSaveNow"));
+            yield break;
+        }
+        language = code;
+        rememberLanguage = keep;
+        yield return StartCoroutine(Relaunch("language"));
+    }
+
     IEnumerator Relaunch(string why)
     {
         busy = true;
@@ -382,6 +422,7 @@ public class VitaRelaunch : MonoBehaviour
             GameManager.Instance.PlayerObject.transform.position, GameManager.Instance.PlayerGPS.CurrentLocation.Name);
         VitaLoadingWindow window = new VitaLoadingWindow(DaggerfallUI.UIManager, null);
         window.EmptyBar = true;
+        window.LineLanguage = language;     // a language switch: "Loading..." in the new language
         DaggerfallUI.UIManager.PushWindow(window);
         yield return null;
         yield return null;      // the window drawn before the save's long frames
@@ -397,6 +438,8 @@ public class VitaRelaunch : MonoBehaviour
             {
                 if (journey != null)
                     File.WriteAllText(JourneyPath, journey);
+                if (language != null)
+                    VitaLanguage.Save(language, rememberLanguage);
                 // Written last: a marker always has a complete save behind it
                 File.WriteAllText(MarkerPath, string.Format(System.Globalization.CultureInfo.InvariantCulture, "{0}\n{1}\n{2}\n{3:R}", why,
                     VitaLoadingWindow.LastPicture ?? "", (int)GameManager.Instance.WeatherManager.PlayerWeather.WeatherType,
@@ -414,6 +457,9 @@ public class VitaRelaunch : MonoBehaviour
                 Debug.LogError("VITARELAUNCH: " + e.Message);
             }
         }
+        if (language != null)
+            VitaLanguage.Save(VitaLanguage.Code, VitaLanguage.Remember);
+        language = null;
         // Didn't happen: carry on playing, don't try again this session (a stopped journey stays paused: the travel map offers to resume it)
         ForceNext = false;
         journeyStopped = false;

@@ -106,7 +106,12 @@ public static class VitaExteriorKeep
         if (!Active)
             return;
         var watch = System.Diagnostics.Stopwatch.StartNew();
+        // The root itself too: a save loaded inside a building runs Keep again while this one is still active (RespawnPlayer doesn't
+        // DisableAllParents), and that second Keep switches the root off. Undo alone then left the town hidden: black screen, HUD only
+        GameObject kept = root;
         Undo();
+        if (kept)
+            kept.SetActive(true);
         if (VitaMemory.Probes)
             Debug.LogFormat("VitaExteriorKeep: restored in {0} ms", watch.ElapsedMilliseconds);
     }

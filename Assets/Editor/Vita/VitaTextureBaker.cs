@@ -61,6 +61,9 @@ public static class VitaTextureBaker
 #if VITA_MODS
         for (int archive = VitaDetModels.Archive; archive <= 9005 && only == null; archive++)
             archiveList.Add(archive);
+        for (int archive = VitaDungeonVariety.FirstArchive; archive <= VitaDungeonVariety.OwnPaletteArchive && only != null; archive++)
+            if (File.Exists(Path.Combine(only, TextureFile.IndexToFileName(archive))))
+                archiveList.Add(archive);
 #endif
         foreach (int archive in archiveList)
         {

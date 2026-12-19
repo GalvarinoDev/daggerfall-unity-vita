@@ -16,6 +16,7 @@ using System.Collections;
 using DaggerfallConnect.Arena2;
 using DaggerfallConnect;
 using DaggerfallWorkshop.Utility.AssetInjection;
+using System.Collections.Generic;
 
 namespace DaggerfallWorkshop
 {
@@ -165,6 +166,9 @@ namespace DaggerfallWorkshop
             System.Collections.Generic.List<Rect> vitaClearRects = VitaClearRects != null ? VitaClearRects(dfTerrain) : null;
 #endif
 
+#if !UNITY_PSP2
+            List<DaggerfallBillboardBatch.BasicInfo> basicItems = new List<DaggerfallBillboardBatch.BasicInfo>(tDim * tDim);
+#endif
             for (int y = 0; y < tDim; y++)
             {
                 for (int x = 0; x < tDim; x++)
@@ -228,7 +232,17 @@ namespace DaggerfallWorkshop
 #else
                     if (terrainDist > 1 || !MeshReplacement.ImportNatureGameObject(dfBillboardBatch.TextureArchive, record, terrain, x, y))
 #endif
-                        dfBillboardBatch.AddItem(record, pos);
+#if UNITY_PSP2
+                        dfBillboardBatch.AddItem(record, pos);  // Vita: placement is spread over frames, so each tree goes in as it's placed (no 16K-entry list per tile)
+#else
+                    {
+                         basicItems.Add(new DaggerfallBillboardBatch.BasicInfo
+                        {
+                            textureRecord = record,
+                            localPosition = new Unity.Mathematics.float3(pos.x, pos.y, pos.z)
+                        });
+                    }
+#endif
                     else if (!NatureMeshUsed)
                         NatureMeshUsed = true;  // Signal that nature mesh has been used to initiate extra terrain updates
                 }
@@ -251,6 +265,11 @@ namespace DaggerfallWorkshop
                 yield return null;
                 vitaRandom.Swap();
             }
+#else
+            if (basicItems.Count > 0)
+            {
+                 dfBillboardBatch.AddItemsAsync(basicItems.ToArray()).Complete();
+            }
 #endif
             // Apply new batch
             dfBillboardBatch.Apply();
@@ -268,5 +287,4 @@ namespace DaggerfallWorkshop
 #endif
         }
     }
-
 }

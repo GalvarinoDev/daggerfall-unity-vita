@@ -13,6 +13,85 @@ using DaggerfallWorkshop.Game.Items;
 
 namespace DaggerfallWorkshop.Game.UserInterfaceWindows
 {
+#if UNITY_PSP2 && VITA_TRAVELOPTIONS
+    /// <summary>Vita: Travel Options' follow key (F on the PC) as one more row of the transport window, Dragon Rider's included. Grey off the
+    /// roads and tracks; not there without Travel Options and Basic Roads. Dragon Rider's window in a translated game adds its dragon here too:
+    /// the mod's own picture is English, so that window draws the language's picture and these rows.</summary>
+    public static class VitaFollowRoadRow
+    {
+        const int RowHeight = 9;
+        static Texture2D emptyRow, letteredRows;
+
+        /// <summary>Call after setting the panel's size and before adding its buttons. rowTop = first pixel row under the last option.
+        /// dragonRow: a Dragon row first, grey without a rideDragon. Returns how far what is below them (Exit) moves down.</summary>
+        public static int Add(Panel panel, Texture2D texture, int rowTop, System.Action close, bool dragonRow = false, System.Action rideDragon = null)
+        {
+            TravelOptions.TravelOptionsMod travel = TravelOptions.TravelOptionsMod.Instance;
+            bool roadRow = travel != null && travel.RoadsIntegration;
+            int height = (dragonRow ? RowHeight : 0) + (roadRow ? RowHeight : 0);
+            if (height == 0)
+                return 0;
+
+            // The window's picture in two parts with the rows between them
+            Vector2 size = panel.Size;
+            panel.BackgroundTexture = null;
+            panel.Size = new Vector2(size.x, size.y + height);
+            AddStrip(panel, texture, size, 0, rowTop, 0);
+            AddStrip(panel, texture, size, rowTop, (int)size.y - rowTop, rowTop + height);
+            if (dragonRow)
+            {
+                AddRow(panel, rowTop, 0, "vitaDragonRow", rideDragon);
+                rowTop += RowHeight;
+            }
+            if (roadRow)
+            {
+                System.Action follow = () =>
+                {
+                    TravelOptions.TravelOptionsMod.VitaFollowRequested = true;
+                    close();
+                };
+                AddRow(panel, rowTop, 2, "vitaFollowRoad", travel.VitaOnPath ? follow : null);
+            }
+            return height;
+        }
+
+        // letteredRow: the row in the translation's own pictures of these rows (dragon, dragon grey, road, road grey), if it has them.
+        // Otherwise a guild window's empty service row (no words in any language) and a label. Without a pick the row is grey.
+        static void AddRow(Panel panel, int top, int letteredRow, string key, System.Action pick)
+        {
+            if (!letteredRows)
+                VitaHiImages.TryLoad("vita_transport_rows", true, out letteredRows);
+            if (!letteredRows && !emptyRow)
+                emptyRow = ImageReader.GetTexture("GILD00I0.IMG");
+            if (letteredRows)
+                AddStrip(panel, letteredRows, new Vector2(130, 4 * RowHeight), (letteredRow + (pick != null ? 0 : 1)) * RowHeight, RowHeight, top);
+            else
+                AddStrip(panel, emptyRow, new Vector2(130, 51), 22, RowHeight, top);
+
+            Button button = DaggerfallUI.AddButton(new Rect(5, top + 1, 120, 9), panel);     // 9 high: the label lines up with the pictures' words
+            button.Tag = key;
+            if (!letteredRows)
+            {
+                button.Label.Text = TextManager.Instance.GetLocalizedText(key);
+                button.Label.TextColor = pick != null ? new Color32(226, 220, 0, 255) : new Color32(147, 147, 147, 255);     // the pictures' letters
+                button.Label.ShadowColor = new Color32(67, 67, 67, 255);
+            }
+            if (pick != null)
+                button.OnMouseClick += (sender, position) => pick();
+        }
+
+        // A replacement picture can be larger than the classic one, so the cut is scaled to it; texture rows count from the bottom
+        static void AddStrip(Panel panel, Texture2D texture, Vector2 size, int top, int height, int at)
+        {
+            Panel strip = DaggerfallUI.AddPanel(new Rect(0, at, size.x, height), panel);
+            strip.BackgroundTexture = texture;
+            strip.BackgroundTextureLayout = BackgroundLayout.Cropped;
+            float scale = texture.height / size.y;
+            strip.BackgroundCroppedRect = new Rect(0, (size.y - top - height) * scale, texture.width, height * scale);
+        }
+    }
+
+#endif
     public class DaggerfallTransportWindow : DaggerfallPopupWindow
     {
         #region UI Rects
@@ -93,6 +172,9 @@ namespace DaggerfallWorkshop.Game.UserInterfaceWindows
             mainPanel.Position = new Vector2(0, 50);
             mainPanel.Size = baseSize;
             DFSize disabledTextureSize = new DFSize(122, 36);
+#if UNITY_PSP2 && VITA_TRAVELOPTIONS
+            exitButtonRect.y += VitaFollowRoadRow.Add(mainPanel, baseTexture, 40, CloseWindow);
+#endif
 
             // Foot button
             footButton = DaggerfallUI.AddButton(footButtonRect, mainPanel);

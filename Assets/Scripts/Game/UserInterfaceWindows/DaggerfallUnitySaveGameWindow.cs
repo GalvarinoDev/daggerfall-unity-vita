@@ -173,6 +173,9 @@ namespace DaggerfallWorkshop.Game.UserInterfaceWindows
             switchClassicButton.Position = new Vector2(172, 150);
             switchClassicButton.Size = new Vector2(40, 16);
             switchClassicButton.Label.Text = TextManager.Instance.GetLocalizedText("classicSave");
+#if UNITY_PSP2
+            switchClassicButton.VitaFitLabel(0.5f);
+#endif
             //switchClassicButton.Label.TextColor = new Color(0.6f, 0.3f, 0.6f);
             switchClassicButton.Label.ShadowColor = Color.black;
             SetBackground(switchClassicButton, new Color(0.2f, 0.2f, 0), "switchClassicButtonBackgroundColor");
@@ -185,6 +188,9 @@ namespace DaggerfallWorkshop.Game.UserInterfaceWindows
             cancelButton.Position = new Vector2(236, 150);
             cancelButton.Size = new Vector2(40, 16);
             cancelButton.Label.Text = TextManager.Instance.GetLocalizedText("cancel");
+#if UNITY_PSP2
+            cancelButton.VitaFitLabel(1);
+#endif
             cancelButton.Label.ShadowColor = Color.black;
             SetBackground(cancelButton, cancelButtonBackgroundColor, "cancelButtonBackgroundColor");
             cancelButton.Outline.Enabled = true;
@@ -264,6 +270,9 @@ namespace DaggerfallWorkshop.Game.UserInterfaceWindows
             switchCharButton.Position = new Vector2(216, 2);
             switchCharButton.Size = new Vector2(60, 8);
             switchCharButton.Label.Text = TextManager.Instance.GetLocalizedText("switchChar");
+#if UNITY_PSP2
+            switchCharButton.VitaFitLabel(1);
+#endif
             switchCharButton.Label.ShadowColor = Color.black;
             SetBackground(switchCharButton, saveButtonBackgroundColor, "switchCharButtonBackgroundColor");
             switchCharButton.OnMouseClick += SwitchCharButton_OnMouseClick;
@@ -427,7 +436,13 @@ namespace DaggerfallWorkshop.Game.UserInterfaceWindows
             dfDateTime.FromSeconds(saveInfo.dateAndTime.gameTime);
             saveVersionLabel.Text = string.Format("V{0}", saveInfo.saveVersion);
             saveFolderLabel.Text = Path.GetFileName(path);
+#if UNITY_PSP2
+            // The Vita build only knows English day and month names: a translation shows the date in figures
+            DateTime saveTime = DateTime.FromBinary(saveInfo.dateAndTime.realTime);
+            saveTimeLabel.Text = VitaLanguage.Code == "en" ? saveTime.ToLongDateString() : saveTime.ToString("yyyy-MM-dd");
+#else
             saveTimeLabel.Text = DateTime.FromBinary(saveInfo.dateAndTime.realTime).ToLongDateString();
+#endif
             gameTimeLabel.Text = dfDateTime.MidDateTimeString();
             renameSaveButton.BackgroundColor = saveButtonBackgroundColor;
             deleteSaveButton.BackgroundColor = cancelButtonBackgroundColor;
@@ -468,6 +483,9 @@ namespace DaggerfallWorkshop.Game.UserInterfaceWindows
                 else
                     switchCharButton.Enabled = false;
             }
+#if UNITY_PSP2
+            goButton.VitaFitLabel(0);
+#endif
         }
 
         protected virtual void SetBackground(BaseScreenComponent panel, Color color, string textureName)
@@ -710,7 +728,9 @@ namespace DaggerfallWorkshop.Game.UserInterfaceWindows
                 return;
 
             // Attempt to open path
+#if !UNITY_PSP2
             System.Diagnostics.Process.Start(path);
+#endif
         }
 
         #endregion

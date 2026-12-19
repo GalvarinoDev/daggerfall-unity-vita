@@ -40,6 +40,9 @@ namespace DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects
         };
 
         Dictionary<string, string> stringTable = null;
+#if UNITY_PSP2
+        static Dictionary<string, string> vitaStringTable;
+#endif
         Light myLight = null;
         VariantProperties[] variantProperties = new VariantProperties[totalVariants];
 
@@ -251,7 +254,21 @@ namespace DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects
             if (stringTable != null)
                 return;
 
+#if UNITY_PSP2
+            // The language's table is in strings.pak (loose CSVs don't ship), read once for every instance
+            if (vitaStringTable == null)
+            {
+                vitaStringTable = new Dictionary<string, string>();
+                VitaStringTable baked = VitaTextTables.Read(System.IO.Path.GetFileNameWithoutExtension(csvFilename));
+                string value;
+                foreach (string key in new[] { "groupName", "subGroupNames", "effectDescription", "durationSpellMaker", "durationSpellBook", "chance", "magnitude" })
+                    if (baked != null && baked.TryGetValue(key, out value))
+                        vitaStringTable.Add(key, value);
+            }
+            stringTable = vitaStringTable;
+#else
             stringTable = StringTableCSVParser.LoadDictionary(csvFilename);
+#endif
             if (stringTable == null || stringTable.Count == 0)
                 return;
 

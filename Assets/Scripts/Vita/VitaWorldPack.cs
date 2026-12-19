@@ -8,7 +8,7 @@
 // BLOCK.RMB.json, BLOCK-I-buildingN.json) before its loose-file and mod lookups. Where packs share a file, the first pack in Open wins:
 // the PC load order, last-loaded first (DFU asks the last-loaded mod first; see Open).
 // Everything comes as binary (TryGetBlock / TryGetBuilding / TryGetLocation): FullSerializer took 1.5-4 s per Beautiful Cities block on the
-// Vita (wpon2), and locations are read while the world streams in.
+// Vita, and locations are read while the world streams in.
 // settings.ini [Video] VitaBeautifulCities / VitaBeautifulVillages (Mods window); WorldDataReplacement caches what it found, so a
 // change applies from the next game start.
 

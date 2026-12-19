@@ -45,7 +45,7 @@ namespace DaggerfallWorkshop
 
         static string TextFile(string file)
         {
-            string path = Path.Combine(Path.Combine(Application.streamingAssetsPath, "Text"), file);
+            string path = Path.Combine(Path.Combine(VitaLanguage.Root, "Text"), file);
             return File.Exists(path) ? File.ReadAllText(path) : null;
         }
 

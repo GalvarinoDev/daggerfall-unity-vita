@@ -292,6 +292,11 @@ namespace DaggerfallWorkshop.Game
         /// NPCs are only instantiated when player enters their context and layout places them in world.
         /// So a lot can be derived just from player behaviours.
         /// </summary>
+#if UNITY_PSP2 && VITA_PROBES
+        // Test builds only: a switch turns the building key and questor match fixes off, to reproduce the old quest bug
+        public static bool VitaQuestorFixOff;
+#endif
+
         void SetRuntimeData()
         {
             // Get reference to player objects holding world information
@@ -304,7 +309,22 @@ namespace DaggerfallWorkshop.Game
             // Store building key if player inside a building
             // This can be gleaned from any exterior door if one is available
             npcData.buildingKey = 0;
+#if UNITY_PSP2
+            // Door entries lay the interior out over several frames (PlayerEnterExit.VitaLayoutInteriorFrames) and set the exterior doors
+            // and "inside" only at the end, so Start ran before either: every NPC got buildingKey 0, and a quest taken from one saved a
+            // questor that never matched its NPC again (no reward, the guild offering another quest). The interior's entry door is the
+            // same building as ExteriorDoors[0].
+            DaggerfallInterior vitaInterior = GetComponentInParent<DaggerfallInterior>();
+#if VITA_PROBES
+            if (VitaQuestorFixOff)
+                vitaInterior = null;
+#endif
+            if (vitaInterior)
+                npcData.buildingKey = vitaInterior.EntryDoor.buildingKey;
+            else if (playerEnterExit.IsPlayerInsideBuilding)
+#else
             if (playerEnterExit.IsPlayerInsideBuilding)
+#endif
             {
                 if (playerEnterExit.ExteriorDoors != null && playerEnterExit.ExteriorDoors.Length > 0)
                     npcData.buildingKey = playerEnterExit.ExteriorDoors[0].buildingKey;

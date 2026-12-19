@@ -153,6 +153,9 @@ namespace DaggerfallWorkshop.Utility
                     if (i != words.Length - 1)
                         final += " ";
                 }
+#if UNITY_PSP2
+                final = final.Replace(sameWord + " ", string.Empty);
+#endif
 
                 // Store result back into token
                 tokens[token].text = GrammarManager.grammarProcessor.ProcessGrammar(final);
@@ -249,6 +252,9 @@ namespace DaggerfallWorkshop.Utility
                     if (i != words.Length - 1)
                         final += " ";
                 }
+#if UNITY_PSP2
+                final = final.Replace(sameWord + " ", string.Empty);
+#endif
 
                 // Construct signoff
                 if (!string.IsNullOrEmpty(final))
@@ -272,8 +278,29 @@ namespace DaggerfallWorkshop.Utility
         /// </summary>
         string[] GetWords(string text)
         {
+#if UNITY_PSP2
+            // Chinese has no spaces between words, so one "word" can hold several macros and only the first was expanded: a mark and a
+            // space go before each further one, and come out again when the words are put back together
+            int end = 0;
+            Macro macro = GetMacro(text);
+            for (bool first = true; macro.type != MacroTypes.None; first = false)
+            {
+                int start = end + macro.index;
+                if (!first && text.IndexOf(' ', end, start - end) < 0)
+                {
+                    text = text.Insert(start, sameWord + " ");
+                    start += sameWord.Length + 1;
+                }
+                end = start + macro.length;
+                macro = GetMacro(text.Substring(end));
+            }
+#endif
             return text.Split(' ');
         }
+
+#if UNITY_PSP2
+        const string sameWord = "\u0001";
+#endif
 
 
         /// <summary>
@@ -365,7 +392,14 @@ namespace DaggerfallWorkshop.Utility
                     if (macro.type != MacroTypes.ContextMacro)
                         macro.length = suffix.Index + suffix.Length - macro.index;
                     else
+#if UNITY_PSP2
+                    {
+                        macro.length = MacroHelper.TrimMacro(prefix.Value + macro.symbol).Length;
+                        macro.symbol = macro.symbol.Substring(0, macro.length - prefix.Length);
+                    }
+#else
                         macro.length = prefix.Length + macro.symbol.Length;
+#endif
 
                     // Get substring of macro token alone
                     // This is used for replace later

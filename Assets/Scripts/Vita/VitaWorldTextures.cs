@@ -10,6 +10,9 @@
 // now: their emission is a function of the palette index (VitaPalette.WorldEmission), so the shader looks it up (DefaultPalette _EMISSION).
 // Spectral archives hold SetSpectral's indices and use VitaPalette.Spectral's palettes, as the sprite atlases do.
 // A texture the pack lacks falls back to the runtime path and logs "VITANATIVE miss texture".
+// Daggerfall's own records (TEXTURE.000-511) are made on the Vita from the player's files by a C translation of the same steps
+// (VitaTextureFiles.WorldRecord, vita/nativereaders/dfworldtex.c), and so are the terrain tilesets (VitaTextureFiles.TilesetRecord): the
+// shipped pack holds the palette and mod records.
 
 #if UNITY_PSP2
 using System.Collections.Generic;
@@ -51,11 +54,20 @@ public static class VitaWorldTextures
     static VitaPack biomes;
     // SphincterVision Snowless Swamp and Jungle (vita/tools/bake_snowless.sh): winter swamp ground 403 and building sets 408-470
     static VitaPack snowless;
+    // Daggerfall Dungeon Variety (vita/tools/bake_dungeonvariety.sh): archives VitaDungeonVariety.FirstArchive on
+    static VitaPack dungeonVariety;
 #endif
 
     static bool Read(uint key, out System.IntPtr memory, out System.IntPtr data, out int length)
     {
 #if VITA_MODS
+        if (VitaDungeonVariety.Active)      // not the setting: turned off in a dungeon, it applies from the next one
+        {
+            if (dungeonVariety == null)
+                dungeonVariety = new VitaPack(Path.Combine(Path.GetDirectoryName(PackPath), "dungeonvariety.pak"), PackMagic);
+            if (dungeonVariety.Contains(key))
+                return dungeonVariety.Read(key, out memory, out data, out length);
+        }
         if (DaggerfallUnity.Settings.VitaSnowlessSwampJungle)
         {
             if (snowless == null)
@@ -71,6 +83,20 @@ public static class VitaWorldTextures
                 return biomes.Read(key, out memory, out data, out length);
         }
 #endif
+        // Daggerfall's own textures: made from the player's TEXTURE files (VitaTextureFiles.WorldRecord), so the pack needn't ship them
+        if ((key & (PaletteFlag | TilesetFlag)) == 0 && key >> 16 < 512 &&
+            VitaTextureFiles.WorldRecord((int)(key >> 16), (int)(key >> 8 & 0xff), (int)(key & 0xff), out memory, out length))
+        {
+            data = memory;
+            return true;
+        }
+        // (a tileset key is TilesetFlag | archive alone: mod archives from 8192 up share TilesetFlag's bit)
+        if ((key & 0xFFFF0000) == TilesetFlag && (key & 0xFFFF) < 512 &&
+            VitaTextureFiles.TilesetRecord((int)(key & 0xFFFF), out memory, out length))
+        {
+            data = memory;
+            return true;
+        }
         return pack.Read(key, out memory, out data, out length);
     }
 
@@ -88,7 +114,11 @@ public static class VitaWorldTextures
     public static bool Covers(GetTextureSettings settings)
     {
         return settings.vitaPalette && settings.textureFile == null && !settings.atlasSource && settings.borderSize == 0 && !settings.sharpen &&
+#if VITA_MODS
+            !settings.createNormalMap && (settings.archive < 512 || VitaDungeonVariety.IsArchive(settings.archive)) &&
+#else
             !settings.createNormalMap && settings.archive < 512 &&
+#endif
             DaggerfallUnity.Instance.MaterialReader.MainFilterMode == FilterMode.Point;
     }
 

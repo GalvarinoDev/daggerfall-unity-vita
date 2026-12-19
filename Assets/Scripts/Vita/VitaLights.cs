@@ -124,7 +124,7 @@ public class VitaLights : MonoBehaviour
         bool outside = enterExit && !enterExit.IsPlayerInside;
         float pickFactor = outside ? outdoorReachFactor : reachFactor;
         // Pause menu "Fire light": brightness x boost, reach x half the boost (200% = twice as bright, 1.5x as far). Per area so 100% looks
-        // like PC DFU everywhere (cmp4, 63 same-save stops vs PC 1.1.1): dungeons x1, building interiors x0.5, outside x0.7
+        // like PC DFU everywhere (63 stops from one save compared with PC DFU 1.1.1): dungeons x1, building interiors x0.5, outside x0.7
         float area = outside ? 0.7f : enterExit && enterExit.IsPlayerInsideBuilding ? 0.5f : 1f;
         float boost = DaggerfallWorkshop.DaggerfallUnity.Settings.VitaFireLight / 100f * area, reach = 1f + (boost - 1f) * 0.5f;
         Vector2 warm = warmthLevels[Mathf.Clamp(Warmth >= 0 ? Warmth : DaggerfallWorkshop.DaggerfallUnity.Settings.VitaFireColour, 0, warmthLevels.Length - 1)];
@@ -224,7 +224,7 @@ public class VitaLights : MonoBehaviour
         }
 
         // Slots 2-3 empty (picks fill from slot 0; usually just IndirectLight, or the torch + IndirectLight): VitaFillVertexLights evaluates
-        // slots 0-1 only, same result. The 4 lights were ~5 ms of a forest frame in the billboard batches' vertex program (forest3)
+        // slots 0-1 only, same result. The 4 lights were ~5 ms of a forest frame in the billboard batches' vertex program
         bool fillTwo = (count < 3 || picked[2] == null) && !NoFillTwo;
         if (fillTwo != fillTwoOn)
         {

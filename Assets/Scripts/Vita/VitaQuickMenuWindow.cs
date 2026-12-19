@@ -13,7 +13,7 @@
 //   Any page: D-pad Left/Right tap = put the slice on hotkey 1/2, hold = 3/4 (the same again clears it). In play the D-pad Left/Right
 //            tap/hold uses them (DaggerfallHUD): spells cast at once, weapons are drawn, potions drunk, magic items used.
 // Looks like the classic UI: inventory stone, the large HUD's spell/weapon/magic item buttons as page tabs, the classic font.
-// Action ring (hold D-pad Down, actionRing): Talk, Info, Grab, Rest, Status, Map, Automap, Steal; the right stick picks, releasing Down chooses.
+// Action ring (hold D-pad Down, actionRing): Talk, Info, Grab, Rest, Character Sheet, Map, Automap, Steal, with the status text beside it; the right stick picks, releasing Down chooses.
 // (Use Magic Item is on the L ring's Items page instead.)
 
 #if UNITY_PSP2
@@ -29,6 +29,7 @@ using DaggerfallWorkshop.Game.Entity;
 using DaggerfallWorkshop.Game.Formulas;
 using DaggerfallWorkshop.Game.Items;
 using DaggerfallWorkshop.Game.MagicAndEffects;
+using DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects;
 using DaggerfallWorkshop.Game.UserInterface;
 using DaggerfallWorkshop.Game.UserInterfaceWindows;
 using DaggerfallWorkshop.Utility;
@@ -42,6 +43,7 @@ public class VitaQuickMenuWindow : DaggerfallPopupWindow
     // smaller scales drop rows and columns (missing strokes), so Chinese labels stay at 1
     static float labelScale { get { return Font.IsSDFCapable ? 1f : 0.75f; } }
     const float minLabelScale = 0.55f;
+    const float minWordScale = 0.45f;       // one long word ("Charakterbogen") gets smaller rather than broken in the middle
     const float stickPick = 0.35f;      // stick diagonals don't reach the corners
     // Ring in native 320x200 space; its texture has ringScale pixels per native pixel with smoothed edges (the stone keeps its classic texels)
     const int R = 74, r = 26, ringSize = 2 * R + 2, ringScale = 2, ringPx = ringSize * ringScale;
@@ -126,6 +128,7 @@ public class VitaQuickMenuWindow : DaggerfallPopupWindow
             ringHint.Add(new KeyValuePair<Glyph, string>(Glyph.StickR, Text("vitaQuickPick")));
             ringHint.Add(new KeyValuePair<Glyph, string>(Glyph.DPadDown, Text("vitaQuickRelease")));
             hintParts.AddRange(GlyphHint(ringHint, NativePanel, true));
+            ShowStatus();
             ShowPage(0);
             return;
         }
@@ -151,6 +154,81 @@ public class VitaQuickMenuWindow : DaggerfallPopupWindow
         Box(new Vector2(4, 185), new Vector2(312, 13), stoneBar, true);
         hint = Label("", Vector2.zero, labelScale, NativePanel);
         ShowPage(0);
+    }
+
+    // The status messages (place, time, legal standing; then health), always shown beside the action ring: the first half of the
+    // status lines on the left, the rest and the health lines on the right
+    void ShowStatus()
+    {
+        List<string> lines = TokenLines(DaggerfallUnity.Instance.TextProvider.GetRSCTokens(22));
+        List<string> right = lines.GetRange((lines.Count + 1) / 2, lines.Count / 2);
+        lines.RemoveRange((lines.Count + 1) / 2, lines.Count / 2);
+        right.AddRange(TokenLines(HealthTokens()));
+        float side = centre.x - R - 6, lineHeight = Font.GlyphHeight * labelScale + 1;
+        for (int k = 0; k < 2; k++)
+        {
+            float y = 40;
+            foreach (string text in k == 0 ? lines : right)
+                foreach (string line in Fit(text, side, 6, labelScale))
+                {
+                    TextLabel label = Label(line, Vector2.zero, labelScale, NativePanel);
+                    label.Position = new Vector2(k == 0 ? 3 : Mathf.Round(320 - 3 - label.TextWidth), Mathf.Round(y));
+                    y += lineHeight;
+                }
+        }
+    }
+
+    // One string per line of a message, macros expanded (as the message box lays them out)
+    static List<string> TokenLines(TextFile.Token[] tokens)
+    {
+        MacroHelper.ExpandMacros(ref tokens);
+        List<string> lines = new List<string>();
+        string line = "";
+        foreach (TextFile.Token t in tokens)
+        {
+            if (t.formatting == TextFile.Formatting.Text || t.formatting == TextFile.Formatting.TextHighlight ||
+                t.formatting == TextFile.Formatting.TextQuestion || t.formatting == TextFile.Formatting.TextAnswer)
+                line += t.text;
+            else if (t.formatting == TextFile.Formatting.PositionPrefix)
+                line += " ";
+            else if (t.formatting == TextFile.Formatting.NewLine || t.formatting == TextFile.Formatting.Nothing ||
+                t.formatting == TextFile.Formatting.JustifyLeft || t.formatting == TextFile.Formatting.JustifyCenter)
+            {
+                if (line.Trim().Length > 0)
+                    lines.Add(line.Trim());
+                line = "";
+            }
+        }
+        if (line.Trim().Length > 0)
+            lines.Add(line.Trim());
+        return lines;
+    }
+
+    // The status window's health message, as DaggerfallUI.CreateHealthStatusBox picks it (without making a message box)
+    static TextFile.Token[] HealthTokens()
+    {
+        EntityEffectManager effects = GameManager.Instance.PlayerEffectManager;
+        TextFile.Token[] tokens = null;
+        if (effects.DiseaseCount > 0)
+            foreach (LiveEffectBundle bundle in effects.DiseaseBundles)
+                foreach (IEntityEffect effect in bundle.liveEffects)
+                {
+                    DiseaseEffect disease = effect as DiseaseEffect;
+                    if (disease != null && disease.IncubationOver)
+                        tokens = tokens == null ? disease.ContractedMessageTokens : TextFile.AppendTokens(tokens, disease.ContractedMessageTokens);
+                }
+        bool poisoned = false;
+        if (effects.PoisonCount > 0)
+            foreach (LiveEffectBundle bundle in effects.PoisonBundles)
+                foreach (IEntityEffect effect in bundle.liveEffects)
+                {
+                    PoisonEffect poison = effect as PoisonEffect;
+                    if (poison != null && poison.CurrentState != PoisonEffect.PoisonStates.Waiting)
+                        poisoned = true;
+                }
+        if (poisoned)
+            tokens = tokens == null ? DaggerfallUnity.Instance.TextProvider.GetRSCTokens(117) : TextFile.AppendTokens(tokens, DaggerfallUnity.Instance.TextProvider.GetRSCTokens(117));
+        return tokens ?? DaggerfallUnity.Instance.TextProvider.GetRSCTokens(18);
     }
 
     // Classic art cut from the game's own images: INVE00I0 (inventory stone), MAIN00I0 (large HUD buttons)
@@ -346,7 +424,7 @@ public class VitaQuickMenuWindow : DaggerfallPopupWindow
 
     public static bool TestHold;    // test harness: open without the button held (shots)
 
-    // Test harness: forget the shared textures, so the next open makes them again (VitaUiPack A/B)
+    // Test harness: forget the shared textures, so the next open makes them again (A/B switch for test builds)
     public static void ResetShared()
     {
         FreeRing();
@@ -554,7 +632,7 @@ public class VitaQuickMenuWindow : DaggerfallPopupWindow
             box.Outline.Enabled = true;
             box.Outline.Color = lightEdge;
             box.Outline.Sides = Sides.Top | Sides.Left;
-            Panel shade = new Panel { Size = size };     // ResizeToFill drew this as a stray line across the box's top-left (seen 11-13 .. 11-14)
+            Panel shade = new Panel { Size = size };     // ResizeToFill drew this as a stray line across the box's top-left
             shade.Outline.Enabled = true;
             shade.Outline.Color = darkEdge;
             shade.Outline.Sides = Sides.Bottom | Sides.Right;
@@ -634,7 +712,8 @@ public class VitaQuickMenuWindow : DaggerfallPopupWindow
             if (ch >= 0x2E80)
                 return labelScale;
         float scale = labelScale;
-        while (scale > minLabelScale && string.Join(" ", Fit(text, maxWidth, maxLines, scale).ToArray()) != text)
+        float min = text.IndexOf(' ') < 0 ? minWordScale : minLabelScale;
+        while (scale > min && string.Join(" ", Fit(text, maxWidth, maxLines, scale).ToArray()) != text)
             scale -= 0.025f;
         return scale;
     }
@@ -865,7 +944,7 @@ public class VitaQuickMenuWindow : DaggerfallPopupWindow
         entries.Add(new Entry { kind = Kind.Mode, mode = PlayerActivateModes.Info, name = Text("vitaModeInfo") });
         entries.Add(new Entry { kind = Kind.Mode, mode = PlayerActivateModes.Grab, name = Text("vitaModeGrab") });
         entries.Add(new Entry { kind = Kind.Rest, name = Text("vitaRest") });
-        entries.Add(new Entry { kind = Kind.Status, name = Text("vitaStatus") });
+        entries.Add(new Entry { kind = Kind.Status, name = Text("vitaCharacterSheet") });     // the status itself is always shown beside the ring
         entries.Add(new Entry { kind = Kind.Map, name = Text("vitaMap"), above = Text("vitaMapAbove") });
         entries.Add(new Entry { kind = Kind.Automap, name = Text("vitaAutomap") });
         entries.Add(new Entry { kind = Kind.Mode, mode = PlayerActivateModes.Steal, name = Text("vitaModeSteal") });
@@ -1261,7 +1340,7 @@ public class VitaQuickMenuWindow : DaggerfallPopupWindow
         else if (e.kind == Kind.Automap)
             DaggerfallUI.PostMessage(DaggerfallUIMessages.dfuiOpenAutomap);
         else if (e.kind == Kind.Status)
-            DaggerfallUI.PostMessage(DaggerfallUIMessages.dfuiStatusInfo);
+            DaggerfallUI.PostMessage(DaggerfallUIMessages.dfuiOpenCharacterSheetWindow);
     }
 
     void Use(Entry e, EquipSlots hand)
@@ -1441,7 +1520,7 @@ public class VitaQuickMenuWindow : DaggerfallPopupWindow
 
     // Both saved for the current character only: "<character name>|<L action>", "<character name>|<key 1>|..|<key 4>"
     // The L action is a spell name, or "M:<item UID>" for a magic item's cast-when-used power (as its hotkey key).
-    // ponytail: one character's set at a time (another character starts empty); a list per character if players ask
+    // One character's set at a time (another character starts empty); a list per character if players ask for it
     static string LValue()
     {
         string saved = DaggerfallUnity.Settings.VitaQuickSpell;

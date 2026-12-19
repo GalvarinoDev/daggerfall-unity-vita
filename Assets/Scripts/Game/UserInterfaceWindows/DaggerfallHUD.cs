@@ -213,6 +213,8 @@ namespace DaggerfallWorkshop.Game.UserInterfaceWindows
         // shows nothing, so the bars don't give the stalker away.
         const float vitaCombatCheckInterval = 0.5f, vitaCombatLinger = 3f, vitaLowHealth = 0.35f;
         float vitaNextCombatCheck, vitaCombatUntil;
+        TextLabel vitaConsoleHint;
+        Panel vitaConsoleGlyph;
         bool vitaHunted, vitaInCombat;
         int vitaLastHealth = -1;
 
@@ -396,7 +398,8 @@ namespace DaggerfallWorkshop.Game.UserInterfaceWindows
             else if (press == 2)
                 uiManager.PushWindow(new VitaHudStyleWindow(uiManager, this));
 
-            // Circle: tap = inventory, or drops a readied spell (PC: AbortSpell); hold = transport (horse, cart; the dragon: land / get off)
+            // Circle: tap = inventory, or drops a readied spell
+            // (PC: AbortSpell); hold = transport (horse, cart; the dragon: land / get off)
             press = VitaTapHold(KeyCode.JoystickButton1);
             if (press == 1)
             {
@@ -432,7 +435,7 @@ namespace DaggerfallWorkshop.Game.UserInterfaceWindows
             else if (press == 2)
                 GameManager.Instance.WeaponManager.VitaToggleHand();
 
-            // D-pad Up: tap = travel map, hold = automap (swapped by the pause menu's VitaDpadUpAutomap option)
+            // D-pad Up: tap = automap, hold = travel map (swapped by the pause menu's VitaDpadUpAutomap option)
             press = VitaTapHold(KeyCode.JoystickButton8);
             if (press > 0)
                 DaggerfallUI.PostMessage((press == 1) != DaggerfallUnity.Settings.VitaDpadUpAutomap
@@ -466,6 +469,20 @@ namespace DaggerfallWorkshop.Game.UserInterfaceWindows
                 DaggerfallUI.PostMessage(DaggerfallUIMessages.dfuiOpenQuestJournalWindow);
 #endif
 #if UNITY_PSP2 && !UNITY_EDITOR
+            // The console stays up after its keyboard is closed: Triangle and "Open the keyboard" (in the player's language) say how
+            // to get the keyboard back
+            bool consoleHint = Wenzil.Console.ConsoleUI.VitaOpen && !VitaKeyboard.IsOpen;
+            if (consoleHint && vitaConsoleHint == null)
+            {
+                VitaQuickMenuWindow.MakeGlyphs();
+                vitaConsoleHint = DaggerfallUI.AddTextLabel(DaggerfallUI.DefaultFont, Vector2.zero, TextManager.Instance.GetLocalizedText("vitaOpenKeyboard"), NativePanel);
+                vitaConsoleGlyph = VitaQuickMenuWindow.GlyphPanel(VitaQuickMenuWindow.Glyph.Triangle, Vector2.zero, NativePanel);
+                float left = Mathf.Round(160 - (vitaConsoleGlyph.Size.x + 3 + vitaConsoleHint.TextWidth) / 2);
+                vitaConsoleGlyph.Position = new Vector2(left, 140);
+                vitaConsoleHint.Position = new Vector2(left + vitaConsoleGlyph.Size.x + 3, 140);
+            }
+            if (vitaConsoleHint != null)
+                vitaConsoleHint.Enabled = vitaConsoleGlyph.Enabled = consoleHint;
             UnityEngine.PSVita.PSVitaInput.secondaryTouchIsScreenSpace = true;
             Touch[] rear = UnityEngine.PSVita.PSVitaInput.touchesSecondary;
             if (rear.Length > 0)
@@ -533,6 +550,11 @@ namespace DaggerfallWorkshop.Game.UserInterfaceWindows
         int VitaTapHold(KeyCode key)
         {
             int b = key - KeyCode.JoystickButton0;
+            if (Wenzil.Console.ConsoleUI.VitaOpen)
+            {
+                vitaHeld[b] = false;
+                return 0;
+            }
             if (Input.GetKeyDown(key))
             {
                 vitaHeld[b] = true;

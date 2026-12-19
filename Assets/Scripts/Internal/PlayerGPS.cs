@@ -1166,6 +1166,12 @@ namespace DaggerfallWorkshop
 
             // Get discovered location
             int mapPixelID = MapsFile.GetMapPixelIDFromLongitudeLatitude((int)CurrentLocation.MapTableData.Longitude, CurrentLocation.MapTableData.Latitude);
+#if UNITY_PSP2
+            // Runs on every save load here (VitaSaveNames): a save made near a town the player never entered has no entry for it, and
+            // the exception skipped every later OnLoad handler
+            if (!HasDiscoveredLocation(mapPixelID))
+                return;
+#endif
             DiscoveredLocation dl = discoveredLocations[mapPixelID];
             if (dl.discoveredBuildings == null || dl.discoveredBuildings.Count == 0)
                 return;
@@ -1182,6 +1188,11 @@ namespace DaggerfallWorkshop
                 // Ignore residences
                 if (RMBLayout.IsResidence(buildingSummary.BuildingType))
                     continue;
+#if UNITY_PSP2
+                // A quest's own name for the building stays (called on every location here, upstream only from the console)
+                if (db.isOverrideName)
+                    continue;
+#endif
 
                 // Expand building name
                 string displayName = BuildingNames.GetName(
@@ -1338,7 +1349,12 @@ namespace DaggerfallWorkshop
                     buildingSummary.NameSeed,
                     buildingSummary.BuildingType,
                     buildingSummary.FactionId,
+#if UNITY_PSP2
+                    // the city's name in the game's language, as in every other building name (was the English one in shop names)
+                    TextManager.Instance.GetLocalizedLocationName(buildingDirectory.LocationData.MapTableData.MapId, buildingDirectory.LocationData.Name),
+#else
                     buildingDirectory.LocationData.Name,
+#endif
                     TextManager.Instance.GetLocalizedRegionName(buildingDirectory.LocationData.RegionIndex));
             }
             buildingDiscoveryData.factionID = buildingSummary.FactionId;

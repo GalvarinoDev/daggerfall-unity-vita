@@ -52,7 +52,11 @@ public class StringTableCSVParser
                 filename += csvExt;
 
             // Load patch file if present
+#if UNITY_PSP2
+            string path = Path.Combine(VitaLanguage.Root, textString, filename);
+#else
             string path = Path.Combine(Application.streamingAssetsPath, textString, filename);
+#endif
             if (File.Exists(path))
                 csvText = ReadAllText(path);
             else

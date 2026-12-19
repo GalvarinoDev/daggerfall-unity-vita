@@ -20,9 +20,25 @@ public static class VitaTextTables
 
     static VitaPack pack;
 
+    /// <summary>A collection of another language in the package (the names saved games may hold, VitaSaveNames): not kept, no miss logged.</summary>
+    public static VitaStringTable ReadOther(string code, string collection)
+    {
+        string folder = Path.Combine(Path.Combine(Path.Combine(Application.streamingAssetsPath, "Lang"), code), "VitaNative");
+        var other = new VitaPack(Path.Combine(folder, "strings.pak"), PackMagic);
+        uint key = VitaPack.NameKey(collection);
+        try
+        {
+            return (other.Contains(key) ? Read(other, key) : null) ?? new VitaStringTable();
+        }
+        finally
+        {
+            other.Close();
+        }
+    }
+
     public static string PackPath
     {
-        get { return Path.Combine(Path.Combine(Application.streamingAssetsPath, "VitaNative"), "strings.pak"); }
+        get { return Path.Combine(Path.Combine(VitaLanguage.Root, "VitaNative"), "strings.pak"); }
     }
 
     /// <summary>The baked table of a collection (empty if it has no CSV), or null: no pack, or a damaged record (logged).</summary>
@@ -33,6 +49,14 @@ public static class VitaTextTables
         uint key = VitaPack.NameKey(collection);
         if (pack.Count > 0 && !pack.Contains(key))
             return new VitaStringTable();    // the bake took every CSV there is: this collection has none (e.g. Internal_Quests)
+        VitaStringTable table = Read(pack, key);
+        if (table == null && pack.Count > 0)
+            Debug.LogFormat("VITANATIVE miss strings {0}", collection);
+        return table;
+    }
+
+    static VitaStringTable Read(VitaPack pack, uint key)
+    {
         System.IntPtr memory = System.IntPtr.Zero, data;
         int length;
         try
@@ -45,8 +69,6 @@ public static class VitaTextTables
                 if (System.BitConverter.ToInt32(bytes, 0) == Magic && System.BitConverter.ToUInt32(bytes, 4) == key)
                     table = VitaStringTable.FromRows(bytes, 12, System.BitConverter.ToInt32(bytes, 8));    // no objects per row
             }
-            if (table == null && pack.Count > 0)
-                Debug.LogFormat("VITANATIVE miss strings {0}", collection);
             return table;
         }
         finally

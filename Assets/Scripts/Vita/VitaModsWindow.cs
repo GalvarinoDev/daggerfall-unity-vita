@@ -21,8 +21,16 @@ public class VitaModsWindow : DaggerfallPopupWindow
         public string[] needs;      // rows (Name) this mod needs: on with it; turning one of them off turns this off (PC's dependencies)
         public string[] alsoOn;     // rows turned on with this one, not needed by it: turning them off leaves this on
         public string Name { get { return row ?? title; } }
+        public string Key { get { return System.Text.RegularExpressions.Regex.Replace(Name, "[^A-Za-z]", ""); } }
         public Func<bool> get;
         public Action<bool> set;
+    }
+
+    // Translated builds have the window's text in their string tables; English is the text in this file
+    static string T(string key, string english)
+    {
+        string text;
+        return DaggerfallWorkshop.Utility.TextProvider.GetVitaStringTable("Internal_Strings").TryGetValue(key, out text) ? text : english;
     }
 
     static Entry[] Entries()
@@ -62,6 +70,9 @@ public class VitaModsWindow : DaggerfallPopupWindow
             new Entry { title = "Fixed Dungeon Exteriors", row = "Dungeon Exteriors", author = "Cliffworms", version = "1.4.4",
                 description = "1,750 dungeon entrances that fit the dungeon: castles for castles, graveyards for crypts, ruins, cairns, trees for harpy nests.",
                 get = () => s.VitaFixedDungeonExteriors, set = v => s.VitaFixedDungeonExteriors = v },
+            new Entry { title = "Daggerfall Dungeon Variety", row = "Dungeon Variety", author = "demifiend000", version = "1.3",
+                description = "Every dungeon type gets its own walls, floors and doors: crypts, mines, harpy nests, vampire haunts and more. Main story dungeons stay as they are.",
+                get = () => s.VitaDungeonVariety, set = v => s.VitaDungeonVariety = v },
             // Resource mods: only the town mods above place their pieces, but every built-in mod gets a switch
             new Entry { title = "Daggerfall Expanded Textures", row = "Expanded Textures", author = "Ninelan-Ruinar", version = "1.3.0",
                 description = "Models, textures and flats the town mods build with: chimneys, banners, gargoyles, signs. Turning it off turns off Cities, Villages, Desert Architecture, Finding My Religion, World of Daggerfall and Biomes.",
@@ -92,7 +103,7 @@ public class VitaModsWindow : DaggerfallPopupWindow
                 get = () => s.VitaTravelOptions, set = v => s.VitaTravelOptions = v },
 #endif
             new Entry { title = "World of Daggerfall", row = "World of Daggerfall", author = "World of Daggerfall Team", version = "0.4.0",
-                description = "Thousands of new places in the wilderness: farms, ruins, bandit camps and forts, guard towers, docks and bridges. Its rocks and mountains are not in yet. By Kamer, carademono, Cliffworms and JayH, with Location Loader by UncannyValley and KABoissonneault.",
+                description = "Thousands of new places in the wilderness: farms, ruins, bandit camps and forts, guard towers, docks, bridges, rocks and mountains. By Kamer, carademono, Cliffworms and JayH, with Location Loader by UncannyValley and KABoissonneault.",
                 needs = new[] { "Expanded Textures" },
                 get = () => s.VitaWorldOfDaggerfall, set = v => s.VitaWorldOfDaggerfall = v },
             new Entry { title = "World of Daggerfall - Terrain", row = "WoD Terrain", author = "monobelisk, Freak2121, carademono & Ninelan", version = "1.5.0",
@@ -128,8 +139,8 @@ public class VitaModsWindow : DaggerfallPopupWindow
     {
         // First row: every mod on or off at once
         Entry[] mods = Entries();
-        Entry all = new Entry { title = "Enable all mods", version = "",
-            description = "Turns every mod in this list on at once. Untick it to turn them all off again.",
+        Entry all = new Entry { title = T("vitaModsAll", "Enable all mods"), version = "",
+            description = T("vitaModsAllInfo", "Turns every mod in this list on at once. Untick it to turn them all off again."),
             get = () => Array.TrueForAll(mods, m => m.get()) };
         all.set = v => { foreach (Entry m in mods) Set(m, v); };
         entries = new Entry[mods.Length + 1];
@@ -139,7 +150,7 @@ public class VitaModsWindow : DaggerfallPopupWindow
         Panel frame = Box(new Vector2(6, 6), new Vector2(308, 188), DaggerfallUI.DaggerfallDefaultTextColor);
         frame.BackgroundColor = new Color(0.11f, 0.09f, 0.08f);
 
-        Label("Mods: PC mods built into the Vita port", new Vector2(0, 6), 0, true);
+        Label(T("vitaModsTitle", "PC mods in the Vita port"), new Vector2(0, 8), 0, true).TextScale = 0.8f;
 
         Box(new Vector2(14, 16), new Vector2(140, 166), Color.gray);
         rows = new Button[entries.Length];
@@ -154,7 +165,7 @@ public class VitaModsWindow : DaggerfallPopupWindow
             row.OnMouseClick += (sender, position) => { Toggle(index); Show(index); };
             rows[i] = row;
         }
-        Label("Cross: on/off   Circle: back", new Vector2(14, 186), 140, true).TextColor = Color.gray;
+        Label(T("vitaModsHint", "Cross: on/off   Circle: back"), new Vector2(14, 186), 140, true).TextColor = Color.gray;
 
         Box(new Vector2(160, 16), new Vector2(146, 166), Color.gray);
         title = Label("", new Vector2(165, 25), 0, false);
@@ -207,14 +218,15 @@ public class VitaModsWindow : DaggerfallPopupWindow
         }
         // TextLabel draws "\n" as an unknown glyph: one label per line
         Entry e = entries[index];
-        status.Text = "Status: " + (e.get() ? "On" : "Off");
+        status.Text = e.get() ? T("vitaModsOn", "Status: On") : T("vitaModsOff", "Status: Off");
         if (index == shown)
             return;
         shown = index;
         title.Text = e.title;
-        author.Text = e.author != null ? "Author: " + e.author : "";
-        version.Text = e.version != "" ? "Version: " + e.version : "";
-        description.Text = e.description;
+        author.Text = e.author != null ? string.Format(T("vitaModsAuthor", "Author: {0}"), T("vitaModAuthor" + e.Key, e.author)) : "";
+        version.Text = e.version != "" ? string.Format(T("vitaModsVersion", "Version: {0}"), T("vitaModVersion" + e.Key, e.version)) : "";
+        description.TextScale = 1;
+        description.Text = T("vitaMod" + e.Key, e.description);
         // Stacked by height: the title and author may take two lines; empty lines take no space
         float y = 25;
         title.Position = new Vector2(165, y);
@@ -227,6 +239,9 @@ public class VitaModsWindow : DaggerfallPopupWindow
             y += 9;
         status.Position = new Vector2(165, y);
         description.Position = new Vector2(165, y + 14);
+        // The longest translations don't fit the box at full size
+        for (float scale = 0.95f; scale > 0.7f && description.Size.y > 180 - (y + 14); scale -= 0.05f)
+            description.TextScale = scale;
     }
 
     public override void OnPop()

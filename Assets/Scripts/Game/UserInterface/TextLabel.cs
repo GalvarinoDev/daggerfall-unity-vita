@@ -238,12 +238,21 @@ namespace DaggerfallWorkshop.Game.UserInterface
             base.Update();
         }
 
+#if UNITY_PSP2 && VITA_PROBES
+        // Test builds only: logs every label's text as it is drawn, to check which language shows
+        public static System.Action<string> VitaDrawn;
+
+#endif
         public override void Draw()
         {
             base.Draw();
 
             if (font == null || string.IsNullOrEmpty(text))
                 return;
+#if UNITY_PSP2 && VITA_PROBES
+            if (VitaDrawn != null)
+                VitaDrawn(text);
+#endif
 
             // Need to recalculate layout if SDF state or scale changes (e.g. window resized)
             // Do this before drawing so that even unparented label get a chance to recalibrate if needed

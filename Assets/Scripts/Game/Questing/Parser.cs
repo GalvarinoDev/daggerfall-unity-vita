@@ -291,6 +291,11 @@ namespace DaggerfallWorkshop.Game.Questing
 
                         // Read line
                         string textLine = lines[++i].TrimEnd('\r');
+#if UNITY_PSP2
+                        // A line of spaces before a "--" comment ends the message too (the Chinese tutorial showed its author's note)
+                        if (textLine.Trim().Length == 0 && i + 1 < lines.Count && lines[i + 1].StartsWith("--"))
+                            break;
+#endif
                         if (string.IsNullOrEmpty(textLine))
                         {
                             // Sometimes quest author will forget single space in front of an empty message line
@@ -382,6 +387,11 @@ namespace DaggerfallWorkshop.Game.Questing
 
                         // Read line
                         string text = lines[++i].TrimEnd('\r');
+#if UNITY_PSP2
+                        // A line of spaces before a "--" comment ends the message too (the Chinese tutorial showed its author's note)
+                        if (text.Trim().Length == 0 && i + 1 < lines.Count && lines[i + 1].StartsWith("--"))
+                            break;
+#endif
                         if (string.IsNullOrEmpty(text))
                         {
                             // Sometimes quest author will forget single space in front of an empty message line

@@ -231,105 +231,106 @@ public static class VitaSaveCodec
         { typeof(global::DaggerfallWorkshop.Game.Questing.Person), 311 },
         { typeof(global::DaggerfallWorkshop.Game.Questing.Place), 312 },
         { typeof(global::Wenzil.Console.NoSuchCommandException), 313 },
-        { typeof(global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.Shield.SaveData_v1), 314 },
-        { typeof(global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.DrainEffect.SaveData_v1), 315 },
-        { typeof(global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.VampiricFortifyEffect.SaveData_v1), 317 },
-        { typeof(global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.DiseaseEffect.SaveData_v1), 318 },
-        { typeof(global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.Teleport.SaveData_v1), 319 },
-        { typeof(global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.PoisonEffect.SaveData_v1), 320 },
-        { typeof(global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.FortifyEffect.SaveData_v1), 322 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.AddAsQuestor.SaveData_v1), 323 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.AddDialog.SaveData_v1), 324 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.AddFace.SaveData_v1), 325 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.CastEffectDo.SaveData_v1), 326 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.CastSpellDo.SaveData_v1), 327 },
-        { typeof(global::DaggerfallConnect.Save.SpellRecord.EffectRecordData), 329 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.CastSpellOnFoe.SaveData_v1), 330 },
-        { typeof(global::DaggerfallWorkshop.Game.MagicAndEffects.SpellReference), 331 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.ChangeFoeInfighting.SaveData_v1), 332 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.ChangeFoeTeam.SaveData_v1), 333 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.ChangeReputeWith.SaveData_v1), 334 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.ClearTask.SaveData_v1), 335 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.ClickedFoe.SaveData_v1), 336 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.ClickedItem.SaveData_v1), 337 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.ClickedNpc.SaveData_v1), 338 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.Climate.SaveData_v1), 339 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.CreateFoe.SaveData_v1), 342 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.CreateNpc.SaveData_v1), 343 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.CreateNpcAt.SaveData_v1), 344 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.CurePcDisease.SaveData_v1), 345 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.DailyFrom.SaveData_v1), 347 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.DestroyNpc.SaveData_v1), 348 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.DialogLink.SaveData_v1), 349 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.DropAsQuestor.SaveData_v1), 350 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.DropFace.SaveData_v1), 351 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.DroppedItemAtPlace.SaveData_v1), 352 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.EndQuest.SaveData_v1), 353 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.Enemies.SaveData_v1), 354 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.GetItem.SaveData_v1), 355 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.GiveItem.SaveData_v1), 356 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.GivePc.SaveData_v1), 357 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.HaveItem.SaveData_v1), 358 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.HideNpc.SaveData_v1), 359 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.InjuredFoe.SaveData_v1), 360 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.ItemUsedDo.SaveData_v1), 361 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.JournalNote.SaveData_v1), 362 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.KilledFoe.SaveData_v1), 363 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.KillFoe.SaveData_v1), 364 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.LegalRepute.SaveData_v1), 365 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.LevelCompleted.SaveData_v1), 366 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.LogMessage.SaveData_v1), 367 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.MakePcDiseased.SaveData_v1), 368 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.MakePermanent.SaveData_v1), 369 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.MuteNpc.SaveData_v1), 370 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.PayMoney.SaveData_v1), 371 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.PcAt.SaveData_v1), 372 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.PickOneOf.SaveData_v1), 373 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.PlaceFoe.SaveData_v1), 374 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.PlaceItem.SaveData_v1), 375 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.PlaceNpc.SaveData_v1), 377 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.PlaySong.SaveData_v1), 378 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.PlaySound.SaveData_v1), 380 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.PlayVideo.SaveData_v1), 381 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.Prompt.SaveData_v1), 382 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.PromptMulti.SaveData_v1), 383 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.RemoveFoe.SaveData_v1), 384 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.RemoveLogMessage.SaveData_v1), 385 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.ReputeExceedsDo.SaveData_v1), 386 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.RestoreNpc.SaveData_v1), 387 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.RestrainFoe.SaveData_v1), 388 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.RevealLocation.SaveData_v1), 389 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.RumorMill.SaveData_v1), 390 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.RunQuest.SaveData_v1), 391 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.Say.SaveData_v1), 393 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.Season.SaveData_v1), 394 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.SetPlayerCrime.SaveData_v1), 396 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.SpawnCityGuards.SaveData_v1), 397 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.StartQuest.SaveData_v1), 398 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.StartStopTimer.SaveData_v1), 399 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.StartTask.SaveData_v1), 400 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.TakeItem.SaveData_v1), 401 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.TeleportPc.SaveData_v1), 402 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.TotingItemAndClickedNpc.SaveData_v1), 403 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.UnrestrainFoe.SaveData_v1), 404 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.UnsetTask.SaveData_v1), 405 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.Weather.SaveData_v1), 406 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.WhenAttributeLevel.SaveData_v1), 407 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.WhenNpcIsAvailable.SaveData_v1), 408 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.WhenPcEntersExits.SaveData_v1), 409 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.WhenReputeWith.SaveData_v1), 411 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.WhenSkillLevel.SaveData_v1), 412 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.WhenTask.SaveData_v1), 413 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.WhenTask.Evaluation), 415 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.WorldUpdate.SaveData_v1), 417 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.Clock.SaveData_v1), 418 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.Foe.SaveData_v1), 419 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.Foe.SaveData_v2), 421 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.Item.SaveData_v1), 422 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.Person.SaveData_v1), 423 },
-        { typeof(global::DaggerfallWorkshop.Game.Questing.Place.SaveData_v1), 424 },
-        { typeof(global::DaggerfallWorkshop.SiteDetails), 426 },
-        { typeof(global::DaggerfallWorkshop.QuestMarker), 428 },
+        { typeof(global::DaggerfallWorkshop.Utility.AssetInjection.WorldDataReplacementException), 314 },
+        { typeof(global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.Shield.SaveData_v1), 315 },
+        { typeof(global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.DrainEffect.SaveData_v1), 316 },
+        { typeof(global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.VampiricFortifyEffect.SaveData_v1), 318 },
+        { typeof(global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.DiseaseEffect.SaveData_v1), 319 },
+        { typeof(global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.Teleport.SaveData_v1), 320 },
+        { typeof(global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.PoisonEffect.SaveData_v1), 321 },
+        { typeof(global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.FortifyEffect.SaveData_v1), 323 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.AddAsQuestor.SaveData_v1), 324 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.AddDialog.SaveData_v1), 325 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.AddFace.SaveData_v1), 326 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.CastEffectDo.SaveData_v1), 327 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.CastSpellDo.SaveData_v1), 328 },
+        { typeof(global::DaggerfallConnect.Save.SpellRecord.EffectRecordData), 330 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.CastSpellOnFoe.SaveData_v1), 331 },
+        { typeof(global::DaggerfallWorkshop.Game.MagicAndEffects.SpellReference), 332 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.ChangeFoeInfighting.SaveData_v1), 333 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.ChangeFoeTeam.SaveData_v1), 334 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.ChangeReputeWith.SaveData_v1), 335 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.ClearTask.SaveData_v1), 336 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.ClickedFoe.SaveData_v1), 337 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.ClickedItem.SaveData_v1), 338 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.ClickedNpc.SaveData_v1), 339 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.Climate.SaveData_v1), 340 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.CreateFoe.SaveData_v1), 343 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.CreateNpc.SaveData_v1), 344 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.CreateNpcAt.SaveData_v1), 345 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.CurePcDisease.SaveData_v1), 346 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.DailyFrom.SaveData_v1), 348 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.DestroyNpc.SaveData_v1), 349 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.DialogLink.SaveData_v1), 350 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.DropAsQuestor.SaveData_v1), 351 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.DropFace.SaveData_v1), 352 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.DroppedItemAtPlace.SaveData_v1), 353 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.EndQuest.SaveData_v1), 354 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.Enemies.SaveData_v1), 355 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.GetItem.SaveData_v1), 356 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.GiveItem.SaveData_v1), 357 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.GivePc.SaveData_v1), 358 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.HaveItem.SaveData_v1), 359 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.HideNpc.SaveData_v1), 360 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.InjuredFoe.SaveData_v1), 361 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.ItemUsedDo.SaveData_v1), 362 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.JournalNote.SaveData_v1), 363 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.KilledFoe.SaveData_v1), 364 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.KillFoe.SaveData_v1), 365 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.LegalRepute.SaveData_v1), 366 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.LevelCompleted.SaveData_v1), 367 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.LogMessage.SaveData_v1), 368 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.MakePcDiseased.SaveData_v1), 369 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.MakePermanent.SaveData_v1), 370 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.MuteNpc.SaveData_v1), 371 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.PayMoney.SaveData_v1), 372 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.PcAt.SaveData_v1), 373 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.PickOneOf.SaveData_v1), 374 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.PlaceFoe.SaveData_v1), 375 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.PlaceItem.SaveData_v1), 376 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.PlaceNpc.SaveData_v1), 378 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.PlaySong.SaveData_v1), 379 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.PlaySound.SaveData_v1), 381 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.PlayVideo.SaveData_v1), 382 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.Prompt.SaveData_v1), 383 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.PromptMulti.SaveData_v1), 384 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.RemoveFoe.SaveData_v1), 385 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.RemoveLogMessage.SaveData_v1), 386 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.ReputeExceedsDo.SaveData_v1), 387 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.RestoreNpc.SaveData_v1), 388 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.RestrainFoe.SaveData_v1), 389 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.RevealLocation.SaveData_v1), 390 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.RumorMill.SaveData_v1), 391 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.RunQuest.SaveData_v1), 392 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.Say.SaveData_v1), 394 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.Season.SaveData_v1), 395 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.SetPlayerCrime.SaveData_v1), 397 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.SpawnCityGuards.SaveData_v1), 398 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.StartQuest.SaveData_v1), 399 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.StartStopTimer.SaveData_v1), 400 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.StartTask.SaveData_v1), 401 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.TakeItem.SaveData_v1), 402 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.TeleportPc.SaveData_v1), 403 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.TotingItemAndClickedNpc.SaveData_v1), 404 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.UnrestrainFoe.SaveData_v1), 405 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.UnsetTask.SaveData_v1), 406 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.Weather.SaveData_v1), 407 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.WhenAttributeLevel.SaveData_v1), 408 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.WhenNpcIsAvailable.SaveData_v1), 409 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.Actions.WhenPcEntersExits.SaveData_v1), 410 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.WhenReputeWith.SaveData_v1), 412 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.WhenSkillLevel.SaveData_v1), 413 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.WhenTask.SaveData_v1), 414 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.WhenTask.Evaluation), 416 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.WorldUpdate.SaveData_v1), 418 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.Clock.SaveData_v1), 419 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.Foe.SaveData_v1), 420 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.Foe.SaveData_v2), 422 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.Item.SaveData_v1), 423 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.Person.SaveData_v1), 424 },
+        { typeof(global::DaggerfallWorkshop.Game.Questing.Place.SaveData_v1), 425 },
+        { typeof(global::DaggerfallWorkshop.SiteDetails), 427 },
+        { typeof(global::DaggerfallWorkshop.QuestMarker), 429 },
     };
 
     static void WAny(VitaSaveIO.Writer w, object v)
@@ -527,105 +528,106 @@ public static class VitaSaveCodec
             case 311: B311(w, (global::DaggerfallWorkshop.Game.Questing.Person)v); break;
             case 312: B312(w, (global::DaggerfallWorkshop.Game.Questing.Place)v); break;
             case 313: B313(w, (global::Wenzil.Console.NoSuchCommandException)v); break;
-            case 314: B314(w, (global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.Shield.SaveData_v1)v); break;
-            case 315: B315(w, (global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.DrainEffect.SaveData_v1)v); break;
-            case 317: B317(w, (global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.VampiricFortifyEffect.SaveData_v1)v); break;
-            case 318: B318(w, (global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.DiseaseEffect.SaveData_v1)v); break;
-            case 319: B319(w, (global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.Teleport.SaveData_v1)v); break;
-            case 320: B320(w, (global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.PoisonEffect.SaveData_v1)v); break;
-            case 322: B322(w, (global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.FortifyEffect.SaveData_v1)v); break;
-            case 323: B323(w, (global::DaggerfallWorkshop.Game.Questing.AddAsQuestor.SaveData_v1)v); break;
-            case 324: B324(w, (global::DaggerfallWorkshop.Game.Questing.AddDialog.SaveData_v1)v); break;
-            case 325: B325(w, (global::DaggerfallWorkshop.Game.Questing.Actions.AddFace.SaveData_v1)v); break;
-            case 326: B326(w, (global::DaggerfallWorkshop.Game.Questing.CastEffectDo.SaveData_v1)v); break;
-            case 327: B327(w, (global::DaggerfallWorkshop.Game.Questing.CastSpellDo.SaveData_v1)v); break;
-            case 329: B329(w, (global::DaggerfallConnect.Save.SpellRecord.EffectRecordData)v); break;
-            case 330: B330(w, (global::DaggerfallWorkshop.Game.Questing.CastSpellOnFoe.SaveData_v1)v); break;
-            case 331: B331(w, (global::DaggerfallWorkshop.Game.MagicAndEffects.SpellReference)v); break;
-            case 332: B332(w, (global::DaggerfallWorkshop.Game.Questing.ChangeFoeInfighting.SaveData_v1)v); break;
-            case 333: B333(w, (global::DaggerfallWorkshop.Game.Questing.ChangeFoeTeam.SaveData_v1)v); break;
-            case 334: B334(w, (global::DaggerfallWorkshop.Game.Questing.ChangeReputeWith.SaveData_v1)v); break;
-            case 335: B335(w, (global::DaggerfallWorkshop.Game.Questing.Actions.ClearTask.SaveData_v1)v); break;
-            case 336: B336(w, (global::DaggerfallWorkshop.Game.Questing.ClickedFoe.SaveData_v1)v); break;
-            case 337: B337(w, (global::DaggerfallWorkshop.Game.Questing.ClickedItem.SaveData_v1)v); break;
-            case 338: B338(w, (global::DaggerfallWorkshop.Game.Questing.ClickedNpc.SaveData_v1)v); break;
-            case 339: B339(w, (global::DaggerfallWorkshop.Game.Questing.Actions.Climate.SaveData_v1)v); break;
-            case 342: B342(w, (global::DaggerfallWorkshop.Game.Questing.CreateFoe.SaveData_v1)v); break;
-            case 343: B343(w, (global::DaggerfallWorkshop.Game.Questing.Actions.CreateNpc.SaveData_v1)v); break;
-            case 344: B344(w, (global::DaggerfallWorkshop.Game.Questing.Actions.CreateNpcAt.SaveData_v1)v); break;
-            case 345: B345(w, (global::DaggerfallWorkshop.Game.Questing.Actions.CurePcDisease.SaveData_v1)v); break;
-            case 347: B347(w, (global::DaggerfallWorkshop.Game.Questing.DailyFrom.SaveData_v1)v); break;
-            case 348: B348(w, (global::DaggerfallWorkshop.Game.Questing.DestroyNpc.SaveData_v1)v); break;
-            case 349: B349(w, (global::DaggerfallWorkshop.Game.Questing.DialogLink.SaveData_v1)v); break;
-            case 350: B350(w, (global::DaggerfallWorkshop.Game.Questing.DropAsQuestor.SaveData_v1)v); break;
-            case 351: B351(w, (global::DaggerfallWorkshop.Game.Questing.Actions.DropFace.SaveData_v1)v); break;
-            case 352: B352(w, (global::DaggerfallWorkshop.Game.Questing.Actions.DroppedItemAtPlace.SaveData_v1)v); break;
-            case 353: B353(w, (global::DaggerfallWorkshop.Game.Questing.Actions.EndQuest.SaveData_v1)v); break;
-            case 354: B354(w, (global::DaggerfallWorkshop.Game.Questing.Enemies.SaveData_v1)v); break;
-            case 355: B355(w, (global::DaggerfallWorkshop.Game.Questing.Actions.GetItem.SaveData_v1)v); break;
-            case 356: B356(w, (global::DaggerfallWorkshop.Game.Questing.Actions.GiveItem.SaveData_v1)v); break;
-            case 357: B357(w, (global::DaggerfallWorkshop.Game.Questing.Actions.GivePc.SaveData_v1)v); break;
-            case 358: B358(w, (global::DaggerfallWorkshop.Game.Questing.HaveItem.SaveData_v1)v); break;
-            case 359: B359(w, (global::DaggerfallWorkshop.Game.Questing.Actions.HideNpc.SaveData_v1)v); break;
-            case 360: B360(w, (global::DaggerfallWorkshop.Game.Questing.Actions.InjuredFoe.SaveData_v1)v); break;
-            case 361: B361(w, (global::DaggerfallWorkshop.Game.Questing.ItemUsedDo.SaveData_v1)v); break;
-            case 362: B362(w, (global::DaggerfallWorkshop.Game.Questing.Actions.JournalNote.SaveData_v1)v); break;
-            case 363: B363(w, (global::DaggerfallWorkshop.Game.Questing.Actions.KilledFoe.SaveData_v1)v); break;
-            case 364: B364(w, (global::DaggerfallWorkshop.Game.Questing.Actions.KillFoe.SaveData_v1)v); break;
-            case 365: B365(w, (global::DaggerfallWorkshop.Game.Questing.LegalRepute.SaveData_v1)v); break;
-            case 366: B366(w, (global::DaggerfallWorkshop.Game.Questing.LevelCompleted.SaveData_v1)v); break;
-            case 367: B367(w, (global::DaggerfallWorkshop.Game.Questing.Actions.LogMessage.SaveData_v1)v); break;
-            case 368: B368(w, (global::DaggerfallWorkshop.Game.Questing.Actions.MakePcDiseased.SaveData_v1)v); break;
-            case 369: B369(w, (global::DaggerfallWorkshop.Game.Questing.MakePermanent.SaveData_v1)v); break;
-            case 370: B370(w, (global::DaggerfallWorkshop.Game.Questing.MuteNpc.SaveData_v1)v); break;
-            case 371: B371(w, (global::DaggerfallWorkshop.Game.Questing.Actions.PayMoney.SaveData_v1)v); break;
-            case 372: B372(w, (global::DaggerfallWorkshop.Game.Questing.Actions.PcAt.SaveData_v1)v); break;
-            case 373: B373(w, (global::DaggerfallWorkshop.Game.Questing.Actions.PickOneOf.SaveData_v1)v); break;
-            case 374: B374(w, (global::DaggerfallWorkshop.Game.Questing.Actions.PlaceFoe.SaveData_v1)v); break;
-            case 375: B375(w, (global::DaggerfallWorkshop.Game.Questing.Actions.PlaceItem.SaveData_v1)v); break;
-            case 377: B377(w, (global::DaggerfallWorkshop.Game.Questing.Actions.PlaceNpc.SaveData_v1)v); break;
-            case 378: B378(w, (global::DaggerfallWorkshop.Game.Questing.PlaySong.SaveData_v1)v); break;
-            case 380: B380(w, (global::DaggerfallWorkshop.Game.Questing.Actions.PlaySound.SaveData_v1)v); break;
-            case 381: B381(w, (global::DaggerfallWorkshop.Game.Questing.Actions.PlayVideo.SaveData_v1)v); break;
-            case 382: B382(w, (global::DaggerfallWorkshop.Game.Questing.Actions.Prompt.SaveData_v1)v); break;
-            case 383: B383(w, (global::DaggerfallWorkshop.Game.Questing.Actions.PromptMulti.SaveData_v1)v); break;
-            case 384: B384(w, (global::DaggerfallWorkshop.Game.Questing.Actions.RemoveFoe.SaveData_v1)v); break;
-            case 385: B385(w, (global::DaggerfallWorkshop.Game.Questing.Actions.RemoveLogMessage.SaveData_v1)v); break;
-            case 386: B386(w, (global::DaggerfallWorkshop.Game.Questing.ReputeExceedsDo.SaveData_v1)v); break;
-            case 387: B387(w, (global::DaggerfallWorkshop.Game.Questing.Actions.RestoreNpc.SaveData_v1)v); break;
-            case 388: B388(w, (global::DaggerfallWorkshop.Game.Questing.Actions.RestrainFoe.SaveData_v1)v); break;
-            case 389: B389(w, (global::DaggerfallWorkshop.Game.Questing.RevealLocation.SaveData_v1)v); break;
-            case 390: B390(w, (global::DaggerfallWorkshop.Game.Questing.RumorMill.SaveData_v1)v); break;
-            case 391: B391(w, (global::DaggerfallWorkshop.Game.Questing.RunQuest.SaveData_v1)v); break;
-            case 393: B393(w, (global::DaggerfallWorkshop.Game.Questing.Actions.Say.SaveData_v1)v); break;
-            case 394: B394(w, (global::DaggerfallWorkshop.Game.Questing.Season.SaveData_v1)v); break;
-            case 396: B396(w, (global::DaggerfallWorkshop.Game.Questing.SetPlayerCrime.SaveData_v1)v); break;
-            case 397: B397(w, (global::DaggerfallWorkshop.Game.Questing.SpawnCityGuards.SaveData_v1)v); break;
-            case 398: B398(w, (global::DaggerfallWorkshop.Game.Questing.StartQuest.SaveData_v1)v); break;
-            case 399: B399(w, (global::DaggerfallWorkshop.Game.Questing.Actions.StartStopTimer.SaveData_v1)v); break;
-            case 400: B400(w, (global::DaggerfallWorkshop.Game.Questing.Actions.StartTask.SaveData_v1)v); break;
-            case 401: B401(w, (global::DaggerfallWorkshop.Game.Questing.Actions.TakeItem.SaveData_v1)v); break;
-            case 402: B402(w, (global::DaggerfallWorkshop.Game.Questing.TeleportPc.SaveData_v1)v); break;
-            case 403: B403(w, (global::DaggerfallWorkshop.Game.Questing.Actions.TotingItemAndClickedNpc.SaveData_v1)v); break;
-            case 404: B404(w, (global::DaggerfallWorkshop.Game.Questing.UnrestrainFoe.SaveData_v1)v); break;
-            case 405: B405(w, (global::DaggerfallWorkshop.Game.Questing.Actions.UnsetTask.SaveData_v1)v); break;
-            case 406: B406(w, (global::DaggerfallWorkshop.Game.Questing.Actions.Weather.SaveData_v1)v); break;
-            case 407: B407(w, (global::DaggerfallWorkshop.Game.Questing.WhenAttributeLevel.SaveData_v1)v); break;
-            case 408: B408(w, (global::DaggerfallWorkshop.Game.Questing.WhenNpcIsAvailable.SaveData_v1)v); break;
-            case 409: B409(w, (global::DaggerfallWorkshop.Game.Questing.Actions.WhenPcEntersExits.SaveData_v1)v); break;
-            case 411: B411(w, (global::DaggerfallWorkshop.Game.Questing.WhenReputeWith.SaveData_v1)v); break;
-            case 412: B412(w, (global::DaggerfallWorkshop.Game.Questing.WhenSkillLevel.SaveData_v1)v); break;
-            case 413: B413(w, (global::DaggerfallWorkshop.Game.Questing.WhenTask.SaveData_v1)v); break;
-            case 415: B415(w, (global::DaggerfallWorkshop.Game.Questing.WhenTask.Evaluation)v); break;
-            case 417: B417(w, (global::DaggerfallWorkshop.Game.Questing.WorldUpdate.SaveData_v1)v); break;
-            case 418: B418(w, (global::DaggerfallWorkshop.Game.Questing.Clock.SaveData_v1)v); break;
-            case 419: B419(w, (global::DaggerfallWorkshop.Game.Questing.Foe.SaveData_v1)v); break;
-            case 421: B421(w, (global::DaggerfallWorkshop.Game.Questing.Foe.SaveData_v2)v); break;
-            case 422: B422(w, (global::DaggerfallWorkshop.Game.Questing.Item.SaveData_v1)v); break;
-            case 423: B423(w, (global::DaggerfallWorkshop.Game.Questing.Person.SaveData_v1)v); break;
-            case 424: B424(w, (global::DaggerfallWorkshop.Game.Questing.Place.SaveData_v1)v); break;
-            case 426: B426(w, (global::DaggerfallWorkshop.SiteDetails)v); break;
-            case 428: B428(w, (global::DaggerfallWorkshop.QuestMarker)v); break;
+            case 314: B314(w, (global::DaggerfallWorkshop.Utility.AssetInjection.WorldDataReplacementException)v); break;
+            case 315: B315(w, (global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.Shield.SaveData_v1)v); break;
+            case 316: B316(w, (global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.DrainEffect.SaveData_v1)v); break;
+            case 318: B318(w, (global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.VampiricFortifyEffect.SaveData_v1)v); break;
+            case 319: B319(w, (global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.DiseaseEffect.SaveData_v1)v); break;
+            case 320: B320(w, (global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.Teleport.SaveData_v1)v); break;
+            case 321: B321(w, (global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.PoisonEffect.SaveData_v1)v); break;
+            case 323: B323(w, (global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.FortifyEffect.SaveData_v1)v); break;
+            case 324: B324(w, (global::DaggerfallWorkshop.Game.Questing.AddAsQuestor.SaveData_v1)v); break;
+            case 325: B325(w, (global::DaggerfallWorkshop.Game.Questing.AddDialog.SaveData_v1)v); break;
+            case 326: B326(w, (global::DaggerfallWorkshop.Game.Questing.Actions.AddFace.SaveData_v1)v); break;
+            case 327: B327(w, (global::DaggerfallWorkshop.Game.Questing.CastEffectDo.SaveData_v1)v); break;
+            case 328: B328(w, (global::DaggerfallWorkshop.Game.Questing.CastSpellDo.SaveData_v1)v); break;
+            case 330: B330(w, (global::DaggerfallConnect.Save.SpellRecord.EffectRecordData)v); break;
+            case 331: B331(w, (global::DaggerfallWorkshop.Game.Questing.CastSpellOnFoe.SaveData_v1)v); break;
+            case 332: B332(w, (global::DaggerfallWorkshop.Game.MagicAndEffects.SpellReference)v); break;
+            case 333: B333(w, (global::DaggerfallWorkshop.Game.Questing.ChangeFoeInfighting.SaveData_v1)v); break;
+            case 334: B334(w, (global::DaggerfallWorkshop.Game.Questing.ChangeFoeTeam.SaveData_v1)v); break;
+            case 335: B335(w, (global::DaggerfallWorkshop.Game.Questing.ChangeReputeWith.SaveData_v1)v); break;
+            case 336: B336(w, (global::DaggerfallWorkshop.Game.Questing.Actions.ClearTask.SaveData_v1)v); break;
+            case 337: B337(w, (global::DaggerfallWorkshop.Game.Questing.ClickedFoe.SaveData_v1)v); break;
+            case 338: B338(w, (global::DaggerfallWorkshop.Game.Questing.ClickedItem.SaveData_v1)v); break;
+            case 339: B339(w, (global::DaggerfallWorkshop.Game.Questing.ClickedNpc.SaveData_v1)v); break;
+            case 340: B340(w, (global::DaggerfallWorkshop.Game.Questing.Actions.Climate.SaveData_v1)v); break;
+            case 343: B343(w, (global::DaggerfallWorkshop.Game.Questing.CreateFoe.SaveData_v1)v); break;
+            case 344: B344(w, (global::DaggerfallWorkshop.Game.Questing.Actions.CreateNpc.SaveData_v1)v); break;
+            case 345: B345(w, (global::DaggerfallWorkshop.Game.Questing.Actions.CreateNpcAt.SaveData_v1)v); break;
+            case 346: B346(w, (global::DaggerfallWorkshop.Game.Questing.Actions.CurePcDisease.SaveData_v1)v); break;
+            case 348: B348(w, (global::DaggerfallWorkshop.Game.Questing.DailyFrom.SaveData_v1)v); break;
+            case 349: B349(w, (global::DaggerfallWorkshop.Game.Questing.DestroyNpc.SaveData_v1)v); break;
+            case 350: B350(w, (global::DaggerfallWorkshop.Game.Questing.DialogLink.SaveData_v1)v); break;
+            case 351: B351(w, (global::DaggerfallWorkshop.Game.Questing.DropAsQuestor.SaveData_v1)v); break;
+            case 352: B352(w, (global::DaggerfallWorkshop.Game.Questing.Actions.DropFace.SaveData_v1)v); break;
+            case 353: B353(w, (global::DaggerfallWorkshop.Game.Questing.Actions.DroppedItemAtPlace.SaveData_v1)v); break;
+            case 354: B354(w, (global::DaggerfallWorkshop.Game.Questing.Actions.EndQuest.SaveData_v1)v); break;
+            case 355: B355(w, (global::DaggerfallWorkshop.Game.Questing.Enemies.SaveData_v1)v); break;
+            case 356: B356(w, (global::DaggerfallWorkshop.Game.Questing.Actions.GetItem.SaveData_v1)v); break;
+            case 357: B357(w, (global::DaggerfallWorkshop.Game.Questing.Actions.GiveItem.SaveData_v1)v); break;
+            case 358: B358(w, (global::DaggerfallWorkshop.Game.Questing.Actions.GivePc.SaveData_v1)v); break;
+            case 359: B359(w, (global::DaggerfallWorkshop.Game.Questing.HaveItem.SaveData_v1)v); break;
+            case 360: B360(w, (global::DaggerfallWorkshop.Game.Questing.Actions.HideNpc.SaveData_v1)v); break;
+            case 361: B361(w, (global::DaggerfallWorkshop.Game.Questing.Actions.InjuredFoe.SaveData_v1)v); break;
+            case 362: B362(w, (global::DaggerfallWorkshop.Game.Questing.ItemUsedDo.SaveData_v1)v); break;
+            case 363: B363(w, (global::DaggerfallWorkshop.Game.Questing.Actions.JournalNote.SaveData_v1)v); break;
+            case 364: B364(w, (global::DaggerfallWorkshop.Game.Questing.Actions.KilledFoe.SaveData_v1)v); break;
+            case 365: B365(w, (global::DaggerfallWorkshop.Game.Questing.Actions.KillFoe.SaveData_v1)v); break;
+            case 366: B366(w, (global::DaggerfallWorkshop.Game.Questing.LegalRepute.SaveData_v1)v); break;
+            case 367: B367(w, (global::DaggerfallWorkshop.Game.Questing.LevelCompleted.SaveData_v1)v); break;
+            case 368: B368(w, (global::DaggerfallWorkshop.Game.Questing.Actions.LogMessage.SaveData_v1)v); break;
+            case 369: B369(w, (global::DaggerfallWorkshop.Game.Questing.Actions.MakePcDiseased.SaveData_v1)v); break;
+            case 370: B370(w, (global::DaggerfallWorkshop.Game.Questing.MakePermanent.SaveData_v1)v); break;
+            case 371: B371(w, (global::DaggerfallWorkshop.Game.Questing.MuteNpc.SaveData_v1)v); break;
+            case 372: B372(w, (global::DaggerfallWorkshop.Game.Questing.Actions.PayMoney.SaveData_v1)v); break;
+            case 373: B373(w, (global::DaggerfallWorkshop.Game.Questing.Actions.PcAt.SaveData_v1)v); break;
+            case 374: B374(w, (global::DaggerfallWorkshop.Game.Questing.Actions.PickOneOf.SaveData_v1)v); break;
+            case 375: B375(w, (global::DaggerfallWorkshop.Game.Questing.Actions.PlaceFoe.SaveData_v1)v); break;
+            case 376: B376(w, (global::DaggerfallWorkshop.Game.Questing.Actions.PlaceItem.SaveData_v1)v); break;
+            case 378: B378(w, (global::DaggerfallWorkshop.Game.Questing.Actions.PlaceNpc.SaveData_v1)v); break;
+            case 379: B379(w, (global::DaggerfallWorkshop.Game.Questing.PlaySong.SaveData_v1)v); break;
+            case 381: B381(w, (global::DaggerfallWorkshop.Game.Questing.Actions.PlaySound.SaveData_v1)v); break;
+            case 382: B382(w, (global::DaggerfallWorkshop.Game.Questing.Actions.PlayVideo.SaveData_v1)v); break;
+            case 383: B383(w, (global::DaggerfallWorkshop.Game.Questing.Actions.Prompt.SaveData_v1)v); break;
+            case 384: B384(w, (global::DaggerfallWorkshop.Game.Questing.Actions.PromptMulti.SaveData_v1)v); break;
+            case 385: B385(w, (global::DaggerfallWorkshop.Game.Questing.Actions.RemoveFoe.SaveData_v1)v); break;
+            case 386: B386(w, (global::DaggerfallWorkshop.Game.Questing.Actions.RemoveLogMessage.SaveData_v1)v); break;
+            case 387: B387(w, (global::DaggerfallWorkshop.Game.Questing.ReputeExceedsDo.SaveData_v1)v); break;
+            case 388: B388(w, (global::DaggerfallWorkshop.Game.Questing.Actions.RestoreNpc.SaveData_v1)v); break;
+            case 389: B389(w, (global::DaggerfallWorkshop.Game.Questing.Actions.RestrainFoe.SaveData_v1)v); break;
+            case 390: B390(w, (global::DaggerfallWorkshop.Game.Questing.RevealLocation.SaveData_v1)v); break;
+            case 391: B391(w, (global::DaggerfallWorkshop.Game.Questing.RumorMill.SaveData_v1)v); break;
+            case 392: B392(w, (global::DaggerfallWorkshop.Game.Questing.RunQuest.SaveData_v1)v); break;
+            case 394: B394(w, (global::DaggerfallWorkshop.Game.Questing.Actions.Say.SaveData_v1)v); break;
+            case 395: B395(w, (global::DaggerfallWorkshop.Game.Questing.Season.SaveData_v1)v); break;
+            case 397: B397(w, (global::DaggerfallWorkshop.Game.Questing.SetPlayerCrime.SaveData_v1)v); break;
+            case 398: B398(w, (global::DaggerfallWorkshop.Game.Questing.SpawnCityGuards.SaveData_v1)v); break;
+            case 399: B399(w, (global::DaggerfallWorkshop.Game.Questing.StartQuest.SaveData_v1)v); break;
+            case 400: B400(w, (global::DaggerfallWorkshop.Game.Questing.Actions.StartStopTimer.SaveData_v1)v); break;
+            case 401: B401(w, (global::DaggerfallWorkshop.Game.Questing.Actions.StartTask.SaveData_v1)v); break;
+            case 402: B402(w, (global::DaggerfallWorkshop.Game.Questing.Actions.TakeItem.SaveData_v1)v); break;
+            case 403: B403(w, (global::DaggerfallWorkshop.Game.Questing.TeleportPc.SaveData_v1)v); break;
+            case 404: B404(w, (global::DaggerfallWorkshop.Game.Questing.Actions.TotingItemAndClickedNpc.SaveData_v1)v); break;
+            case 405: B405(w, (global::DaggerfallWorkshop.Game.Questing.UnrestrainFoe.SaveData_v1)v); break;
+            case 406: B406(w, (global::DaggerfallWorkshop.Game.Questing.Actions.UnsetTask.SaveData_v1)v); break;
+            case 407: B407(w, (global::DaggerfallWorkshop.Game.Questing.Actions.Weather.SaveData_v1)v); break;
+            case 408: B408(w, (global::DaggerfallWorkshop.Game.Questing.WhenAttributeLevel.SaveData_v1)v); break;
+            case 409: B409(w, (global::DaggerfallWorkshop.Game.Questing.WhenNpcIsAvailable.SaveData_v1)v); break;
+            case 410: B410(w, (global::DaggerfallWorkshop.Game.Questing.Actions.WhenPcEntersExits.SaveData_v1)v); break;
+            case 412: B412(w, (global::DaggerfallWorkshop.Game.Questing.WhenReputeWith.SaveData_v1)v); break;
+            case 413: B413(w, (global::DaggerfallWorkshop.Game.Questing.WhenSkillLevel.SaveData_v1)v); break;
+            case 414: B414(w, (global::DaggerfallWorkshop.Game.Questing.WhenTask.SaveData_v1)v); break;
+            case 416: B416(w, (global::DaggerfallWorkshop.Game.Questing.WhenTask.Evaluation)v); break;
+            case 418: B418(w, (global::DaggerfallWorkshop.Game.Questing.WorldUpdate.SaveData_v1)v); break;
+            case 419: B419(w, (global::DaggerfallWorkshop.Game.Questing.Clock.SaveData_v1)v); break;
+            case 420: B420(w, (global::DaggerfallWorkshop.Game.Questing.Foe.SaveData_v1)v); break;
+            case 422: B422(w, (global::DaggerfallWorkshop.Game.Questing.Foe.SaveData_v2)v); break;
+            case 423: B423(w, (global::DaggerfallWorkshop.Game.Questing.Item.SaveData_v1)v); break;
+            case 424: B424(w, (global::DaggerfallWorkshop.Game.Questing.Person.SaveData_v1)v); break;
+            case 425: B425(w, (global::DaggerfallWorkshop.Game.Questing.Place.SaveData_v1)v); break;
+            case 427: B427(w, (global::DaggerfallWorkshop.SiteDetails)v); break;
+            case 429: B429(w, (global::DaggerfallWorkshop.QuestMarker)v); break;
         }
     }
 
@@ -819,105 +821,106 @@ public static class VitaSaveCodec
             case "DaggerfallWorkshop.Game.Questing.Person": return C311(r);
             case "DaggerfallWorkshop.Game.Questing.Place": return C312(r);
             case "Wenzil.Console.NoSuchCommandException": return C313(r);
-            case "DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.Shield+SaveData_v1": return C314(r);
-            case "DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.DrainEffect+SaveData_v1": return C315(r);
-            case "DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.VampiricFortifyEffect+SaveData_v1": return C317(r);
-            case "DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.DiseaseEffect+SaveData_v1": return C318(r);
-            case "DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.Teleport+SaveData_v1": return C319(r);
-            case "DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.PoisonEffect+SaveData_v1": return C320(r);
-            case "DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.FortifyEffect+SaveData_v1": return C322(r);
-            case "DaggerfallWorkshop.Game.Questing.AddAsQuestor+SaveData_v1": return C323(r);
-            case "DaggerfallWorkshop.Game.Questing.AddDialog+SaveData_v1": return C324(r);
-            case "DaggerfallWorkshop.Game.Questing.Actions.AddFace+SaveData_v1": return C325(r);
-            case "DaggerfallWorkshop.Game.Questing.CastEffectDo+SaveData_v1": return C326(r);
-            case "DaggerfallWorkshop.Game.Questing.CastSpellDo+SaveData_v1": return C327(r);
-            case "DaggerfallConnect.Save.SpellRecord+EffectRecordData": return C329(r);
-            case "DaggerfallWorkshop.Game.Questing.CastSpellOnFoe+SaveData_v1": return C330(r);
-            case "DaggerfallWorkshop.Game.MagicAndEffects.SpellReference": return C331(r);
-            case "DaggerfallWorkshop.Game.Questing.ChangeFoeInfighting+SaveData_v1": return C332(r);
-            case "DaggerfallWorkshop.Game.Questing.ChangeFoeTeam+SaveData_v1": return C333(r);
-            case "DaggerfallWorkshop.Game.Questing.ChangeReputeWith+SaveData_v1": return C334(r);
-            case "DaggerfallWorkshop.Game.Questing.Actions.ClearTask+SaveData_v1": return C335(r);
-            case "DaggerfallWorkshop.Game.Questing.ClickedFoe+SaveData_v1": return C336(r);
-            case "DaggerfallWorkshop.Game.Questing.ClickedItem+SaveData_v1": return C337(r);
-            case "DaggerfallWorkshop.Game.Questing.ClickedNpc+SaveData_v1": return C338(r);
-            case "DaggerfallWorkshop.Game.Questing.Actions.Climate+SaveData_v1": return C339(r);
-            case "DaggerfallWorkshop.Game.Questing.CreateFoe+SaveData_v1": return C342(r);
-            case "DaggerfallWorkshop.Game.Questing.Actions.CreateNpc+SaveData_v1": return C343(r);
-            case "DaggerfallWorkshop.Game.Questing.Actions.CreateNpcAt+SaveData_v1": return C344(r);
-            case "DaggerfallWorkshop.Game.Questing.Actions.CurePcDisease+SaveData_v1": return C345(r);
-            case "DaggerfallWorkshop.Game.Questing.DailyFrom+SaveData_v1": return C347(r);
-            case "DaggerfallWorkshop.Game.Questing.DestroyNpc+SaveData_v1": return C348(r);
-            case "DaggerfallWorkshop.Game.Questing.DialogLink+SaveData_v1": return C349(r);
-            case "DaggerfallWorkshop.Game.Questing.DropAsQuestor+SaveData_v1": return C350(r);
-            case "DaggerfallWorkshop.Game.Questing.Actions.DropFace+SaveData_v1": return C351(r);
-            case "DaggerfallWorkshop.Game.Questing.Actions.DroppedItemAtPlace+SaveData_v1": return C352(r);
-            case "DaggerfallWorkshop.Game.Questing.Actions.EndQuest+SaveData_v1": return C353(r);
-            case "DaggerfallWorkshop.Game.Questing.Enemies+SaveData_v1": return C354(r);
-            case "DaggerfallWorkshop.Game.Questing.Actions.GetItem+SaveData_v1": return C355(r);
-            case "DaggerfallWorkshop.Game.Questing.Actions.GiveItem+SaveData_v1": return C356(r);
-            case "DaggerfallWorkshop.Game.Questing.Actions.GivePc+SaveData_v1": return C357(r);
-            case "DaggerfallWorkshop.Game.Questing.HaveItem+SaveData_v1": return C358(r);
-            case "DaggerfallWorkshop.Game.Questing.Actions.HideNpc+SaveData_v1": return C359(r);
-            case "DaggerfallWorkshop.Game.Questing.Actions.InjuredFoe+SaveData_v1": return C360(r);
-            case "DaggerfallWorkshop.Game.Questing.ItemUsedDo+SaveData_v1": return C361(r);
-            case "DaggerfallWorkshop.Game.Questing.Actions.JournalNote+SaveData_v1": return C362(r);
-            case "DaggerfallWorkshop.Game.Questing.Actions.KilledFoe+SaveData_v1": return C363(r);
-            case "DaggerfallWorkshop.Game.Questing.Actions.KillFoe+SaveData_v1": return C364(r);
-            case "DaggerfallWorkshop.Game.Questing.LegalRepute+SaveData_v1": return C365(r);
-            case "DaggerfallWorkshop.Game.Questing.LevelCompleted+SaveData_v1": return C366(r);
-            case "DaggerfallWorkshop.Game.Questing.Actions.LogMessage+SaveData_v1": return C367(r);
-            case "DaggerfallWorkshop.Game.Questing.Actions.MakePcDiseased+SaveData_v1": return C368(r);
-            case "DaggerfallWorkshop.Game.Questing.MakePermanent+SaveData_v1": return C369(r);
-            case "DaggerfallWorkshop.Game.Questing.MuteNpc+SaveData_v1": return C370(r);
-            case "DaggerfallWorkshop.Game.Questing.Actions.PayMoney+SaveData_v1": return C371(r);
-            case "DaggerfallWorkshop.Game.Questing.Actions.PcAt+SaveData_v1": return C372(r);
-            case "DaggerfallWorkshop.Game.Questing.Actions.PickOneOf+SaveData_v1": return C373(r);
-            case "DaggerfallWorkshop.Game.Questing.Actions.PlaceFoe+SaveData_v1": return C374(r);
-            case "DaggerfallWorkshop.Game.Questing.Actions.PlaceItem+SaveData_v1": return C375(r);
-            case "DaggerfallWorkshop.Game.Questing.Actions.PlaceNpc+SaveData_v1": return C377(r);
-            case "DaggerfallWorkshop.Game.Questing.PlaySong+SaveData_v1": return C378(r);
-            case "DaggerfallWorkshop.Game.Questing.Actions.PlaySound+SaveData_v1": return C380(r);
-            case "DaggerfallWorkshop.Game.Questing.Actions.PlayVideo+SaveData_v1": return C381(r);
-            case "DaggerfallWorkshop.Game.Questing.Actions.Prompt+SaveData_v1": return C382(r);
-            case "DaggerfallWorkshop.Game.Questing.Actions.PromptMulti+SaveData_v1": return C383(r);
-            case "DaggerfallWorkshop.Game.Questing.Actions.RemoveFoe+SaveData_v1": return C384(r);
-            case "DaggerfallWorkshop.Game.Questing.Actions.RemoveLogMessage+SaveData_v1": return C385(r);
-            case "DaggerfallWorkshop.Game.Questing.ReputeExceedsDo+SaveData_v1": return C386(r);
-            case "DaggerfallWorkshop.Game.Questing.Actions.RestoreNpc+SaveData_v1": return C387(r);
-            case "DaggerfallWorkshop.Game.Questing.Actions.RestrainFoe+SaveData_v1": return C388(r);
-            case "DaggerfallWorkshop.Game.Questing.RevealLocation+SaveData_v1": return C389(r);
-            case "DaggerfallWorkshop.Game.Questing.RumorMill+SaveData_v1": return C390(r);
-            case "DaggerfallWorkshop.Game.Questing.RunQuest+SaveData_v1": return C391(r);
-            case "DaggerfallWorkshop.Game.Questing.Actions.Say+SaveData_v1": return C393(r);
-            case "DaggerfallWorkshop.Game.Questing.Season+SaveData_v1": return C394(r);
-            case "DaggerfallWorkshop.Game.Questing.SetPlayerCrime+SaveData_v1": return C396(r);
-            case "DaggerfallWorkshop.Game.Questing.SpawnCityGuards+SaveData_v1": return C397(r);
-            case "DaggerfallWorkshop.Game.Questing.StartQuest+SaveData_v1": return C398(r);
-            case "DaggerfallWorkshop.Game.Questing.Actions.StartStopTimer+SaveData_v1": return C399(r);
-            case "DaggerfallWorkshop.Game.Questing.Actions.StartTask+SaveData_v1": return C400(r);
-            case "DaggerfallWorkshop.Game.Questing.Actions.TakeItem+SaveData_v1": return C401(r);
-            case "DaggerfallWorkshop.Game.Questing.TeleportPc+SaveData_v1": return C402(r);
-            case "DaggerfallWorkshop.Game.Questing.Actions.TotingItemAndClickedNpc+SaveData_v1": return C403(r);
-            case "DaggerfallWorkshop.Game.Questing.UnrestrainFoe+SaveData_v1": return C404(r);
-            case "DaggerfallWorkshop.Game.Questing.Actions.UnsetTask+SaveData_v1": return C405(r);
-            case "DaggerfallWorkshop.Game.Questing.Actions.Weather+SaveData_v1": return C406(r);
-            case "DaggerfallWorkshop.Game.Questing.WhenAttributeLevel+SaveData_v1": return C407(r);
-            case "DaggerfallWorkshop.Game.Questing.WhenNpcIsAvailable+SaveData_v1": return C408(r);
-            case "DaggerfallWorkshop.Game.Questing.Actions.WhenPcEntersExits+SaveData_v1": return C409(r);
-            case "DaggerfallWorkshop.Game.Questing.WhenReputeWith+SaveData_v1": return C411(r);
-            case "DaggerfallWorkshop.Game.Questing.WhenSkillLevel+SaveData_v1": return C412(r);
-            case "DaggerfallWorkshop.Game.Questing.WhenTask+SaveData_v1": return C413(r);
-            case "DaggerfallWorkshop.Game.Questing.WhenTask+Evaluation": return C415(r);
-            case "DaggerfallWorkshop.Game.Questing.WorldUpdate+SaveData_v1": return C417(r);
-            case "DaggerfallWorkshop.Game.Questing.Clock+SaveData_v1": return C418(r);
-            case "DaggerfallWorkshop.Game.Questing.Foe+SaveData_v1": return C419(r);
-            case "DaggerfallWorkshop.Game.Questing.Foe+SaveData_v2": return C421(r);
-            case "DaggerfallWorkshop.Game.Questing.Item+SaveData_v1": return C422(r);
-            case "DaggerfallWorkshop.Game.Questing.Person+SaveData_v1": return C423(r);
-            case "DaggerfallWorkshop.Game.Questing.Place+SaveData_v1": return C424(r);
-            case "DaggerfallWorkshop.SiteDetails": return C426(r);
-            case "DaggerfallWorkshop.QuestMarker": return C428(r);
+            case "DaggerfallWorkshop.Utility.AssetInjection.WorldDataReplacementException": return C314(r);
+            case "DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.Shield+SaveData_v1": return C315(r);
+            case "DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.DrainEffect+SaveData_v1": return C316(r);
+            case "DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.VampiricFortifyEffect+SaveData_v1": return C318(r);
+            case "DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.DiseaseEffect+SaveData_v1": return C319(r);
+            case "DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.Teleport+SaveData_v1": return C320(r);
+            case "DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.PoisonEffect+SaveData_v1": return C321(r);
+            case "DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.FortifyEffect+SaveData_v1": return C323(r);
+            case "DaggerfallWorkshop.Game.Questing.AddAsQuestor+SaveData_v1": return C324(r);
+            case "DaggerfallWorkshop.Game.Questing.AddDialog+SaveData_v1": return C325(r);
+            case "DaggerfallWorkshop.Game.Questing.Actions.AddFace+SaveData_v1": return C326(r);
+            case "DaggerfallWorkshop.Game.Questing.CastEffectDo+SaveData_v1": return C327(r);
+            case "DaggerfallWorkshop.Game.Questing.CastSpellDo+SaveData_v1": return C328(r);
+            case "DaggerfallConnect.Save.SpellRecord+EffectRecordData": return C330(r);
+            case "DaggerfallWorkshop.Game.Questing.CastSpellOnFoe+SaveData_v1": return C331(r);
+            case "DaggerfallWorkshop.Game.MagicAndEffects.SpellReference": return C332(r);
+            case "DaggerfallWorkshop.Game.Questing.ChangeFoeInfighting+SaveData_v1": return C333(r);
+            case "DaggerfallWorkshop.Game.Questing.ChangeFoeTeam+SaveData_v1": return C334(r);
+            case "DaggerfallWorkshop.Game.Questing.ChangeReputeWith+SaveData_v1": return C335(r);
+            case "DaggerfallWorkshop.Game.Questing.Actions.ClearTask+SaveData_v1": return C336(r);
+            case "DaggerfallWorkshop.Game.Questing.ClickedFoe+SaveData_v1": return C337(r);
+            case "DaggerfallWorkshop.Game.Questing.ClickedItem+SaveData_v1": return C338(r);
+            case "DaggerfallWorkshop.Game.Questing.ClickedNpc+SaveData_v1": return C339(r);
+            case "DaggerfallWorkshop.Game.Questing.Actions.Climate+SaveData_v1": return C340(r);
+            case "DaggerfallWorkshop.Game.Questing.CreateFoe+SaveData_v1": return C343(r);
+            case "DaggerfallWorkshop.Game.Questing.Actions.CreateNpc+SaveData_v1": return C344(r);
+            case "DaggerfallWorkshop.Game.Questing.Actions.CreateNpcAt+SaveData_v1": return C345(r);
+            case "DaggerfallWorkshop.Game.Questing.Actions.CurePcDisease+SaveData_v1": return C346(r);
+            case "DaggerfallWorkshop.Game.Questing.DailyFrom+SaveData_v1": return C348(r);
+            case "DaggerfallWorkshop.Game.Questing.DestroyNpc+SaveData_v1": return C349(r);
+            case "DaggerfallWorkshop.Game.Questing.DialogLink+SaveData_v1": return C350(r);
+            case "DaggerfallWorkshop.Game.Questing.DropAsQuestor+SaveData_v1": return C351(r);
+            case "DaggerfallWorkshop.Game.Questing.Actions.DropFace+SaveData_v1": return C352(r);
+            case "DaggerfallWorkshop.Game.Questing.Actions.DroppedItemAtPlace+SaveData_v1": return C353(r);
+            case "DaggerfallWorkshop.Game.Questing.Actions.EndQuest+SaveData_v1": return C354(r);
+            case "DaggerfallWorkshop.Game.Questing.Enemies+SaveData_v1": return C355(r);
+            case "DaggerfallWorkshop.Game.Questing.Actions.GetItem+SaveData_v1": return C356(r);
+            case "DaggerfallWorkshop.Game.Questing.Actions.GiveItem+SaveData_v1": return C357(r);
+            case "DaggerfallWorkshop.Game.Questing.Actions.GivePc+SaveData_v1": return C358(r);
+            case "DaggerfallWorkshop.Game.Questing.HaveItem+SaveData_v1": return C359(r);
+            case "DaggerfallWorkshop.Game.Questing.Actions.HideNpc+SaveData_v1": return C360(r);
+            case "DaggerfallWorkshop.Game.Questing.Actions.InjuredFoe+SaveData_v1": return C361(r);
+            case "DaggerfallWorkshop.Game.Questing.ItemUsedDo+SaveData_v1": return C362(r);
+            case "DaggerfallWorkshop.Game.Questing.Actions.JournalNote+SaveData_v1": return C363(r);
+            case "DaggerfallWorkshop.Game.Questing.Actions.KilledFoe+SaveData_v1": return C364(r);
+            case "DaggerfallWorkshop.Game.Questing.Actions.KillFoe+SaveData_v1": return C365(r);
+            case "DaggerfallWorkshop.Game.Questing.LegalRepute+SaveData_v1": return C366(r);
+            case "DaggerfallWorkshop.Game.Questing.LevelCompleted+SaveData_v1": return C367(r);
+            case "DaggerfallWorkshop.Game.Questing.Actions.LogMessage+SaveData_v1": return C368(r);
+            case "DaggerfallWorkshop.Game.Questing.Actions.MakePcDiseased+SaveData_v1": return C369(r);
+            case "DaggerfallWorkshop.Game.Questing.MakePermanent+SaveData_v1": return C370(r);
+            case "DaggerfallWorkshop.Game.Questing.MuteNpc+SaveData_v1": return C371(r);
+            case "DaggerfallWorkshop.Game.Questing.Actions.PayMoney+SaveData_v1": return C372(r);
+            case "DaggerfallWorkshop.Game.Questing.Actions.PcAt+SaveData_v1": return C373(r);
+            case "DaggerfallWorkshop.Game.Questing.Actions.PickOneOf+SaveData_v1": return C374(r);
+            case "DaggerfallWorkshop.Game.Questing.Actions.PlaceFoe+SaveData_v1": return C375(r);
+            case "DaggerfallWorkshop.Game.Questing.Actions.PlaceItem+SaveData_v1": return C376(r);
+            case "DaggerfallWorkshop.Game.Questing.Actions.PlaceNpc+SaveData_v1": return C378(r);
+            case "DaggerfallWorkshop.Game.Questing.PlaySong+SaveData_v1": return C379(r);
+            case "DaggerfallWorkshop.Game.Questing.Actions.PlaySound+SaveData_v1": return C381(r);
+            case "DaggerfallWorkshop.Game.Questing.Actions.PlayVideo+SaveData_v1": return C382(r);
+            case "DaggerfallWorkshop.Game.Questing.Actions.Prompt+SaveData_v1": return C383(r);
+            case "DaggerfallWorkshop.Game.Questing.Actions.PromptMulti+SaveData_v1": return C384(r);
+            case "DaggerfallWorkshop.Game.Questing.Actions.RemoveFoe+SaveData_v1": return C385(r);
+            case "DaggerfallWorkshop.Game.Questing.Actions.RemoveLogMessage+SaveData_v1": return C386(r);
+            case "DaggerfallWorkshop.Game.Questing.ReputeExceedsDo+SaveData_v1": return C387(r);
+            case "DaggerfallWorkshop.Game.Questing.Actions.RestoreNpc+SaveData_v1": return C388(r);
+            case "DaggerfallWorkshop.Game.Questing.Actions.RestrainFoe+SaveData_v1": return C389(r);
+            case "DaggerfallWorkshop.Game.Questing.RevealLocation+SaveData_v1": return C390(r);
+            case "DaggerfallWorkshop.Game.Questing.RumorMill+SaveData_v1": return C391(r);
+            case "DaggerfallWorkshop.Game.Questing.RunQuest+SaveData_v1": return C392(r);
+            case "DaggerfallWorkshop.Game.Questing.Actions.Say+SaveData_v1": return C394(r);
+            case "DaggerfallWorkshop.Game.Questing.Season+SaveData_v1": return C395(r);
+            case "DaggerfallWorkshop.Game.Questing.SetPlayerCrime+SaveData_v1": return C397(r);
+            case "DaggerfallWorkshop.Game.Questing.SpawnCityGuards+SaveData_v1": return C398(r);
+            case "DaggerfallWorkshop.Game.Questing.StartQuest+SaveData_v1": return C399(r);
+            case "DaggerfallWorkshop.Game.Questing.Actions.StartStopTimer+SaveData_v1": return C400(r);
+            case "DaggerfallWorkshop.Game.Questing.Actions.StartTask+SaveData_v1": return C401(r);
+            case "DaggerfallWorkshop.Game.Questing.Actions.TakeItem+SaveData_v1": return C402(r);
+            case "DaggerfallWorkshop.Game.Questing.TeleportPc+SaveData_v1": return C403(r);
+            case "DaggerfallWorkshop.Game.Questing.Actions.TotingItemAndClickedNpc+SaveData_v1": return C404(r);
+            case "DaggerfallWorkshop.Game.Questing.UnrestrainFoe+SaveData_v1": return C405(r);
+            case "DaggerfallWorkshop.Game.Questing.Actions.UnsetTask+SaveData_v1": return C406(r);
+            case "DaggerfallWorkshop.Game.Questing.Actions.Weather+SaveData_v1": return C407(r);
+            case "DaggerfallWorkshop.Game.Questing.WhenAttributeLevel+SaveData_v1": return C408(r);
+            case "DaggerfallWorkshop.Game.Questing.WhenNpcIsAvailable+SaveData_v1": return C409(r);
+            case "DaggerfallWorkshop.Game.Questing.Actions.WhenPcEntersExits+SaveData_v1": return C410(r);
+            case "DaggerfallWorkshop.Game.Questing.WhenReputeWith+SaveData_v1": return C412(r);
+            case "DaggerfallWorkshop.Game.Questing.WhenSkillLevel+SaveData_v1": return C413(r);
+            case "DaggerfallWorkshop.Game.Questing.WhenTask+SaveData_v1": return C414(r);
+            case "DaggerfallWorkshop.Game.Questing.WhenTask+Evaluation": return C416(r);
+            case "DaggerfallWorkshop.Game.Questing.WorldUpdate+SaveData_v1": return C418(r);
+            case "DaggerfallWorkshop.Game.Questing.Clock+SaveData_v1": return C419(r);
+            case "DaggerfallWorkshop.Game.Questing.Foe+SaveData_v1": return C420(r);
+            case "DaggerfallWorkshop.Game.Questing.Foe+SaveData_v2": return C422(r);
+            case "DaggerfallWorkshop.Game.Questing.Item+SaveData_v1": return C423(r);
+            case "DaggerfallWorkshop.Game.Questing.Person+SaveData_v1": return C424(r);
+            case "DaggerfallWorkshop.Game.Questing.Place+SaveData_v1": return C425(r);
+            case "DaggerfallWorkshop.SiteDetails": return C427(r);
+            case "DaggerfallWorkshop.QuestMarker": return C429(r);
         }
         throw new System.IO.InvalidDataException("unknown type in save");
     }
@@ -14258,15 +14261,61 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W314(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.Shield.SaveData_v1 v)
+    static void W314(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Utility.AssetInjection.WorldDataReplacementException v)
     {
+        if (v == null)
+        {
+            w.W.Write((byte)0);
+            return;
+        }
+        if (v.GetType() != typeof(global::DaggerfallWorkshop.Utility.AssetInjection.WorldDataReplacementException))
+        {
+            WAny(w, v);
+            return;
+        }
+        w.W.Write((byte)1);
         B314(w, v);
     }
-    static global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.Shield.SaveData_v1 R314(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Utility.AssetInjection.WorldDataReplacementException R314(VitaSaveIO.Reader r)
     {
+        byte tag = r.R.ReadByte();
+        if (tag == 0)
+            return null;
+        if (tag != 1)
+            return (global::DaggerfallWorkshop.Utility.AssetInjection.WorldDataReplacementException)RAny(r, tag);
         return C314(r);
     }
-    static void B314(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.Shield.SaveData_v1 v)
+    static void B314(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Utility.AssetInjection.WorldDataReplacementException v)
+    {
+        w.W.Write(0);
+        long at;
+    }
+    static global::DaggerfallWorkshop.Utility.AssetInjection.WorldDataReplacementException C314(VitaSaveIO.Reader r)
+    {
+        var v = (global::DaggerfallWorkshop.Utility.AssetInjection.WorldDataReplacementException)System.Runtime.Serialization.FormatterServices.GetUninitializedObject(typeof(global::DaggerfallWorkshop.Utility.AssetInjection.WorldDataReplacementException));
+        int count = r.R.ReadInt32();
+        for (int i = 0; i < count; i++)
+        {
+            string key = r.Key();
+            int length = r.R.ReadInt32();
+            long end = r.Position + length;
+            switch (key)
+            {
+            }
+            r.Position = end;
+        }
+        return v;
+    }
+
+    static void W315(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.Shield.SaveData_v1 v)
+    {
+        B315(w, v);
+    }
+    static global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.Shield.SaveData_v1 R315(VitaSaveIO.Reader r)
+    {
+        return C315(r);
+    }
+    static void B315(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.Shield.SaveData_v1 v)
     {
         w.W.Write(2);
         long at;
@@ -14277,7 +14326,7 @@ public static class VitaSaveCodec
         W11(w, v.shieldRemaining);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.Shield.SaveData_v1 C314(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.Shield.SaveData_v1 C315(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.Shield.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -14296,15 +14345,15 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W315(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.DrainEffect.SaveData_v1 v)
+    static void W316(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.DrainEffect.SaveData_v1 v)
     {
-        B315(w, v);
+        B316(w, v);
     }
-    static global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.DrainEffect.SaveData_v1 R315(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.DrainEffect.SaveData_v1 R316(VitaSaveIO.Reader r)
     {
-        return C315(r);
+        return C316(r);
     }
-    static void B315(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.DrainEffect.SaveData_v1 v)
+    static void B316(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.DrainEffect.SaveData_v1 v)
     {
         w.W.Write(3);
         long at;
@@ -14312,13 +14361,13 @@ public static class VitaSaveCodec
         W11(w, v.magnitude);
         w.End(at);
         at = w.Begin("drainStat/DaggerfallConnect.DFCareer+Stats");
-        W316(w, v.drainStat);
+        W317(w, v.drainStat);
         w.End(at);
         at = w.Begin("forcedRoundsRemaining/System.Int32");
         W11(w, v.forcedRoundsRemaining);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.DrainEffect.SaveData_v1 C315(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.DrainEffect.SaveData_v1 C316(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.DrainEffect.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -14330,7 +14379,7 @@ public static class VitaSaveCodec
             switch (key)
             {
                 case "magnitude/System.Int32": v.magnitude = R11(r); break;
-                case "drainStat/DaggerfallConnect.DFCareer+Stats": v.drainStat = R316(r); break;
+                case "drainStat/DaggerfallConnect.DFCareer+Stats": v.drainStat = R317(r); break;
                 case "forcedRoundsRemaining/System.Int32": v.forcedRoundsRemaining = R11(r); break;
             }
             r.Position = end;
@@ -14338,29 +14387,29 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W316(VitaSaveIO.Writer w, global::DaggerfallConnect.DFCareer.Stats v)
+    static void W317(VitaSaveIO.Writer w, global::DaggerfallConnect.DFCareer.Stats v)
     {
         w.W.Write(Convert.ToInt64(v));
     }
-    static global::DaggerfallConnect.DFCareer.Stats R316(VitaSaveIO.Reader r)
+    static global::DaggerfallConnect.DFCareer.Stats R317(VitaSaveIO.Reader r)
     {
         return (global::DaggerfallConnect.DFCareer.Stats)Enum.ToObject(typeof(global::DaggerfallConnect.DFCareer.Stats), r.R.ReadInt64());
     }
 
-    static void W317(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.VampiricFortifyEffect.SaveData_v1 v)
+    static void W318(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.VampiricFortifyEffect.SaveData_v1 v)
     {
-        B317(w, v);
+        B318(w, v);
     }
-    static global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.VampiricFortifyEffect.SaveData_v1 R317(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.VampiricFortifyEffect.SaveData_v1 R318(VitaSaveIO.Reader r)
     {
-        return C317(r);
+        return C318(r);
     }
-    static void B317(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.VampiricFortifyEffect.SaveData_v1 v)
+    static void B318(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.VampiricFortifyEffect.SaveData_v1 v)
     {
         w.W.Write(3);
         long at;
         at = w.Begin("fortifyStat/DaggerfallConnect.DFCareer+Stats");
-        W316(w, v.fortifyStat);
+        W317(w, v.fortifyStat);
         w.End(at);
         at = w.Begin("casterStatMods/System.Int32[]");
         W54(w, v.casterStatMods);
@@ -14369,7 +14418,7 @@ public static class VitaSaveCodec
         W11(w, v.forcedRoundsRemaining);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.VampiricFortifyEffect.SaveData_v1 C317(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.VampiricFortifyEffect.SaveData_v1 C318(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.VampiricFortifyEffect.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -14380,7 +14429,7 @@ public static class VitaSaveCodec
             long end = r.Position + length;
             switch (key)
             {
-                case "fortifyStat/DaggerfallConnect.DFCareer+Stats": v.fortifyStat = R316(r); break;
+                case "fortifyStat/DaggerfallConnect.DFCareer+Stats": v.fortifyStat = R317(r); break;
                 case "casterStatMods/System.Int32[]": v.casterStatMods = R54(r); break;
                 case "forcedRoundsRemaining/System.Int32": v.forcedRoundsRemaining = R11(r); break;
             }
@@ -14389,15 +14438,15 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W318(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.DiseaseEffect.SaveData_v1 v)
+    static void W319(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.DiseaseEffect.SaveData_v1 v)
     {
-        B318(w, v);
+        B319(w, v);
     }
-    static global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.DiseaseEffect.SaveData_v1 R318(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.DiseaseEffect.SaveData_v1 R319(VitaSaveIO.Reader r)
     {
-        return C318(r);
+        return C319(r);
     }
-    static void B318(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.DiseaseEffect.SaveData_v1 v)
+    static void B319(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.DiseaseEffect.SaveData_v1 v)
     {
         w.W.Write(5);
         long at;
@@ -14417,7 +14466,7 @@ public static class VitaSaveCodec
         W93(w, v.customDiseaseData);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.DiseaseEffect.SaveData_v1 C318(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.DiseaseEffect.SaveData_v1 C319(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.DiseaseEffect.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -14439,15 +14488,15 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W319(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.Teleport.SaveData_v1 v)
+    static void W320(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.Teleport.SaveData_v1 v)
     {
-        B319(w, v);
+        B320(w, v);
     }
-    static global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.Teleport.SaveData_v1 R319(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.Teleport.SaveData_v1 R320(VitaSaveIO.Reader r)
     {
-        return C319(r);
+        return C320(r);
     }
-    static void B319(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.Teleport.SaveData_v1 v)
+    static void B320(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.Teleport.SaveData_v1 v)
     {
         w.W.Write(2);
         long at;
@@ -14458,7 +14507,7 @@ public static class VitaSaveCodec
         W7(w, v.anchorPosition);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.Teleport.SaveData_v1 C319(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.Teleport.SaveData_v1 C320(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.Teleport.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -14477,15 +14526,15 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W320(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.PoisonEffect.SaveData_v1 v)
+    static void W321(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.PoisonEffect.SaveData_v1 v)
     {
-        B320(w, v);
+        B321(w, v);
     }
-    static global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.PoisonEffect.SaveData_v1 R320(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.PoisonEffect.SaveData_v1 R321(VitaSaveIO.Reader r)
     {
-        return C320(r);
+        return C321(r);
     }
-    static void B320(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.PoisonEffect.SaveData_v1 v)
+    static void B321(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.PoisonEffect.SaveData_v1 v)
     {
         w.W.Write(6);
         long at;
@@ -14499,7 +14548,7 @@ public static class VitaSaveCodec
         W11(w, v.minutesRemaining);
         w.End(at);
         at = w.Begin("currentState/DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.PoisonEffect+PoisonStates");
-        W321(w, v.currentState);
+        W322(w, v.currentState);
         w.End(at);
         at = w.Begin("forcedRoundsRemaining/System.Int32");
         W11(w, v.forcedRoundsRemaining);
@@ -14508,7 +14557,7 @@ public static class VitaSaveCodec
         W12(w, v.positiveStatsRemoved);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.PoisonEffect.SaveData_v1 C320(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.PoisonEffect.SaveData_v1 C321(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.PoisonEffect.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -14522,7 +14571,7 @@ public static class VitaSaveCodec
                 case "lastMinute/System.UInt32": v.lastMinute = R48(r); break;
                 case "minutesToStart/System.Int32": v.minutesToStart = R11(r); break;
                 case "minutesRemaining/System.Int32": v.minutesRemaining = R11(r); break;
-                case "currentState/DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.PoisonEffect+PoisonStates": v.currentState = R321(r); break;
+                case "currentState/DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.PoisonEffect+PoisonStates": v.currentState = R322(r); break;
                 case "forcedRoundsRemaining/System.Int32": v.forcedRoundsRemaining = R11(r); break;
                 case "positiveStatsRemoved/System.Boolean": v.positiveStatsRemoved = R12(r); break;
             }
@@ -14531,32 +14580,32 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W321(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.PoisonEffect.PoisonStates v)
+    static void W322(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.PoisonEffect.PoisonStates v)
     {
         w.W.Write(Convert.ToInt64(v));
     }
-    static global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.PoisonEffect.PoisonStates R321(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.PoisonEffect.PoisonStates R322(VitaSaveIO.Reader r)
     {
         return (global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.PoisonEffect.PoisonStates)Enum.ToObject(typeof(global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.PoisonEffect.PoisonStates), r.R.ReadInt64());
     }
 
-    static void W322(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.FortifyEffect.SaveData_v1 v)
+    static void W323(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.FortifyEffect.SaveData_v1 v)
     {
-        B322(w, v);
+        B323(w, v);
     }
-    static global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.FortifyEffect.SaveData_v1 R322(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.FortifyEffect.SaveData_v1 R323(VitaSaveIO.Reader r)
     {
-        return C322(r);
+        return C323(r);
     }
-    static void B322(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.FortifyEffect.SaveData_v1 v)
+    static void B323(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.FortifyEffect.SaveData_v1 v)
     {
         w.W.Write(1);
         long at;
         at = w.Begin("fortifyStat/DaggerfallConnect.DFCareer+Stats");
-        W316(w, v.fortifyStat);
+        W317(w, v.fortifyStat);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.FortifyEffect.SaveData_v1 C322(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.FortifyEffect.SaveData_v1 C323(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.FortifyEffect.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -14567,22 +14616,22 @@ public static class VitaSaveCodec
             long end = r.Position + length;
             switch (key)
             {
-                case "fortifyStat/DaggerfallConnect.DFCareer+Stats": v.fortifyStat = R316(r); break;
+                case "fortifyStat/DaggerfallConnect.DFCareer+Stats": v.fortifyStat = R317(r); break;
             }
             r.Position = end;
         }
         return v;
     }
 
-    static void W323(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.AddAsQuestor.SaveData_v1 v)
+    static void W324(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.AddAsQuestor.SaveData_v1 v)
     {
-        B323(w, v);
+        B324(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.AddAsQuestor.SaveData_v1 R323(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.AddAsQuestor.SaveData_v1 R324(VitaSaveIO.Reader r)
     {
-        return C323(r);
+        return C324(r);
     }
-    static void B323(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.AddAsQuestor.SaveData_v1 v)
+    static void B324(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.AddAsQuestor.SaveData_v1 v)
     {
         w.W.Write(1);
         long at;
@@ -14590,7 +14639,7 @@ public static class VitaSaveCodec
         W58(w, v.target);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.AddAsQuestor.SaveData_v1 C323(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.AddAsQuestor.SaveData_v1 C324(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.AddAsQuestor.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -14608,15 +14657,15 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W324(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.AddDialog.SaveData_v1 v)
+    static void W325(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.AddDialog.SaveData_v1 v)
     {
-        B324(w, v);
+        B325(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.AddDialog.SaveData_v1 R324(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.AddDialog.SaveData_v1 R325(VitaSaveIO.Reader r)
     {
-        return C324(r);
+        return C325(r);
     }
-    static void B324(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.AddDialog.SaveData_v1 v)
+    static void B325(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.AddDialog.SaveData_v1 v)
     {
         w.W.Write(3);
         long at;
@@ -14630,7 +14679,7 @@ public static class VitaSaveCodec
         W58(w, v.itemSymbol);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.AddDialog.SaveData_v1 C324(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.AddDialog.SaveData_v1 C325(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.AddDialog.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -14650,15 +14699,15 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W325(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.AddFace.SaveData_v1 v)
+    static void W326(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.AddFace.SaveData_v1 v)
     {
-        B325(w, v);
+        B326(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.AddFace.SaveData_v1 R325(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.AddFace.SaveData_v1 R326(VitaSaveIO.Reader r)
     {
-        return C325(r);
+        return C326(r);
     }
-    static void B325(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.AddFace.SaveData_v1 v)
+    static void B326(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.AddFace.SaveData_v1 v)
     {
         w.W.Write(3);
         long at;
@@ -14672,7 +14721,7 @@ public static class VitaSaveCodec
         W11(w, v.sayingID);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.AddFace.SaveData_v1 C325(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.AddFace.SaveData_v1 C326(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.Actions.AddFace.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -14692,15 +14741,15 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W326(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.CastEffectDo.SaveData_v1 v)
+    static void W327(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.CastEffectDo.SaveData_v1 v)
     {
-        B326(w, v);
+        B327(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.CastEffectDo.SaveData_v1 R326(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.CastEffectDo.SaveData_v1 R327(VitaSaveIO.Reader r)
     {
-        return C326(r);
+        return C327(r);
     }
-    static void B326(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.CastEffectDo.SaveData_v1 v)
+    static void B327(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.CastEffectDo.SaveData_v1 v)
     {
         w.W.Write(2);
         long at;
@@ -14711,7 +14760,7 @@ public static class VitaSaveCodec
         W58(w, v.taskSymbol);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.CastEffectDo.SaveData_v1 C326(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.CastEffectDo.SaveData_v1 C327(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.CastEffectDo.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -14730,15 +14779,15 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W327(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.CastSpellDo.SaveData_v1 v)
+    static void W328(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.CastSpellDo.SaveData_v1 v)
     {
-        B327(w, v);
+        B328(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.CastSpellDo.SaveData_v1 R327(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.CastSpellDo.SaveData_v1 R328(VitaSaveIO.Reader r)
     {
-        return C327(r);
+        return C328(r);
     }
-    static void B327(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.CastSpellDo.SaveData_v1 v)
+    static void B328(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.CastSpellDo.SaveData_v1 v)
     {
         w.W.Write(3);
         long at;
@@ -14746,13 +14795,13 @@ public static class VitaSaveCodec
         W11(w, v.spellID);
         w.End(at);
         at = w.Begin("classicEffects/DaggerfallConnect.Save.SpellRecord+EffectRecordData[]");
-        W328(w, v.classicEffects);
+        W329(w, v.classicEffects);
         w.End(at);
         at = w.Begin("taskSymbol/DaggerfallWorkshop.Game.Questing.Symbol");
         W58(w, v.taskSymbol);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.CastSpellDo.SaveData_v1 C327(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.CastSpellDo.SaveData_v1 C328(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.CastSpellDo.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -14764,7 +14813,7 @@ public static class VitaSaveCodec
             switch (key)
             {
                 case "spellID/System.Int32": v.spellID = R11(r); break;
-                case "classicEffects/DaggerfallConnect.Save.SpellRecord+EffectRecordData[]": v.classicEffects = R328(r); break;
+                case "classicEffects/DaggerfallConnect.Save.SpellRecord+EffectRecordData[]": v.classicEffects = R329(r); break;
                 case "taskSymbol/DaggerfallWorkshop.Game.Questing.Symbol": v.taskSymbol = R58(r); break;
             }
             r.Position = end;
@@ -14772,7 +14821,7 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W328(VitaSaveIO.Writer w, global::DaggerfallConnect.Save.SpellRecord.EffectRecordData[] v)
+    static void W329(VitaSaveIO.Writer w, global::DaggerfallConnect.Save.SpellRecord.EffectRecordData[] v)
     {
         if (v == null)
         {
@@ -14781,28 +14830,28 @@ public static class VitaSaveCodec
         }
         w.W.Write(v.Length);
         foreach (global::DaggerfallConnect.Save.SpellRecord.EffectRecordData x in v)
-            W329(w, x);
+            W330(w, x);
     }
-    static global::DaggerfallConnect.Save.SpellRecord.EffectRecordData[] R328(VitaSaveIO.Reader r)
+    static global::DaggerfallConnect.Save.SpellRecord.EffectRecordData[] R329(VitaSaveIO.Reader r)
     {
         int n = r.R.ReadInt32();
         if (n < 0)
             return null;
         var v = new global::DaggerfallConnect.Save.SpellRecord.EffectRecordData[n];
         for (int i = 0; i < n; i++)
-            v[i] = R329(r);
+            v[i] = R330(r);
         return v;
     }
 
-    static void W329(VitaSaveIO.Writer w, global::DaggerfallConnect.Save.SpellRecord.EffectRecordData v)
+    static void W330(VitaSaveIO.Writer w, global::DaggerfallConnect.Save.SpellRecord.EffectRecordData v)
     {
-        B329(w, v);
+        B330(w, v);
     }
-    static global::DaggerfallConnect.Save.SpellRecord.EffectRecordData R329(VitaSaveIO.Reader r)
+    static global::DaggerfallConnect.Save.SpellRecord.EffectRecordData R330(VitaSaveIO.Reader r)
     {
-        return C329(r);
+        return C330(r);
     }
-    static void B329(VitaSaveIO.Writer w, global::DaggerfallConnect.Save.SpellRecord.EffectRecordData v)
+    static void B330(VitaSaveIO.Writer w, global::DaggerfallConnect.Save.SpellRecord.EffectRecordData v)
     {
         w.W.Write(15);
         long at;
@@ -14852,7 +14901,7 @@ public static class VitaSaveCodec
         W11(w, v.magnitudePerLevel);
         w.End(at);
     }
-    static global::DaggerfallConnect.Save.SpellRecord.EffectRecordData C329(VitaSaveIO.Reader r)
+    static global::DaggerfallConnect.Save.SpellRecord.EffectRecordData C330(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallConnect.Save.SpellRecord.EffectRecordData();
         int count = r.R.ReadInt32();
@@ -14884,26 +14933,26 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W330(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.CastSpellOnFoe.SaveData_v1 v)
+    static void W331(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.CastSpellOnFoe.SaveData_v1 v)
     {
-        B330(w, v);
+        B331(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.CastSpellOnFoe.SaveData_v1 R330(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.CastSpellOnFoe.SaveData_v1 R331(VitaSaveIO.Reader r)
     {
-        return C330(r);
+        return C331(r);
     }
-    static void B330(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.CastSpellOnFoe.SaveData_v1 v)
+    static void B331(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.CastSpellOnFoe.SaveData_v1 v)
     {
         w.W.Write(2);
         long at;
         at = w.Begin("spell/DaggerfallWorkshop.Game.MagicAndEffects.SpellReference");
-        W331(w, v.spell);
+        W332(w, v.spell);
         w.End(at);
         at = w.Begin("foeSymbol/DaggerfallWorkshop.Game.Questing.Symbol");
         W58(w, v.foeSymbol);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.CastSpellOnFoe.SaveData_v1 C330(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.CastSpellOnFoe.SaveData_v1 C331(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.CastSpellOnFoe.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -14914,7 +14963,7 @@ public static class VitaSaveCodec
             long end = r.Position + length;
             switch (key)
             {
-                case "spell/DaggerfallWorkshop.Game.MagicAndEffects.SpellReference": v.spell = R331(r); break;
+                case "spell/DaggerfallWorkshop.Game.MagicAndEffects.SpellReference": v.spell = R332(r); break;
                 case "foeSymbol/DaggerfallWorkshop.Game.Questing.Symbol": v.foeSymbol = R58(r); break;
             }
             r.Position = end;
@@ -14922,15 +14971,15 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W331(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.MagicAndEffects.SpellReference v)
+    static void W332(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.MagicAndEffects.SpellReference v)
     {
-        B331(w, v);
+        B332(w, v);
     }
-    static global::DaggerfallWorkshop.Game.MagicAndEffects.SpellReference R331(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.MagicAndEffects.SpellReference R332(VitaSaveIO.Reader r)
     {
-        return C331(r);
+        return C332(r);
     }
-    static void B331(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.MagicAndEffects.SpellReference v)
+    static void B332(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.MagicAndEffects.SpellReference v)
     {
         w.W.Write(2);
         long at;
@@ -14941,7 +14990,7 @@ public static class VitaSaveCodec
         W2(w, v.CustomKey);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.MagicAndEffects.SpellReference C331(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.MagicAndEffects.SpellReference C332(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.MagicAndEffects.SpellReference();
         int count = r.R.ReadInt32();
@@ -14960,15 +15009,15 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W332(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.ChangeFoeInfighting.SaveData_v1 v)
+    static void W333(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.ChangeFoeInfighting.SaveData_v1 v)
     {
-        B332(w, v);
+        B333(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.ChangeFoeInfighting.SaveData_v1 R332(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.ChangeFoeInfighting.SaveData_v1 R333(VitaSaveIO.Reader r)
     {
-        return C332(r);
+        return C333(r);
     }
-    static void B332(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.ChangeFoeInfighting.SaveData_v1 v)
+    static void B333(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.ChangeFoeInfighting.SaveData_v1 v)
     {
         w.W.Write(2);
         long at;
@@ -14979,7 +15028,7 @@ public static class VitaSaveCodec
         W12(w, v.isAttackableByAI);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.ChangeFoeInfighting.SaveData_v1 C332(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.ChangeFoeInfighting.SaveData_v1 C333(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.ChangeFoeInfighting.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -14998,15 +15047,15 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W333(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.ChangeFoeTeam.SaveData_v1 v)
+    static void W334(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.ChangeFoeTeam.SaveData_v1 v)
     {
-        B333(w, v);
+        B334(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.ChangeFoeTeam.SaveData_v1 R333(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.ChangeFoeTeam.SaveData_v1 R334(VitaSaveIO.Reader r)
     {
-        return C333(r);
+        return C334(r);
     }
-    static void B333(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.ChangeFoeTeam.SaveData_v1 v)
+    static void B334(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.ChangeFoeTeam.SaveData_v1 v)
     {
         w.W.Write(2);
         long at;
@@ -15017,7 +15066,7 @@ public static class VitaSaveCodec
         W11(w, v.teamNumber);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.ChangeFoeTeam.SaveData_v1 C333(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.ChangeFoeTeam.SaveData_v1 C334(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.ChangeFoeTeam.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -15036,15 +15085,15 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W334(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.ChangeReputeWith.SaveData_v1 v)
+    static void W335(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.ChangeReputeWith.SaveData_v1 v)
     {
-        B334(w, v);
+        B335(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.ChangeReputeWith.SaveData_v1 R334(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.ChangeReputeWith.SaveData_v1 R335(VitaSaveIO.Reader r)
     {
-        return C334(r);
+        return C335(r);
     }
-    static void B334(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.ChangeReputeWith.SaveData_v1 v)
+    static void B335(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.ChangeReputeWith.SaveData_v1 v)
     {
         w.W.Write(2);
         long at;
@@ -15055,7 +15104,7 @@ public static class VitaSaveCodec
         W11(w, v.amount);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.ChangeReputeWith.SaveData_v1 C334(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.ChangeReputeWith.SaveData_v1 C335(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.ChangeReputeWith.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -15074,15 +15123,15 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W335(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.ClearTask.SaveData_v1 v)
+    static void W336(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.ClearTask.SaveData_v1 v)
     {
-        B335(w, v);
+        B336(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.ClearTask.SaveData_v1 R335(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.ClearTask.SaveData_v1 R336(VitaSaveIO.Reader r)
     {
-        return C335(r);
+        return C336(r);
     }
-    static void B335(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.ClearTask.SaveData_v1 v)
+    static void B336(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.ClearTask.SaveData_v1 v)
     {
         w.W.Write(1);
         long at;
@@ -15090,7 +15139,7 @@ public static class VitaSaveCodec
         W234(w, v.taskSymbols);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.ClearTask.SaveData_v1 C335(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.ClearTask.SaveData_v1 C336(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.Actions.ClearTask.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -15108,15 +15157,15 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W336(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.ClickedFoe.SaveData_v1 v)
+    static void W337(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.ClickedFoe.SaveData_v1 v)
     {
-        B336(w, v);
+        B337(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.ClickedFoe.SaveData_v1 R336(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.ClickedFoe.SaveData_v1 R337(VitaSaveIO.Reader r)
     {
-        return C336(r);
+        return C337(r);
     }
-    static void B336(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.ClickedFoe.SaveData_v1 v)
+    static void B337(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.ClickedFoe.SaveData_v1 v)
     {
         w.W.Write(4);
         long at;
@@ -15133,7 +15182,7 @@ public static class VitaSaveCodec
         W58(w, v.taskSymbol);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.ClickedFoe.SaveData_v1 C336(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.ClickedFoe.SaveData_v1 C337(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.ClickedFoe.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -15154,15 +15203,15 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W337(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.ClickedItem.SaveData_v1 v)
+    static void W338(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.ClickedItem.SaveData_v1 v)
     {
-        B337(w, v);
+        B338(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.ClickedItem.SaveData_v1 R337(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.ClickedItem.SaveData_v1 R338(VitaSaveIO.Reader r)
     {
-        return C337(r);
+        return C338(r);
     }
-    static void B337(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.ClickedItem.SaveData_v1 v)
+    static void B338(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.ClickedItem.SaveData_v1 v)
     {
         w.W.Write(2);
         long at;
@@ -15173,7 +15222,7 @@ public static class VitaSaveCodec
         W11(w, v.id);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.ClickedItem.SaveData_v1 C337(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.ClickedItem.SaveData_v1 C338(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.ClickedItem.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -15192,15 +15241,15 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W338(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.ClickedNpc.SaveData_v1 v)
+    static void W339(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.ClickedNpc.SaveData_v1 v)
     {
-        B338(w, v);
+        B339(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.ClickedNpc.SaveData_v1 R338(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.ClickedNpc.SaveData_v1 R339(VitaSaveIO.Reader r)
     {
-        return C338(r);
+        return C339(r);
     }
-    static void B338(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.ClickedNpc.SaveData_v1 v)
+    static void B339(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.ClickedNpc.SaveData_v1 v)
     {
         w.W.Write(4);
         long at;
@@ -15217,7 +15266,7 @@ public static class VitaSaveCodec
         W58(w, v.taskSymbol);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.ClickedNpc.SaveData_v1 C338(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.ClickedNpc.SaveData_v1 C339(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.ClickedNpc.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -15238,26 +15287,26 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W339(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.Climate.SaveData_v1 v)
+    static void W340(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.Climate.SaveData_v1 v)
     {
-        B339(w, v);
+        B340(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.Climate.SaveData_v1 R339(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.Climate.SaveData_v1 R340(VitaSaveIO.Reader r)
     {
-        return C339(r);
+        return C340(r);
     }
-    static void B339(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.Climate.SaveData_v1 v)
+    static void B340(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.Climate.SaveData_v1 v)
     {
         w.W.Write(2);
         long at;
         at = w.Begin("climate/DaggerfallConnect.Arena2.MapsFile+Climates");
-        W340(w, v.climate);
+        W341(w, v.climate);
         w.End(at);
         at = w.Begin("climateBase/DaggerfallConnect.DFLocation+ClimateBaseType");
-        W341(w, v.climateBase);
+        W342(w, v.climateBase);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.Climate.SaveData_v1 C339(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.Climate.SaveData_v1 C340(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.Actions.Climate.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -15268,41 +15317,41 @@ public static class VitaSaveCodec
             long end = r.Position + length;
             switch (key)
             {
-                case "climate/DaggerfallConnect.Arena2.MapsFile+Climates": v.climate = R340(r); break;
-                case "climateBase/DaggerfallConnect.DFLocation+ClimateBaseType": v.climateBase = R341(r); break;
+                case "climate/DaggerfallConnect.Arena2.MapsFile+Climates": v.climate = R341(r); break;
+                case "climateBase/DaggerfallConnect.DFLocation+ClimateBaseType": v.climateBase = R342(r); break;
             }
             r.Position = end;
         }
         return v;
     }
 
-    static void W340(VitaSaveIO.Writer w, global::DaggerfallConnect.Arena2.MapsFile.Climates v)
+    static void W341(VitaSaveIO.Writer w, global::DaggerfallConnect.Arena2.MapsFile.Climates v)
     {
         w.W.Write(Convert.ToInt64(v));
     }
-    static global::DaggerfallConnect.Arena2.MapsFile.Climates R340(VitaSaveIO.Reader r)
+    static global::DaggerfallConnect.Arena2.MapsFile.Climates R341(VitaSaveIO.Reader r)
     {
         return (global::DaggerfallConnect.Arena2.MapsFile.Climates)Enum.ToObject(typeof(global::DaggerfallConnect.Arena2.MapsFile.Climates), r.R.ReadInt64());
     }
 
-    static void W341(VitaSaveIO.Writer w, global::DaggerfallConnect.DFLocation.ClimateBaseType v)
+    static void W342(VitaSaveIO.Writer w, global::DaggerfallConnect.DFLocation.ClimateBaseType v)
     {
         w.W.Write(Convert.ToInt64(v));
     }
-    static global::DaggerfallConnect.DFLocation.ClimateBaseType R341(VitaSaveIO.Reader r)
+    static global::DaggerfallConnect.DFLocation.ClimateBaseType R342(VitaSaveIO.Reader r)
     {
         return (global::DaggerfallConnect.DFLocation.ClimateBaseType)Enum.ToObject(typeof(global::DaggerfallConnect.DFLocation.ClimateBaseType), r.R.ReadInt64());
     }
 
-    static void W342(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.CreateFoe.SaveData_v1 v)
+    static void W343(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.CreateFoe.SaveData_v1 v)
     {
-        B342(w, v);
+        B343(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.CreateFoe.SaveData_v1 R342(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.CreateFoe.SaveData_v1 R343(VitaSaveIO.Reader r)
     {
-        return C342(r);
+        return C343(r);
     }
-    static void B342(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.CreateFoe.SaveData_v1 v)
+    static void B343(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.CreateFoe.SaveData_v1 v)
     {
         w.W.Write(8);
         long at;
@@ -15331,7 +15380,7 @@ public static class VitaSaveCodec
         W11(w, v.msgMessageID);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.CreateFoe.SaveData_v1 C342(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.CreateFoe.SaveData_v1 C343(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.CreateFoe.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -15356,15 +15405,15 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W343(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.CreateNpc.SaveData_v1 v)
+    static void W344(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.CreateNpc.SaveData_v1 v)
     {
-        B343(w, v);
+        B344(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.CreateNpc.SaveData_v1 R343(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.CreateNpc.SaveData_v1 R344(VitaSaveIO.Reader r)
     {
-        return C343(r);
+        return C344(r);
     }
-    static void B343(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.CreateNpc.SaveData_v1 v)
+    static void B344(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.CreateNpc.SaveData_v1 v)
     {
         w.W.Write(1);
         long at;
@@ -15372,7 +15421,7 @@ public static class VitaSaveCodec
         W58(w, v.npcSymbol);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.CreateNpc.SaveData_v1 C343(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.CreateNpc.SaveData_v1 C344(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.Actions.CreateNpc.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -15390,15 +15439,15 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W344(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.CreateNpcAt.SaveData_v1 v)
+    static void W345(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.CreateNpcAt.SaveData_v1 v)
     {
-        B344(w, v);
+        B345(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.CreateNpcAt.SaveData_v1 R344(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.CreateNpcAt.SaveData_v1 R345(VitaSaveIO.Reader r)
     {
-        return C344(r);
+        return C345(r);
     }
-    static void B344(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.CreateNpcAt.SaveData_v1 v)
+    static void B345(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.CreateNpcAt.SaveData_v1 v)
     {
         w.W.Write(1);
         long at;
@@ -15406,7 +15455,7 @@ public static class VitaSaveCodec
         W58(w, v.placeSymbol);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.CreateNpcAt.SaveData_v1 C344(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.CreateNpcAt.SaveData_v1 C345(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.Actions.CreateNpcAt.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -15424,20 +15473,20 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W345(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.CurePcDisease.SaveData_v1 v)
+    static void W346(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.CurePcDisease.SaveData_v1 v)
     {
-        B345(w, v);
+        B346(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.CurePcDisease.SaveData_v1 R345(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.CurePcDisease.SaveData_v1 R346(VitaSaveIO.Reader r)
     {
-        return C345(r);
+        return C346(r);
     }
-    static void B345(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.CurePcDisease.SaveData_v1 v)
+    static void B346(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.CurePcDisease.SaveData_v1 v)
     {
         w.W.Write(3);
         long at;
         at = w.Begin("diseaseType/DaggerfallWorkshop.Game.MagicAndEffects.Diseases");
-        W346(w, v.diseaseType);
+        W347(w, v.diseaseType);
         w.End(at);
         at = w.Begin("isCureVampirism/System.Boolean");
         W12(w, v.isCureVampirism);
@@ -15446,7 +15495,7 @@ public static class VitaSaveCodec
         W12(w, v.isCureLycanthropy);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.CurePcDisease.SaveData_v1 C345(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.CurePcDisease.SaveData_v1 C346(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.Actions.CurePcDisease.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -15457,7 +15506,7 @@ public static class VitaSaveCodec
             long end = r.Position + length;
             switch (key)
             {
-                case "diseaseType/DaggerfallWorkshop.Game.MagicAndEffects.Diseases": v.diseaseType = R346(r); break;
+                case "diseaseType/DaggerfallWorkshop.Game.MagicAndEffects.Diseases": v.diseaseType = R347(r); break;
                 case "isCureVampirism/System.Boolean": v.isCureVampirism = R12(r); break;
                 case "isCureLycanthropy/System.Boolean": v.isCureLycanthropy = R12(r); break;
             }
@@ -15466,24 +15515,24 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W346(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.MagicAndEffects.Diseases v)
+    static void W347(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.MagicAndEffects.Diseases v)
     {
         w.W.Write(Convert.ToInt64(v));
     }
-    static global::DaggerfallWorkshop.Game.MagicAndEffects.Diseases R346(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.MagicAndEffects.Diseases R347(VitaSaveIO.Reader r)
     {
         return (global::DaggerfallWorkshop.Game.MagicAndEffects.Diseases)Enum.ToObject(typeof(global::DaggerfallWorkshop.Game.MagicAndEffects.Diseases), r.R.ReadInt64());
     }
 
-    static void W347(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.DailyFrom.SaveData_v1 v)
+    static void W348(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.DailyFrom.SaveData_v1 v)
     {
-        B347(w, v);
+        B348(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.DailyFrom.SaveData_v1 R347(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.DailyFrom.SaveData_v1 R348(VitaSaveIO.Reader r)
     {
-        return C347(r);
+        return C348(r);
     }
-    static void B347(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.DailyFrom.SaveData_v1 v)
+    static void B348(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.DailyFrom.SaveData_v1 v)
     {
         w.W.Write(2);
         long at;
@@ -15494,7 +15543,7 @@ public static class VitaSaveCodec
         W11(w, v.maxDailySeconds);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.DailyFrom.SaveData_v1 C347(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.DailyFrom.SaveData_v1 C348(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.DailyFrom.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -15513,15 +15562,15 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W348(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.DestroyNpc.SaveData_v1 v)
+    static void W349(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.DestroyNpc.SaveData_v1 v)
     {
-        B348(w, v);
+        B349(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.DestroyNpc.SaveData_v1 R348(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.DestroyNpc.SaveData_v1 R349(VitaSaveIO.Reader r)
     {
-        return C348(r);
+        return C349(r);
     }
-    static void B348(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.DestroyNpc.SaveData_v1 v)
+    static void B349(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.DestroyNpc.SaveData_v1 v)
     {
         w.W.Write(1);
         long at;
@@ -15529,7 +15578,7 @@ public static class VitaSaveCodec
         W58(w, v.npcSymbol);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.DestroyNpc.SaveData_v1 C348(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.DestroyNpc.SaveData_v1 C349(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.DestroyNpc.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -15547,15 +15596,15 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W349(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.DialogLink.SaveData_v1 v)
+    static void W350(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.DialogLink.SaveData_v1 v)
     {
-        B349(w, v);
+        B350(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.DialogLink.SaveData_v1 R349(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.DialogLink.SaveData_v1 R350(VitaSaveIO.Reader r)
     {
-        return C349(r);
+        return C350(r);
     }
-    static void B349(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.DialogLink.SaveData_v1 v)
+    static void B350(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.DialogLink.SaveData_v1 v)
     {
         w.W.Write(3);
         long at;
@@ -15569,7 +15618,7 @@ public static class VitaSaveCodec
         W58(w, v.itemSymbol);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.DialogLink.SaveData_v1 C349(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.DialogLink.SaveData_v1 C350(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.DialogLink.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -15589,15 +15638,15 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W350(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.DropAsQuestor.SaveData_v1 v)
+    static void W351(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.DropAsQuestor.SaveData_v1 v)
     {
-        B350(w, v);
+        B351(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.DropAsQuestor.SaveData_v1 R350(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.DropAsQuestor.SaveData_v1 R351(VitaSaveIO.Reader r)
     {
-        return C350(r);
+        return C351(r);
     }
-    static void B350(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.DropAsQuestor.SaveData_v1 v)
+    static void B351(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.DropAsQuestor.SaveData_v1 v)
     {
         w.W.Write(1);
         long at;
@@ -15605,7 +15654,7 @@ public static class VitaSaveCodec
         W58(w, v.target);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.DropAsQuestor.SaveData_v1 C350(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.DropAsQuestor.SaveData_v1 C351(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.DropAsQuestor.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -15623,15 +15672,15 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W351(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.DropFace.SaveData_v1 v)
+    static void W352(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.DropFace.SaveData_v1 v)
     {
-        B351(w, v);
+        B352(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.DropFace.SaveData_v1 R351(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.DropFace.SaveData_v1 R352(VitaSaveIO.Reader r)
     {
-        return C351(r);
+        return C352(r);
     }
-    static void B351(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.DropFace.SaveData_v1 v)
+    static void B352(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.DropFace.SaveData_v1 v)
     {
         w.W.Write(2);
         long at;
@@ -15642,7 +15691,7 @@ public static class VitaSaveCodec
         W58(w, v.foeSymbol);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.DropFace.SaveData_v1 C351(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.DropFace.SaveData_v1 C352(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.Actions.DropFace.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -15661,15 +15710,15 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W352(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.DroppedItemAtPlace.SaveData_v1 v)
+    static void W353(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.DroppedItemAtPlace.SaveData_v1 v)
     {
-        B352(w, v);
+        B353(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.DroppedItemAtPlace.SaveData_v1 R352(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.DroppedItemAtPlace.SaveData_v1 R353(VitaSaveIO.Reader r)
     {
-        return C352(r);
+        return C353(r);
     }
-    static void B352(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.DroppedItemAtPlace.SaveData_v1 v)
+    static void B353(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.DroppedItemAtPlace.SaveData_v1 v)
     {
         w.W.Write(4);
         long at;
@@ -15686,7 +15735,7 @@ public static class VitaSaveCodec
         W12(w, v.textShown);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.DroppedItemAtPlace.SaveData_v1 C352(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.DroppedItemAtPlace.SaveData_v1 C353(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.Actions.DroppedItemAtPlace.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -15707,15 +15756,15 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W353(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.EndQuest.SaveData_v1 v)
+    static void W354(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.EndQuest.SaveData_v1 v)
     {
-        B353(w, v);
+        B354(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.EndQuest.SaveData_v1 R353(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.EndQuest.SaveData_v1 R354(VitaSaveIO.Reader r)
     {
-        return C353(r);
+        return C354(r);
     }
-    static void B353(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.EndQuest.SaveData_v1 v)
+    static void B354(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.EndQuest.SaveData_v1 v)
     {
         w.W.Write(1);
         long at;
@@ -15723,7 +15772,7 @@ public static class VitaSaveCodec
         W11(w, v.textId);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.EndQuest.SaveData_v1 C353(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.EndQuest.SaveData_v1 C354(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.Actions.EndQuest.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -15741,15 +15790,15 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W354(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Enemies.SaveData_v1 v)
+    static void W355(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Enemies.SaveData_v1 v)
     {
-        B354(w, v);
+        B355(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Enemies.SaveData_v1 R354(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Enemies.SaveData_v1 R355(VitaSaveIO.Reader r)
     {
-        return C354(r);
+        return C355(r);
     }
-    static void B354(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Enemies.SaveData_v1 v)
+    static void B355(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Enemies.SaveData_v1 v)
     {
         w.W.Write(1);
         long at;
@@ -15757,7 +15806,7 @@ public static class VitaSaveCodec
         W12(w, v.clear);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Enemies.SaveData_v1 C354(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Enemies.SaveData_v1 C355(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.Enemies.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -15775,15 +15824,15 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W355(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.GetItem.SaveData_v1 v)
+    static void W356(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.GetItem.SaveData_v1 v)
     {
-        B355(w, v);
+        B356(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.GetItem.SaveData_v1 R355(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.GetItem.SaveData_v1 R356(VitaSaveIO.Reader r)
     {
-        return C355(r);
+        return C356(r);
     }
-    static void B355(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.GetItem.SaveData_v1 v)
+    static void B356(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.GetItem.SaveData_v1 v)
     {
         w.W.Write(2);
         long at;
@@ -15794,7 +15843,7 @@ public static class VitaSaveCodec
         W11(w, v.textId);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.GetItem.SaveData_v1 C355(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.GetItem.SaveData_v1 C356(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.Actions.GetItem.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -15813,15 +15862,15 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W356(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.GiveItem.SaveData_v1 v)
+    static void W357(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.GiveItem.SaveData_v1 v)
     {
-        B356(w, v);
+        B357(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.GiveItem.SaveData_v1 R356(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.GiveItem.SaveData_v1 R357(VitaSaveIO.Reader r)
     {
-        return C356(r);
+        return C357(r);
     }
-    static void B356(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.GiveItem.SaveData_v1 v)
+    static void B357(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.GiveItem.SaveData_v1 v)
     {
         w.W.Write(2);
         long at;
@@ -15832,7 +15881,7 @@ public static class VitaSaveCodec
         W58(w, v.targetSymbol);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.GiveItem.SaveData_v1 C356(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.GiveItem.SaveData_v1 C357(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.Actions.GiveItem.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -15851,15 +15900,15 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W357(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.GivePc.SaveData_v1 v)
+    static void W358(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.GivePc.SaveData_v1 v)
     {
-        B357(w, v);
+        B358(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.GivePc.SaveData_v1 R357(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.GivePc.SaveData_v1 R358(VitaSaveIO.Reader r)
     {
-        return C357(r);
+        return C358(r);
     }
-    static void B357(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.GivePc.SaveData_v1 v)
+    static void B358(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.GivePc.SaveData_v1 v)
     {
         w.W.Write(4);
         long at;
@@ -15876,7 +15925,7 @@ public static class VitaSaveCodec
         W12(w, v.silently);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.GivePc.SaveData_v1 C357(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.GivePc.SaveData_v1 C358(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.Actions.GivePc.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -15897,15 +15946,15 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W358(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.HaveItem.SaveData_v1 v)
+    static void W359(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.HaveItem.SaveData_v1 v)
     {
-        B358(w, v);
+        B359(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.HaveItem.SaveData_v1 R358(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.HaveItem.SaveData_v1 R359(VitaSaveIO.Reader r)
     {
-        return C358(r);
+        return C359(r);
     }
-    static void B358(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.HaveItem.SaveData_v1 v)
+    static void B359(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.HaveItem.SaveData_v1 v)
     {
         w.W.Write(2);
         long at;
@@ -15916,7 +15965,7 @@ public static class VitaSaveCodec
         W58(w, v.targetTask);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.HaveItem.SaveData_v1 C358(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.HaveItem.SaveData_v1 C359(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.HaveItem.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -15935,15 +15984,15 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W359(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.HideNpc.SaveData_v1 v)
+    static void W360(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.HideNpc.SaveData_v1 v)
     {
-        B359(w, v);
+        B360(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.HideNpc.SaveData_v1 R359(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.HideNpc.SaveData_v1 R360(VitaSaveIO.Reader r)
     {
-        return C359(r);
+        return C360(r);
     }
-    static void B359(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.HideNpc.SaveData_v1 v)
+    static void B360(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.HideNpc.SaveData_v1 v)
     {
         w.W.Write(1);
         long at;
@@ -15951,7 +16000,7 @@ public static class VitaSaveCodec
         W58(w, v.npcSymbol);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.HideNpc.SaveData_v1 C359(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.HideNpc.SaveData_v1 C360(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.Actions.HideNpc.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -15969,15 +16018,15 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W360(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.InjuredFoe.SaveData_v1 v)
+    static void W361(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.InjuredFoe.SaveData_v1 v)
     {
-        B360(w, v);
+        B361(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.InjuredFoe.SaveData_v1 R360(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.InjuredFoe.SaveData_v1 R361(VitaSaveIO.Reader r)
     {
-        return C360(r);
+        return C361(r);
     }
-    static void B360(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.InjuredFoe.SaveData_v1 v)
+    static void B361(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.InjuredFoe.SaveData_v1 v)
     {
         w.W.Write(2);
         long at;
@@ -15988,7 +16037,7 @@ public static class VitaSaveCodec
         W11(w, v.textID);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.InjuredFoe.SaveData_v1 C360(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.InjuredFoe.SaveData_v1 C361(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.Actions.InjuredFoe.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -16007,15 +16056,15 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W361(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.ItemUsedDo.SaveData_v1 v)
+    static void W362(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.ItemUsedDo.SaveData_v1 v)
     {
-        B361(w, v);
+        B362(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.ItemUsedDo.SaveData_v1 R361(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.ItemUsedDo.SaveData_v1 R362(VitaSaveIO.Reader r)
     {
-        return C361(r);
+        return C362(r);
     }
-    static void B361(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.ItemUsedDo.SaveData_v1 v)
+    static void B362(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.ItemUsedDo.SaveData_v1 v)
     {
         w.W.Write(3);
         long at;
@@ -16029,7 +16078,7 @@ public static class VitaSaveCodec
         W11(w, v.textID);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.ItemUsedDo.SaveData_v1 C361(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.ItemUsedDo.SaveData_v1 C362(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.ItemUsedDo.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -16049,15 +16098,15 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W362(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.JournalNote.SaveData_v1 v)
+    static void W363(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.JournalNote.SaveData_v1 v)
     {
-        B362(w, v);
+        B363(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.JournalNote.SaveData_v1 R362(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.JournalNote.SaveData_v1 R363(VitaSaveIO.Reader r)
     {
-        return C362(r);
+        return C363(r);
     }
-    static void B362(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.JournalNote.SaveData_v1 v)
+    static void B363(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.JournalNote.SaveData_v1 v)
     {
         w.W.Write(1);
         long at;
@@ -16065,7 +16114,7 @@ public static class VitaSaveCodec
         W11(w, v.id);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.JournalNote.SaveData_v1 C362(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.JournalNote.SaveData_v1 C363(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.Actions.JournalNote.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -16083,15 +16132,15 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W363(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.KilledFoe.SaveData_v1 v)
+    static void W364(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.KilledFoe.SaveData_v1 v)
     {
-        B363(w, v);
+        B364(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.KilledFoe.SaveData_v1 R363(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.KilledFoe.SaveData_v1 R364(VitaSaveIO.Reader r)
     {
-        return C363(r);
+        return C364(r);
     }
-    static void B363(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.KilledFoe.SaveData_v1 v)
+    static void B364(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.KilledFoe.SaveData_v1 v)
     {
         w.W.Write(3);
         long at;
@@ -16105,7 +16154,7 @@ public static class VitaSaveCodec
         W11(w, v.sayingID);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.KilledFoe.SaveData_v1 C363(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.KilledFoe.SaveData_v1 C364(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.Actions.KilledFoe.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -16125,15 +16174,15 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W364(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.KillFoe.SaveData_v1 v)
+    static void W365(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.KillFoe.SaveData_v1 v)
     {
-        B364(w, v);
+        B365(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.KillFoe.SaveData_v1 R364(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.KillFoe.SaveData_v1 R365(VitaSaveIO.Reader r)
     {
-        return C364(r);
+        return C365(r);
     }
-    static void B364(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.KillFoe.SaveData_v1 v)
+    static void B365(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.KillFoe.SaveData_v1 v)
     {
         w.W.Write(1);
         long at;
@@ -16141,7 +16190,7 @@ public static class VitaSaveCodec
         W58(w, v.foeSymbol);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.KillFoe.SaveData_v1 C364(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.KillFoe.SaveData_v1 C365(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.Actions.KillFoe.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -16159,15 +16208,15 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W365(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.LegalRepute.SaveData_v1 v)
+    static void W366(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.LegalRepute.SaveData_v1 v)
     {
-        B365(w, v);
+        B366(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.LegalRepute.SaveData_v1 R365(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.LegalRepute.SaveData_v1 R366(VitaSaveIO.Reader r)
     {
-        return C365(r);
+        return C366(r);
     }
-    static void B365(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.LegalRepute.SaveData_v1 v)
+    static void B366(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.LegalRepute.SaveData_v1 v)
     {
         w.W.Write(1);
         long at;
@@ -16175,7 +16224,7 @@ public static class VitaSaveCodec
         W11(w, v.amount);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.LegalRepute.SaveData_v1 C365(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.LegalRepute.SaveData_v1 C366(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.LegalRepute.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -16193,15 +16242,15 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W366(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.LevelCompleted.SaveData_v1 v)
+    static void W367(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.LevelCompleted.SaveData_v1 v)
     {
-        B366(w, v);
+        B367(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.LevelCompleted.SaveData_v1 R366(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.LevelCompleted.SaveData_v1 R367(VitaSaveIO.Reader r)
     {
-        return C366(r);
+        return C367(r);
     }
-    static void B366(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.LevelCompleted.SaveData_v1 v)
+    static void B367(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.LevelCompleted.SaveData_v1 v)
     {
         w.W.Write(1);
         long at;
@@ -16209,7 +16258,7 @@ public static class VitaSaveCodec
         W11(w, v.minLevelValue);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.LevelCompleted.SaveData_v1 C366(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.LevelCompleted.SaveData_v1 C367(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.LevelCompleted.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -16227,15 +16276,15 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W367(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.LogMessage.SaveData_v1 v)
+    static void W368(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.LogMessage.SaveData_v1 v)
     {
-        B367(w, v);
+        B368(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.LogMessage.SaveData_v1 R367(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.LogMessage.SaveData_v1 R368(VitaSaveIO.Reader r)
     {
-        return C367(r);
+        return C368(r);
     }
-    static void B367(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.LogMessage.SaveData_v1 v)
+    static void B368(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.LogMessage.SaveData_v1 v)
     {
         w.W.Write(2);
         long at;
@@ -16246,7 +16295,7 @@ public static class VitaSaveCodec
         W11(w, v.stepID);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.LogMessage.SaveData_v1 C367(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.LogMessage.SaveData_v1 C368(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.Actions.LogMessage.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -16265,23 +16314,23 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W368(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.MakePcDiseased.SaveData_v1 v)
+    static void W369(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.MakePcDiseased.SaveData_v1 v)
     {
-        B368(w, v);
+        B369(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.MakePcDiseased.SaveData_v1 R368(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.MakePcDiseased.SaveData_v1 R369(VitaSaveIO.Reader r)
     {
-        return C368(r);
+        return C369(r);
     }
-    static void B368(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.MakePcDiseased.SaveData_v1 v)
+    static void B369(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.MakePcDiseased.SaveData_v1 v)
     {
         w.W.Write(1);
         long at;
         at = w.Begin("diseaseType/DaggerfallWorkshop.Game.MagicAndEffects.Diseases");
-        W346(w, v.diseaseType);
+        W347(w, v.diseaseType);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.MakePcDiseased.SaveData_v1 C368(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.MakePcDiseased.SaveData_v1 C369(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.Actions.MakePcDiseased.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -16292,22 +16341,22 @@ public static class VitaSaveCodec
             long end = r.Position + length;
             switch (key)
             {
-                case "diseaseType/DaggerfallWorkshop.Game.MagicAndEffects.Diseases": v.diseaseType = R346(r); break;
+                case "diseaseType/DaggerfallWorkshop.Game.MagicAndEffects.Diseases": v.diseaseType = R347(r); break;
             }
             r.Position = end;
         }
         return v;
     }
 
-    static void W369(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.MakePermanent.SaveData_v1 v)
+    static void W370(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.MakePermanent.SaveData_v1 v)
     {
-        B369(w, v);
+        B370(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.MakePermanent.SaveData_v1 R369(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.MakePermanent.SaveData_v1 R370(VitaSaveIO.Reader r)
     {
-        return C369(r);
+        return C370(r);
     }
-    static void B369(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.MakePermanent.SaveData_v1 v)
+    static void B370(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.MakePermanent.SaveData_v1 v)
     {
         w.W.Write(1);
         long at;
@@ -16315,7 +16364,7 @@ public static class VitaSaveCodec
         W58(w, v.target);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.MakePermanent.SaveData_v1 C369(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.MakePermanent.SaveData_v1 C370(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.MakePermanent.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -16333,15 +16382,15 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W370(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.MuteNpc.SaveData_v1 v)
+    static void W371(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.MuteNpc.SaveData_v1 v)
     {
-        B370(w, v);
+        B371(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.MuteNpc.SaveData_v1 R370(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.MuteNpc.SaveData_v1 R371(VitaSaveIO.Reader r)
     {
-        return C370(r);
+        return C371(r);
     }
-    static void B370(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.MuteNpc.SaveData_v1 v)
+    static void B371(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.MuteNpc.SaveData_v1 v)
     {
         w.W.Write(1);
         long at;
@@ -16349,7 +16398,7 @@ public static class VitaSaveCodec
         W58(w, v.npcSymbol);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.MuteNpc.SaveData_v1 C370(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.MuteNpc.SaveData_v1 C371(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.MuteNpc.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -16367,15 +16416,15 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W371(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.PayMoney.SaveData_v1 v)
+    static void W372(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.PayMoney.SaveData_v1 v)
     {
-        B371(w, v);
+        B372(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.PayMoney.SaveData_v1 R371(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.PayMoney.SaveData_v1 R372(VitaSaveIO.Reader r)
     {
-        return C371(r);
+        return C372(r);
     }
-    static void B371(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.PayMoney.SaveData_v1 v)
+    static void B372(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.PayMoney.SaveData_v1 v)
     {
         w.W.Write(4);
         long at;
@@ -16392,7 +16441,7 @@ public static class VitaSaveCodec
         W12(w, v.goldOnly);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.PayMoney.SaveData_v1 C371(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.PayMoney.SaveData_v1 C372(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.Actions.PayMoney.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -16413,15 +16462,15 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W372(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.PcAt.SaveData_v1 v)
+    static void W373(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.PcAt.SaveData_v1 v)
     {
-        B372(w, v);
+        B373(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.PcAt.SaveData_v1 R372(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.PcAt.SaveData_v1 R373(VitaSaveIO.Reader r)
     {
-        return C372(r);
+        return C373(r);
     }
-    static void B372(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.PcAt.SaveData_v1 v)
+    static void B373(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.PcAt.SaveData_v1 v)
     {
         w.W.Write(7);
         long at;
@@ -16447,7 +16496,7 @@ public static class VitaSaveCodec
         W11(w, v.p3);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.PcAt.SaveData_v1 C372(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.PcAt.SaveData_v1 C373(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.Actions.PcAt.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -16471,15 +16520,15 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W373(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.PickOneOf.SaveData_v1 v)
+    static void W374(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.PickOneOf.SaveData_v1 v)
     {
-        B373(w, v);
+        B374(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.PickOneOf.SaveData_v1 R373(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.PickOneOf.SaveData_v1 R374(VitaSaveIO.Reader r)
     {
-        return C373(r);
+        return C374(r);
     }
-    static void B373(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.PickOneOf.SaveData_v1 v)
+    static void B374(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.PickOneOf.SaveData_v1 v)
     {
         w.W.Write(1);
         long at;
@@ -16487,7 +16536,7 @@ public static class VitaSaveCodec
         W234(w, v.taskSymbols);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.PickOneOf.SaveData_v1 C373(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.PickOneOf.SaveData_v1 C374(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.Actions.PickOneOf.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -16505,15 +16554,15 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W374(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.PlaceFoe.SaveData_v1 v)
+    static void W375(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.PlaceFoe.SaveData_v1 v)
     {
-        B374(w, v);
+        B375(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.PlaceFoe.SaveData_v1 R374(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.PlaceFoe.SaveData_v1 R375(VitaSaveIO.Reader r)
     {
-        return C374(r);
+        return C375(r);
     }
-    static void B374(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.PlaceFoe.SaveData_v1 v)
+    static void B375(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.PlaceFoe.SaveData_v1 v)
     {
         w.W.Write(3);
         long at;
@@ -16527,7 +16576,7 @@ public static class VitaSaveCodec
         W11(w, v.marker);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.PlaceFoe.SaveData_v1 C374(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.PlaceFoe.SaveData_v1 C375(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.Actions.PlaceFoe.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -16547,15 +16596,15 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W375(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.PlaceItem.SaveData_v1 v)
+    static void W376(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.PlaceItem.SaveData_v1 v)
     {
-        B375(w, v);
+        B376(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.PlaceItem.SaveData_v1 R375(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.PlaceItem.SaveData_v1 R376(VitaSaveIO.Reader r)
     {
-        return C375(r);
+        return C376(r);
     }
-    static void B375(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.PlaceItem.SaveData_v1 v)
+    static void B376(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.PlaceItem.SaveData_v1 v)
     {
         w.W.Write(4);
         long at;
@@ -16569,10 +16618,10 @@ public static class VitaSaveCodec
         W11(w, v.marker);
         w.End(at);
         at = w.Begin("markerPreference/DaggerfallWorkshop.MarkerPreference");
-        W376(w, v.markerPreference);
+        W377(w, v.markerPreference);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.PlaceItem.SaveData_v1 C375(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.PlaceItem.SaveData_v1 C376(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.Actions.PlaceItem.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -16586,31 +16635,31 @@ public static class VitaSaveCodec
                 case "itemSymbol/DaggerfallWorkshop.Game.Questing.Symbol": v.itemSymbol = R58(r); break;
                 case "placeSymbol/DaggerfallWorkshop.Game.Questing.Symbol": v.placeSymbol = R58(r); break;
                 case "marker/System.Int32": v.marker = R11(r); break;
-                case "markerPreference/DaggerfallWorkshop.MarkerPreference": v.markerPreference = R376(r); break;
+                case "markerPreference/DaggerfallWorkshop.MarkerPreference": v.markerPreference = R377(r); break;
             }
             r.Position = end;
         }
         return v;
     }
 
-    static void W376(VitaSaveIO.Writer w, global::DaggerfallWorkshop.MarkerPreference v)
+    static void W377(VitaSaveIO.Writer w, global::DaggerfallWorkshop.MarkerPreference v)
     {
         w.W.Write(Convert.ToInt64(v));
     }
-    static global::DaggerfallWorkshop.MarkerPreference R376(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.MarkerPreference R377(VitaSaveIO.Reader r)
     {
         return (global::DaggerfallWorkshop.MarkerPreference)Enum.ToObject(typeof(global::DaggerfallWorkshop.MarkerPreference), r.R.ReadInt64());
     }
 
-    static void W377(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.PlaceNpc.SaveData_v1 v)
+    static void W378(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.PlaceNpc.SaveData_v1 v)
     {
-        B377(w, v);
+        B378(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.PlaceNpc.SaveData_v1 R377(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.PlaceNpc.SaveData_v1 R378(VitaSaveIO.Reader r)
     {
-        return C377(r);
+        return C378(r);
     }
-    static void B377(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.PlaceNpc.SaveData_v1 v)
+    static void B378(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.PlaceNpc.SaveData_v1 v)
     {
         w.W.Write(3);
         long at;
@@ -16624,7 +16673,7 @@ public static class VitaSaveCodec
         W11(w, v.marker);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.PlaceNpc.SaveData_v1 C377(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.PlaceNpc.SaveData_v1 C378(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.Actions.PlaceNpc.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -16644,23 +16693,23 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W378(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.PlaySong.SaveData_v1 v)
+    static void W379(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.PlaySong.SaveData_v1 v)
     {
-        B378(w, v);
+        B379(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.PlaySong.SaveData_v1 R378(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.PlaySong.SaveData_v1 R379(VitaSaveIO.Reader r)
     {
-        return C378(r);
+        return C379(r);
     }
-    static void B378(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.PlaySong.SaveData_v1 v)
+    static void B379(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.PlaySong.SaveData_v1 v)
     {
         w.W.Write(1);
         long at;
         at = w.Begin("song/DaggerfallWorkshop.SongFiles");
-        W379(w, v.song);
+        W380(w, v.song);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.PlaySong.SaveData_v1 C378(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.PlaySong.SaveData_v1 C379(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.PlaySong.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -16671,31 +16720,31 @@ public static class VitaSaveCodec
             long end = r.Position + length;
             switch (key)
             {
-                case "song/DaggerfallWorkshop.SongFiles": v.song = R379(r); break;
+                case "song/DaggerfallWorkshop.SongFiles": v.song = R380(r); break;
             }
             r.Position = end;
         }
         return v;
     }
 
-    static void W379(VitaSaveIO.Writer w, global::DaggerfallWorkshop.SongFiles v)
+    static void W380(VitaSaveIO.Writer w, global::DaggerfallWorkshop.SongFiles v)
     {
         w.W.Write(Convert.ToInt64(v));
     }
-    static global::DaggerfallWorkshop.SongFiles R379(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.SongFiles R380(VitaSaveIO.Reader r)
     {
         return (global::DaggerfallWorkshop.SongFiles)Enum.ToObject(typeof(global::DaggerfallWorkshop.SongFiles), r.R.ReadInt64());
     }
 
-    static void W380(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.PlaySound.SaveData_v1 v)
+    static void W381(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.PlaySound.SaveData_v1 v)
     {
-        B380(w, v);
+        B381(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.PlaySound.SaveData_v1 R380(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.PlaySound.SaveData_v1 R381(VitaSaveIO.Reader r)
     {
-        return C380(r);
+        return C381(r);
     }
-    static void B380(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.PlaySound.SaveData_v1 v)
+    static void B381(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.PlaySound.SaveData_v1 v)
     {
         w.W.Write(6);
         long at;
@@ -16718,7 +16767,7 @@ public static class VitaSaveCodec
         W3(w, v.lastTimePlayed);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.PlaySound.SaveData_v1 C380(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.PlaySound.SaveData_v1 C381(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.Actions.PlaySound.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -16741,15 +16790,15 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W381(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.PlayVideo.SaveData_v1 v)
+    static void W382(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.PlayVideo.SaveData_v1 v)
     {
-        B381(w, v);
+        B382(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.PlayVideo.SaveData_v1 R381(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.PlayVideo.SaveData_v1 R382(VitaSaveIO.Reader r)
     {
-        return C381(r);
+        return C382(r);
     }
-    static void B381(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.PlayVideo.SaveData_v1 v)
+    static void B382(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.PlayVideo.SaveData_v1 v)
     {
         w.W.Write(1);
         long at;
@@ -16757,7 +16806,7 @@ public static class VitaSaveCodec
         W2(w, v.videoName);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.PlayVideo.SaveData_v1 C381(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.PlayVideo.SaveData_v1 C382(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.Actions.PlayVideo.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -16775,15 +16824,15 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W382(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.Prompt.SaveData_v1 v)
+    static void W383(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.Prompt.SaveData_v1 v)
     {
-        B382(w, v);
+        B383(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.Prompt.SaveData_v1 R382(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.Prompt.SaveData_v1 R383(VitaSaveIO.Reader r)
     {
-        return C382(r);
+        return C383(r);
     }
-    static void B382(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.Prompt.SaveData_v1 v)
+    static void B383(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.Prompt.SaveData_v1 v)
     {
         w.W.Write(3);
         long at;
@@ -16797,7 +16846,7 @@ public static class VitaSaveCodec
         W58(w, v.noTaskSymbol);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.Prompt.SaveData_v1 C382(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.Prompt.SaveData_v1 C383(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.Actions.Prompt.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -16817,15 +16866,15 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W383(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.PromptMulti.SaveData_v1 v)
+    static void W384(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.PromptMulti.SaveData_v1 v)
     {
-        B383(w, v);
+        B384(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.PromptMulti.SaveData_v1 R383(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.PromptMulti.SaveData_v1 R384(VitaSaveIO.Reader r)
     {
-        return C383(r);
+        return C384(r);
     }
-    static void B383(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.PromptMulti.SaveData_v1 v)
+    static void B384(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.PromptMulti.SaveData_v1 v)
     {
         w.W.Write(9);
         long at;
@@ -16857,7 +16906,7 @@ public static class VitaSaveCodec
         W58(w, v.opt4TaskSymbol);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.PromptMulti.SaveData_v1 C383(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.PromptMulti.SaveData_v1 C384(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.Actions.PromptMulti.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -16883,15 +16932,15 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W384(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.RemoveFoe.SaveData_v1 v)
+    static void W385(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.RemoveFoe.SaveData_v1 v)
     {
-        B384(w, v);
+        B385(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.RemoveFoe.SaveData_v1 R384(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.RemoveFoe.SaveData_v1 R385(VitaSaveIO.Reader r)
     {
-        return C384(r);
+        return C385(r);
     }
-    static void B384(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.RemoveFoe.SaveData_v1 v)
+    static void B385(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.RemoveFoe.SaveData_v1 v)
     {
         w.W.Write(1);
         long at;
@@ -16899,7 +16948,7 @@ public static class VitaSaveCodec
         W58(w, v.foeSymbol);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.RemoveFoe.SaveData_v1 C384(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.RemoveFoe.SaveData_v1 C385(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.Actions.RemoveFoe.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -16917,15 +16966,15 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W385(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.RemoveLogMessage.SaveData_v1 v)
+    static void W386(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.RemoveLogMessage.SaveData_v1 v)
     {
-        B385(w, v);
+        B386(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.RemoveLogMessage.SaveData_v1 R385(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.RemoveLogMessage.SaveData_v1 R386(VitaSaveIO.Reader r)
     {
-        return C385(r);
+        return C386(r);
     }
-    static void B385(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.RemoveLogMessage.SaveData_v1 v)
+    static void B386(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.RemoveLogMessage.SaveData_v1 v)
     {
         w.W.Write(1);
         long at;
@@ -16933,7 +16982,7 @@ public static class VitaSaveCodec
         W11(w, v.stepID);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.RemoveLogMessage.SaveData_v1 C385(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.RemoveLogMessage.SaveData_v1 C386(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.Actions.RemoveLogMessage.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -16951,15 +17000,15 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W386(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.ReputeExceedsDo.SaveData_v1 v)
+    static void W387(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.ReputeExceedsDo.SaveData_v1 v)
     {
-        B386(w, v);
+        B387(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.ReputeExceedsDo.SaveData_v1 R386(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.ReputeExceedsDo.SaveData_v1 R387(VitaSaveIO.Reader r)
     {
-        return C386(r);
+        return C387(r);
     }
-    static void B386(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.ReputeExceedsDo.SaveData_v1 v)
+    static void B387(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.ReputeExceedsDo.SaveData_v1 v)
     {
         w.W.Write(3);
         long at;
@@ -16973,7 +17022,7 @@ public static class VitaSaveCodec
         W11(w, v.minReputation);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.ReputeExceedsDo.SaveData_v1 C386(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.ReputeExceedsDo.SaveData_v1 C387(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.ReputeExceedsDo.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -16993,15 +17042,15 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W387(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.RestoreNpc.SaveData_v1 v)
+    static void W388(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.RestoreNpc.SaveData_v1 v)
     {
-        B387(w, v);
+        B388(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.RestoreNpc.SaveData_v1 R387(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.RestoreNpc.SaveData_v1 R388(VitaSaveIO.Reader r)
     {
-        return C387(r);
+        return C388(r);
     }
-    static void B387(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.RestoreNpc.SaveData_v1 v)
+    static void B388(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.RestoreNpc.SaveData_v1 v)
     {
         w.W.Write(1);
         long at;
@@ -17009,7 +17058,7 @@ public static class VitaSaveCodec
         W58(w, v.npcSymbol);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.RestoreNpc.SaveData_v1 C387(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.RestoreNpc.SaveData_v1 C388(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.Actions.RestoreNpc.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -17027,15 +17076,15 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W388(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.RestrainFoe.SaveData_v1 v)
+    static void W389(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.RestrainFoe.SaveData_v1 v)
     {
-        B388(w, v);
+        B389(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.RestrainFoe.SaveData_v1 R388(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.RestrainFoe.SaveData_v1 R389(VitaSaveIO.Reader r)
     {
-        return C388(r);
+        return C389(r);
     }
-    static void B388(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.RestrainFoe.SaveData_v1 v)
+    static void B389(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.RestrainFoe.SaveData_v1 v)
     {
         w.W.Write(1);
         long at;
@@ -17043,7 +17092,7 @@ public static class VitaSaveCodec
         W58(w, v.foeSymbol);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.RestrainFoe.SaveData_v1 C388(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.RestrainFoe.SaveData_v1 C389(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.Actions.RestrainFoe.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -17061,15 +17110,15 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W389(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.RevealLocation.SaveData_v1 v)
+    static void W390(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.RevealLocation.SaveData_v1 v)
     {
-        B389(w, v);
+        B390(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.RevealLocation.SaveData_v1 R389(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.RevealLocation.SaveData_v1 R390(VitaSaveIO.Reader r)
     {
-        return C389(r);
+        return C390(r);
     }
-    static void B389(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.RevealLocation.SaveData_v1 v)
+    static void B390(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.RevealLocation.SaveData_v1 v)
     {
         w.W.Write(2);
         long at;
@@ -17080,7 +17129,7 @@ public static class VitaSaveCodec
         W12(w, v.readMap);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.RevealLocation.SaveData_v1 C389(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.RevealLocation.SaveData_v1 C390(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.RevealLocation.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -17099,15 +17148,15 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W390(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.RumorMill.SaveData_v1 v)
+    static void W391(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.RumorMill.SaveData_v1 v)
     {
-        B390(w, v);
+        B391(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.RumorMill.SaveData_v1 R390(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.RumorMill.SaveData_v1 R391(VitaSaveIO.Reader r)
     {
-        return C390(r);
+        return C391(r);
     }
-    static void B390(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.RumorMill.SaveData_v1 v)
+    static void B391(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.RumorMill.SaveData_v1 v)
     {
         w.W.Write(1);
         long at;
@@ -17115,7 +17164,7 @@ public static class VitaSaveCodec
         W11(w, v.id);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.RumorMill.SaveData_v1 C390(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.RumorMill.SaveData_v1 C391(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.RumorMill.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -17133,15 +17182,15 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W391(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.RunQuest.SaveData_v1 v)
+    static void W392(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.RunQuest.SaveData_v1 v)
     {
-        B391(w, v);
+        B392(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.RunQuest.SaveData_v1 R391(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.RunQuest.SaveData_v1 R392(VitaSaveIO.Reader r)
     {
-        return C391(r);
+        return C392(r);
     }
-    static void B391(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.RunQuest.SaveData_v1 v)
+    static void B392(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.RunQuest.SaveData_v1 v)
     {
         w.W.Write(5);
         long at;
@@ -17149,7 +17198,7 @@ public static class VitaSaveCodec
         W2(w, v.questName);
         w.End(at);
         at = w.Begin("questUId/Nullable<System.UInt64>");
-        W392(w, v.questUId);
+        W393(w, v.questUId);
         w.End(at);
         at = w.Begin("questStarted/System.Boolean");
         W12(w, v.questStarted);
@@ -17161,7 +17210,7 @@ public static class VitaSaveCodec
         W58(w, v.failureSymbol);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.RunQuest.SaveData_v1 C391(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.RunQuest.SaveData_v1 C392(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.RunQuest.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -17173,7 +17222,7 @@ public static class VitaSaveCodec
             switch (key)
             {
                 case "questName/System.String": v.questName = R2(r); break;
-                case "questUId/Nullable<System.UInt64>": v.questUId = R392(r); break;
+                case "questUId/Nullable<System.UInt64>": v.questUId = R393(r); break;
                 case "questStarted/System.Boolean": v.questStarted = R12(r); break;
                 case "successSymbol/DaggerfallWorkshop.Game.Questing.Symbol": v.successSymbol = R58(r); break;
                 case "failureSymbol/DaggerfallWorkshop.Game.Questing.Symbol": v.failureSymbol = R58(r); break;
@@ -17183,28 +17232,28 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W392(VitaSaveIO.Writer w, global::System.Nullable<global::System.UInt64> v)
+    static void W393(VitaSaveIO.Writer w, global::System.Nullable<global::System.UInt64> v)
     {
         w.W.Write(v.HasValue);
         if (v.HasValue)
             W3(w, v.Value);
     }
-    static global::System.Nullable<global::System.UInt64> R392(VitaSaveIO.Reader r)
+    static global::System.Nullable<global::System.UInt64> R393(VitaSaveIO.Reader r)
     {
         if (!r.R.ReadBoolean())
             return null;
         return R3(r);
     }
 
-    static void W393(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.Say.SaveData_v1 v)
+    static void W394(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.Say.SaveData_v1 v)
     {
-        B393(w, v);
+        B394(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.Say.SaveData_v1 R393(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.Say.SaveData_v1 R394(VitaSaveIO.Reader r)
     {
-        return C393(r);
+        return C394(r);
     }
-    static void B393(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.Say.SaveData_v1 v)
+    static void B394(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.Say.SaveData_v1 v)
     {
         w.W.Write(1);
         long at;
@@ -17212,7 +17261,7 @@ public static class VitaSaveCodec
         W11(w, v.id);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.Say.SaveData_v1 C393(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.Say.SaveData_v1 C394(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.Actions.Say.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -17230,23 +17279,23 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W394(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Season.SaveData_v1 v)
+    static void W395(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Season.SaveData_v1 v)
     {
-        B394(w, v);
+        B395(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Season.SaveData_v1 R394(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Season.SaveData_v1 R395(VitaSaveIO.Reader r)
     {
-        return C394(r);
+        return C395(r);
     }
-    static void B394(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Season.SaveData_v1 v)
+    static void B395(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Season.SaveData_v1 v)
     {
         w.W.Write(1);
         long at;
         at = w.Begin("season/DaggerfallWorkshop.Utility.DaggerfallDateTime+Seasons");
-        W395(w, v.season);
+        W396(w, v.season);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Season.SaveData_v1 C394(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Season.SaveData_v1 C395(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.Season.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -17257,31 +17306,31 @@ public static class VitaSaveCodec
             long end = r.Position + length;
             switch (key)
             {
-                case "season/DaggerfallWorkshop.Utility.DaggerfallDateTime+Seasons": v.season = R395(r); break;
+                case "season/DaggerfallWorkshop.Utility.DaggerfallDateTime+Seasons": v.season = R396(r); break;
             }
             r.Position = end;
         }
         return v;
     }
 
-    static void W395(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Utility.DaggerfallDateTime.Seasons v)
+    static void W396(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Utility.DaggerfallDateTime.Seasons v)
     {
         w.W.Write(Convert.ToInt64(v));
     }
-    static global::DaggerfallWorkshop.Utility.DaggerfallDateTime.Seasons R395(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Utility.DaggerfallDateTime.Seasons R396(VitaSaveIO.Reader r)
     {
         return (global::DaggerfallWorkshop.Utility.DaggerfallDateTime.Seasons)Enum.ToObject(typeof(global::DaggerfallWorkshop.Utility.DaggerfallDateTime.Seasons), r.R.ReadInt64());
     }
 
-    static void W396(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.SetPlayerCrime.SaveData_v1 v)
+    static void W397(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.SetPlayerCrime.SaveData_v1 v)
     {
-        B396(w, v);
+        B397(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.SetPlayerCrime.SaveData_v1 R396(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.SetPlayerCrime.SaveData_v1 R397(VitaSaveIO.Reader r)
     {
-        return C396(r);
+        return C397(r);
     }
-    static void B396(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.SetPlayerCrime.SaveData_v1 v)
+    static void B397(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.SetPlayerCrime.SaveData_v1 v)
     {
         w.W.Write(1);
         long at;
@@ -17289,7 +17338,7 @@ public static class VitaSaveCodec
         W94(w, v.crime);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.SetPlayerCrime.SaveData_v1 C396(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.SetPlayerCrime.SaveData_v1 C397(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.SetPlayerCrime.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -17307,15 +17356,15 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W397(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.SpawnCityGuards.SaveData_v1 v)
+    static void W398(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.SpawnCityGuards.SaveData_v1 v)
     {
-        B397(w, v);
+        B398(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.SpawnCityGuards.SaveData_v1 R397(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.SpawnCityGuards.SaveData_v1 R398(VitaSaveIO.Reader r)
     {
-        return C397(r);
+        return C398(r);
     }
-    static void B397(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.SpawnCityGuards.SaveData_v1 v)
+    static void B398(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.SpawnCityGuards.SaveData_v1 v)
     {
         w.W.Write(1);
         long at;
@@ -17323,7 +17372,7 @@ public static class VitaSaveCodec
         W12(w, v.immediateSpawn);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.SpawnCityGuards.SaveData_v1 C397(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.SpawnCityGuards.SaveData_v1 C398(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.SpawnCityGuards.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -17341,15 +17390,15 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W398(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.StartQuest.SaveData_v1 v)
+    static void W399(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.StartQuest.SaveData_v1 v)
     {
-        B398(w, v);
+        B399(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.StartQuest.SaveData_v1 R398(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.StartQuest.SaveData_v1 R399(VitaSaveIO.Reader r)
     {
-        return C398(r);
+        return C399(r);
     }
-    static void B398(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.StartQuest.SaveData_v1 v)
+    static void B399(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.StartQuest.SaveData_v1 v)
     {
         w.W.Write(3);
         long at;
@@ -17363,7 +17412,7 @@ public static class VitaSaveCodec
         W2(w, v.questName);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.StartQuest.SaveData_v1 C398(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.StartQuest.SaveData_v1 C399(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.StartQuest.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -17383,15 +17432,15 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W399(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.StartStopTimer.SaveData_v1 v)
+    static void W400(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.StartStopTimer.SaveData_v1 v)
     {
-        B399(w, v);
+        B400(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.StartStopTimer.SaveData_v1 R399(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.StartStopTimer.SaveData_v1 R400(VitaSaveIO.Reader r)
     {
-        return C399(r);
+        return C400(r);
     }
-    static void B399(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.StartStopTimer.SaveData_v1 v)
+    static void B400(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.StartStopTimer.SaveData_v1 v)
     {
         w.W.Write(2);
         long at;
@@ -17402,7 +17451,7 @@ public static class VitaSaveCodec
         W58(w, v.targetSymbol);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.StartStopTimer.SaveData_v1 C399(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.StartStopTimer.SaveData_v1 C400(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.Actions.StartStopTimer.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -17421,15 +17470,15 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W400(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.StartTask.SaveData_v1 v)
+    static void W401(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.StartTask.SaveData_v1 v)
     {
-        B400(w, v);
+        B401(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.StartTask.SaveData_v1 R400(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.StartTask.SaveData_v1 R401(VitaSaveIO.Reader r)
     {
-        return C400(r);
+        return C401(r);
     }
-    static void B400(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.StartTask.SaveData_v1 v)
+    static void B401(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.StartTask.SaveData_v1 v)
     {
         w.W.Write(1);
         long at;
@@ -17437,7 +17486,7 @@ public static class VitaSaveCodec
         W58(w, v.taskSymbol);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.StartTask.SaveData_v1 C400(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.StartTask.SaveData_v1 C401(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.Actions.StartTask.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -17455,15 +17504,15 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W401(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.TakeItem.SaveData_v1 v)
+    static void W402(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.TakeItem.SaveData_v1 v)
     {
-        B401(w, v);
+        B402(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.TakeItem.SaveData_v1 R401(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.TakeItem.SaveData_v1 R402(VitaSaveIO.Reader r)
     {
-        return C401(r);
+        return C402(r);
     }
-    static void B401(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.TakeItem.SaveData_v1 v)
+    static void B402(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.TakeItem.SaveData_v1 v)
     {
         w.W.Write(2);
         long at;
@@ -17474,7 +17523,7 @@ public static class VitaSaveCodec
         W11(w, v.textId);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.TakeItem.SaveData_v1 C401(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.TakeItem.SaveData_v1 C402(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.Actions.TakeItem.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -17493,15 +17542,15 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W402(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.TeleportPc.SaveData_v1 v)
+    static void W403(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.TeleportPc.SaveData_v1 v)
     {
-        B402(w, v);
+        B403(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.TeleportPc.SaveData_v1 R402(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.TeleportPc.SaveData_v1 R403(VitaSaveIO.Reader r)
     {
-        return C402(r);
+        return C403(r);
     }
-    static void B402(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.TeleportPc.SaveData_v1 v)
+    static void B403(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.TeleportPc.SaveData_v1 v)
     {
         w.W.Write(2);
         long at;
@@ -17512,7 +17561,7 @@ public static class VitaSaveCodec
         W11(w, v.targetMarker);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.TeleportPc.SaveData_v1 C402(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.TeleportPc.SaveData_v1 C403(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.TeleportPc.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -17531,15 +17580,15 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W403(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.TotingItemAndClickedNpc.SaveData_v1 v)
+    static void W404(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.TotingItemAndClickedNpc.SaveData_v1 v)
     {
-        B403(w, v);
+        B404(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.TotingItemAndClickedNpc.SaveData_v1 R403(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.TotingItemAndClickedNpc.SaveData_v1 R404(VitaSaveIO.Reader r)
     {
-        return C403(r);
+        return C404(r);
     }
-    static void B403(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.TotingItemAndClickedNpc.SaveData_v1 v)
+    static void B404(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.TotingItemAndClickedNpc.SaveData_v1 v)
     {
         w.W.Write(3);
         long at;
@@ -17553,7 +17602,7 @@ public static class VitaSaveCodec
         W11(w, v.id);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.TotingItemAndClickedNpc.SaveData_v1 C403(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.TotingItemAndClickedNpc.SaveData_v1 C404(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.Actions.TotingItemAndClickedNpc.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -17573,15 +17622,15 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W404(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.UnrestrainFoe.SaveData_v1 v)
+    static void W405(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.UnrestrainFoe.SaveData_v1 v)
     {
-        B404(w, v);
+        B405(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.UnrestrainFoe.SaveData_v1 R404(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.UnrestrainFoe.SaveData_v1 R405(VitaSaveIO.Reader r)
     {
-        return C404(r);
+        return C405(r);
     }
-    static void B404(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.UnrestrainFoe.SaveData_v1 v)
+    static void B405(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.UnrestrainFoe.SaveData_v1 v)
     {
         w.W.Write(1);
         long at;
@@ -17589,7 +17638,7 @@ public static class VitaSaveCodec
         W58(w, v.foeSymbol);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.UnrestrainFoe.SaveData_v1 C404(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.UnrestrainFoe.SaveData_v1 C405(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.UnrestrainFoe.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -17607,15 +17656,15 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W405(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.UnsetTask.SaveData_v1 v)
+    static void W406(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.UnsetTask.SaveData_v1 v)
     {
-        B405(w, v);
+        B406(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.UnsetTask.SaveData_v1 R405(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.UnsetTask.SaveData_v1 R406(VitaSaveIO.Reader r)
     {
-        return C405(r);
+        return C406(r);
     }
-    static void B405(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.UnsetTask.SaveData_v1 v)
+    static void B406(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.UnsetTask.SaveData_v1 v)
     {
         w.W.Write(1);
         long at;
@@ -17623,7 +17672,7 @@ public static class VitaSaveCodec
         W234(w, v.taskSymbols);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.UnsetTask.SaveData_v1 C405(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.UnsetTask.SaveData_v1 C406(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.Actions.UnsetTask.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -17641,15 +17690,15 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W406(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.Weather.SaveData_v1 v)
+    static void W407(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.Weather.SaveData_v1 v)
     {
-        B406(w, v);
+        B407(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.Weather.SaveData_v1 R406(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.Weather.SaveData_v1 R407(VitaSaveIO.Reader r)
     {
-        return C406(r);
+        return C407(r);
     }
-    static void B406(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.Weather.SaveData_v1 v)
+    static void B407(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.Weather.SaveData_v1 v)
     {
         w.W.Write(1);
         long at;
@@ -17657,7 +17706,7 @@ public static class VitaSaveCodec
         W21(w, v.weather);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.Weather.SaveData_v1 C406(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.Weather.SaveData_v1 C407(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.Actions.Weather.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -17675,26 +17724,26 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W407(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.WhenAttributeLevel.SaveData_v1 v)
+    static void W408(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.WhenAttributeLevel.SaveData_v1 v)
     {
-        B407(w, v);
+        B408(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.WhenAttributeLevel.SaveData_v1 R407(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.WhenAttributeLevel.SaveData_v1 R408(VitaSaveIO.Reader r)
     {
-        return C407(r);
+        return C408(r);
     }
-    static void B407(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.WhenAttributeLevel.SaveData_v1 v)
+    static void B408(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.WhenAttributeLevel.SaveData_v1 v)
     {
         w.W.Write(2);
         long at;
         at = w.Begin("attribute/DaggerfallConnect.DFCareer+Stats");
-        W316(w, v.attribute);
+        W317(w, v.attribute);
         w.End(at);
         at = w.Begin("minAttributeValue/System.Int32");
         W11(w, v.minAttributeValue);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.WhenAttributeLevel.SaveData_v1 C407(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.WhenAttributeLevel.SaveData_v1 C408(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.WhenAttributeLevel.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -17705,7 +17754,7 @@ public static class VitaSaveCodec
             long end = r.Position + length;
             switch (key)
             {
-                case "attribute/DaggerfallConnect.DFCareer+Stats": v.attribute = R316(r); break;
+                case "attribute/DaggerfallConnect.DFCareer+Stats": v.attribute = R317(r); break;
                 case "minAttributeValue/System.Int32": v.minAttributeValue = R11(r); break;
             }
             r.Position = end;
@@ -17713,15 +17762,15 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W408(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.WhenNpcIsAvailable.SaveData_v1 v)
+    static void W409(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.WhenNpcIsAvailable.SaveData_v1 v)
     {
-        B408(w, v);
+        B409(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.WhenNpcIsAvailable.SaveData_v1 R408(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.WhenNpcIsAvailable.SaveData_v1 R409(VitaSaveIO.Reader r)
     {
-        return C408(r);
+        return C409(r);
     }
-    static void B408(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.WhenNpcIsAvailable.SaveData_v1 v)
+    static void B409(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.WhenNpcIsAvailable.SaveData_v1 v)
     {
         w.W.Write(2);
         long at;
@@ -17732,7 +17781,7 @@ public static class VitaSaveCodec
         W11(w, v.npcFactionID);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.WhenNpcIsAvailable.SaveData_v1 C408(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.WhenNpcIsAvailable.SaveData_v1 C409(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.WhenNpcIsAvailable.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -17751,15 +17800,15 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W409(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.WhenPcEntersExits.SaveData_v1 v)
+    static void W410(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.WhenPcEntersExits.SaveData_v1 v)
     {
-        B409(w, v);
+        B410(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.WhenPcEntersExits.SaveData_v1 R409(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.WhenPcEntersExits.SaveData_v1 R410(VitaSaveIO.Reader r)
     {
-        return C409(r);
+        return C410(r);
     }
-    static void B409(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.WhenPcEntersExits.SaveData_v1 v)
+    static void B410(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Actions.WhenPcEntersExits.SaveData_v1 v)
     {
         w.W.Write(5);
         long at;
@@ -17773,13 +17822,13 @@ public static class VitaSaveCodec
         W11(w, v.indexExteriorType);
         w.End(at);
         at = w.Begin("currentLocationType/DaggerfallConnect.DFRegion+LocationTypes");
-        W410(w, v.currentLocationType);
+        W411(w, v.currentLocationType);
         w.End(at);
         at = w.Begin("previousLocationType/DaggerfallConnect.DFRegion+LocationTypes");
-        W410(w, v.previousLocationType);
+        W411(w, v.previousLocationType);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Actions.WhenPcEntersExits.SaveData_v1 C409(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Actions.WhenPcEntersExits.SaveData_v1 C410(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.Actions.WhenPcEntersExits.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -17793,32 +17842,32 @@ public static class VitaSaveCodec
                 case "onEnter/System.Boolean": v.onEnter = R12(r); break;
                 case "sourceExteriorType/System.String": v.sourceExteriorType = R2(r); break;
                 case "indexExteriorType/System.Int32": v.indexExteriorType = R11(r); break;
-                case "currentLocationType/DaggerfallConnect.DFRegion+LocationTypes": v.currentLocationType = R410(r); break;
-                case "previousLocationType/DaggerfallConnect.DFRegion+LocationTypes": v.previousLocationType = R410(r); break;
+                case "currentLocationType/DaggerfallConnect.DFRegion+LocationTypes": v.currentLocationType = R411(r); break;
+                case "previousLocationType/DaggerfallConnect.DFRegion+LocationTypes": v.previousLocationType = R411(r); break;
             }
             r.Position = end;
         }
         return v;
     }
 
-    static void W410(VitaSaveIO.Writer w, global::DaggerfallConnect.DFRegion.LocationTypes v)
+    static void W411(VitaSaveIO.Writer w, global::DaggerfallConnect.DFRegion.LocationTypes v)
     {
         w.W.Write(Convert.ToInt64(v));
     }
-    static global::DaggerfallConnect.DFRegion.LocationTypes R410(VitaSaveIO.Reader r)
+    static global::DaggerfallConnect.DFRegion.LocationTypes R411(VitaSaveIO.Reader r)
     {
         return (global::DaggerfallConnect.DFRegion.LocationTypes)Enum.ToObject(typeof(global::DaggerfallConnect.DFRegion.LocationTypes), r.R.ReadInt64());
     }
 
-    static void W411(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.WhenReputeWith.SaveData_v1 v)
+    static void W412(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.WhenReputeWith.SaveData_v1 v)
     {
-        B411(w, v);
+        B412(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.WhenReputeWith.SaveData_v1 R411(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.WhenReputeWith.SaveData_v1 R412(VitaSaveIO.Reader r)
     {
-        return C411(r);
+        return C412(r);
     }
-    static void B411(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.WhenReputeWith.SaveData_v1 v)
+    static void B412(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.WhenReputeWith.SaveData_v1 v)
     {
         w.W.Write(3);
         long at;
@@ -17832,7 +17881,7 @@ public static class VitaSaveCodec
         W11(w, v.minRepValue);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.WhenReputeWith.SaveData_v1 C411(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.WhenReputeWith.SaveData_v1 C412(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.WhenReputeWith.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -17852,15 +17901,15 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W412(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.WhenSkillLevel.SaveData_v1 v)
+    static void W413(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.WhenSkillLevel.SaveData_v1 v)
     {
-        B412(w, v);
+        B413(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.WhenSkillLevel.SaveData_v1 R412(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.WhenSkillLevel.SaveData_v1 R413(VitaSaveIO.Reader r)
     {
-        return C412(r);
+        return C413(r);
     }
-    static void B412(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.WhenSkillLevel.SaveData_v1 v)
+    static void B413(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.WhenSkillLevel.SaveData_v1 v)
     {
         w.W.Write(2);
         long at;
@@ -17871,7 +17920,7 @@ public static class VitaSaveCodec
         W11(w, v.skill);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.WhenSkillLevel.SaveData_v1 C412(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.WhenSkillLevel.SaveData_v1 C413(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.WhenSkillLevel.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -17890,23 +17939,23 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W413(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.WhenTask.SaveData_v1 v)
+    static void W414(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.WhenTask.SaveData_v1 v)
     {
-        B413(w, v);
+        B414(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.WhenTask.SaveData_v1 R413(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.WhenTask.SaveData_v1 R414(VitaSaveIO.Reader r)
     {
-        return C413(r);
+        return C414(r);
     }
-    static void B413(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.WhenTask.SaveData_v1 v)
+    static void B414(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.WhenTask.SaveData_v1 v)
     {
         w.W.Write(1);
         long at;
         at = w.Begin("evaluations/DaggerfallWorkshop.Game.Questing.WhenTask+Evaluation[]");
-        W414(w, v.evaluations);
+        W415(w, v.evaluations);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.WhenTask.SaveData_v1 C413(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.WhenTask.SaveData_v1 C414(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.WhenTask.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -17917,14 +17966,14 @@ public static class VitaSaveCodec
             long end = r.Position + length;
             switch (key)
             {
-                case "evaluations/DaggerfallWorkshop.Game.Questing.WhenTask+Evaluation[]": v.evaluations = R414(r); break;
+                case "evaluations/DaggerfallWorkshop.Game.Questing.WhenTask+Evaluation[]": v.evaluations = R415(r); break;
             }
             r.Position = end;
         }
         return v;
     }
 
-    static void W414(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.WhenTask.Evaluation[] v)
+    static void W415(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.WhenTask.Evaluation[] v)
     {
         if (v == null)
         {
@@ -17933,39 +17982,39 @@ public static class VitaSaveCodec
         }
         w.W.Write(v.Length);
         foreach (global::DaggerfallWorkshop.Game.Questing.WhenTask.Evaluation x in v)
-            W415(w, x);
+            W416(w, x);
     }
-    static global::DaggerfallWorkshop.Game.Questing.WhenTask.Evaluation[] R414(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.WhenTask.Evaluation[] R415(VitaSaveIO.Reader r)
     {
         int n = r.R.ReadInt32();
         if (n < 0)
             return null;
         var v = new global::DaggerfallWorkshop.Game.Questing.WhenTask.Evaluation[n];
         for (int i = 0; i < n; i++)
-            v[i] = R415(r);
+            v[i] = R416(r);
         return v;
     }
 
-    static void W415(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.WhenTask.Evaluation v)
+    static void W416(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.WhenTask.Evaluation v)
     {
-        B415(w, v);
+        B416(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.WhenTask.Evaluation R415(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.WhenTask.Evaluation R416(VitaSaveIO.Reader r)
     {
-        return C415(r);
+        return C416(r);
     }
-    static void B415(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.WhenTask.Evaluation v)
+    static void B416(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.WhenTask.Evaluation v)
     {
         w.W.Write(2);
         long at;
         at = w.Begin("op/DaggerfallWorkshop.Game.Questing.WhenTask+Operator");
-        W416(w, v.op);
+        W417(w, v.op);
         w.End(at);
         at = w.Begin("task/System.String");
         W2(w, v.task);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.WhenTask.Evaluation C415(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.WhenTask.Evaluation C416(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.WhenTask.Evaluation();
         int count = r.R.ReadInt32();
@@ -17976,7 +18025,7 @@ public static class VitaSaveCodec
             long end = r.Position + length;
             switch (key)
             {
-                case "op/DaggerfallWorkshop.Game.Questing.WhenTask+Operator": v.op = R416(r); break;
+                case "op/DaggerfallWorkshop.Game.Questing.WhenTask+Operator": v.op = R417(r); break;
                 case "task/System.String": v.task = R2(r); break;
             }
             r.Position = end;
@@ -17984,24 +18033,24 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W416(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.WhenTask.Operator v)
+    static void W417(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.WhenTask.Operator v)
     {
         w.W.Write(Convert.ToInt64(v));
     }
-    static global::DaggerfallWorkshop.Game.Questing.WhenTask.Operator R416(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.WhenTask.Operator R417(VitaSaveIO.Reader r)
     {
         return (global::DaggerfallWorkshop.Game.Questing.WhenTask.Operator)Enum.ToObject(typeof(global::DaggerfallWorkshop.Game.Questing.WhenTask.Operator), r.R.ReadInt64());
     }
 
-    static void W417(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.WorldUpdate.SaveData_v1 v)
+    static void W418(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.WorldUpdate.SaveData_v1 v)
     {
-        B417(w, v);
+        B418(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.WorldUpdate.SaveData_v1 R417(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.WorldUpdate.SaveData_v1 R418(VitaSaveIO.Reader r)
     {
-        return C417(r);
+        return C418(r);
     }
-    static void B417(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.WorldUpdate.SaveData_v1 v)
+    static void B418(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.WorldUpdate.SaveData_v1 v)
     {
         w.W.Write(7);
         long at;
@@ -18027,7 +18076,7 @@ public static class VitaSaveCodec
         W2(w, v.variant);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.WorldUpdate.SaveData_v1 C417(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.WorldUpdate.SaveData_v1 C418(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.WorldUpdate.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -18051,15 +18100,15 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W418(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Clock.SaveData_v1 v)
+    static void W419(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Clock.SaveData_v1 v)
     {
-        B418(w, v);
+        B419(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Clock.SaveData_v1 R418(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Clock.SaveData_v1 R419(VitaSaveIO.Reader r)
     {
-        return C418(r);
+        return C419(r);
     }
-    static void B418(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Clock.SaveData_v1 v)
+    static void B419(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Clock.SaveData_v1 v)
     {
         w.W.Write(8);
         long at;
@@ -18088,7 +18137,7 @@ public static class VitaSaveCodec
         W12(w, v.clockFinished);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Clock.SaveData_v1 C418(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Clock.SaveData_v1 C419(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.Clock.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -18113,15 +18162,15 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W419(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Foe.SaveData_v1 v)
+    static void W420(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Foe.SaveData_v1 v)
     {
-        B419(w, v);
+        B420(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Foe.SaveData_v1 R419(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Foe.SaveData_v1 R420(VitaSaveIO.Reader r)
     {
-        return C419(r);
+        return C420(r);
     }
-    static void B419(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Foe.SaveData_v1 v)
+    static void B420(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Foe.SaveData_v1 v)
     {
         w.W.Write(10);
         long at;
@@ -18150,13 +18199,13 @@ public static class VitaSaveCodec
         W2(w, v.typeName);
         w.End(at);
         at = w.Begin("spellQueue/List<DaggerfallWorkshop.Game.MagicAndEffects.SpellReference>");
-        W420(w, v.spellQueue);
+        W421(w, v.spellQueue);
         w.End(at);
         at = w.Begin("itemQueue/DaggerfallWorkshop.Game.Serialization.ItemData_v1[]");
         W51(w, v.itemQueue);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Foe.SaveData_v1 C419(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Foe.SaveData_v1 C420(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.Foe.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -18175,7 +18224,7 @@ public static class VitaSaveCodec
                 case "killCount/System.Int32": v.killCount = R11(r); break;
                 case "displayName/System.String": v.displayName = R2(r); break;
                 case "typeName/System.String": v.typeName = R2(r); break;
-                case "spellQueue/List<DaggerfallWorkshop.Game.MagicAndEffects.SpellReference>": v.spellQueue = R420(r); break;
+                case "spellQueue/List<DaggerfallWorkshop.Game.MagicAndEffects.SpellReference>": v.spellQueue = R421(r); break;
                 case "itemQueue/DaggerfallWorkshop.Game.Serialization.ItemData_v1[]": v.itemQueue = R51(r); break;
             }
             r.Position = end;
@@ -18183,7 +18232,7 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W420(VitaSaveIO.Writer w, global::System.Collections.Generic.List<global::DaggerfallWorkshop.Game.MagicAndEffects.SpellReference> v)
+    static void W421(VitaSaveIO.Writer w, global::System.Collections.Generic.List<global::DaggerfallWorkshop.Game.MagicAndEffects.SpellReference> v)
     {
         if (v == null)
         {
@@ -18192,28 +18241,28 @@ public static class VitaSaveCodec
         }
         w.W.Write(v.Count);
         foreach (global::DaggerfallWorkshop.Game.MagicAndEffects.SpellReference x in v)
-            W331(w, x);
+            W332(w, x);
     }
-    static global::System.Collections.Generic.List<global::DaggerfallWorkshop.Game.MagicAndEffects.SpellReference> R420(VitaSaveIO.Reader r)
+    static global::System.Collections.Generic.List<global::DaggerfallWorkshop.Game.MagicAndEffects.SpellReference> R421(VitaSaveIO.Reader r)
     {
         int n = r.R.ReadInt32();
         if (n < 0)
             return null;
         var v = new global::System.Collections.Generic.List<global::DaggerfallWorkshop.Game.MagicAndEffects.SpellReference>(n);
         for (int i = 0; i < n; i++)
-            v.Add(R331(r));
+            v.Add(R332(r));
         return v;
     }
 
-    static void W421(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Foe.SaveData_v2 v)
+    static void W422(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Foe.SaveData_v2 v)
     {
-        B421(w, v);
+        B422(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Foe.SaveData_v2 R421(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Foe.SaveData_v2 R422(VitaSaveIO.Reader r)
     {
-        return C421(r);
+        return C422(r);
     }
-    static void B421(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Foe.SaveData_v2 v)
+    static void B422(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Foe.SaveData_v2 v)
     {
         w.W.Write(10);
         long at;
@@ -18242,13 +18291,13 @@ public static class VitaSaveCodec
         W2(w, v.typeName);
         w.End(at);
         at = w.Begin("spellQueue/List<DaggerfallWorkshop.Game.MagicAndEffects.SpellReference>");
-        W420(w, v.spellQueue);
+        W421(w, v.spellQueue);
         w.End(at);
         at = w.Begin("itemQueue/DaggerfallWorkshop.Game.Serialization.ItemData_v1[]");
         W51(w, v.itemQueue);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Foe.SaveData_v2 C421(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Foe.SaveData_v2 C422(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.Foe.SaveData_v2();
         int count = r.R.ReadInt32();
@@ -18267,7 +18316,7 @@ public static class VitaSaveCodec
                 case "killCount/System.Int32": v.killCount = R11(r); break;
                 case "displayName/System.String": v.displayName = R2(r); break;
                 case "typeName/System.String": v.typeName = R2(r); break;
-                case "spellQueue/List<DaggerfallWorkshop.Game.MagicAndEffects.SpellReference>": v.spellQueue = R420(r); break;
+                case "spellQueue/List<DaggerfallWorkshop.Game.MagicAndEffects.SpellReference>": v.spellQueue = R421(r); break;
                 case "itemQueue/DaggerfallWorkshop.Game.Serialization.ItemData_v1[]": v.itemQueue = R51(r); break;
             }
             r.Position = end;
@@ -18275,15 +18324,15 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W422(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Item.SaveData_v1 v)
+    static void W423(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Item.SaveData_v1 v)
     {
-        B422(w, v);
+        B423(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Item.SaveData_v1 R422(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Item.SaveData_v1 R423(VitaSaveIO.Reader r)
     {
-        return C422(r);
+        return C423(r);
     }
-    static void B422(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Item.SaveData_v1 v)
+    static void B423(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Item.SaveData_v1 v)
     {
         w.W.Write(7);
         long at;
@@ -18309,7 +18358,7 @@ public static class VitaSaveCodec
         W52(w, v.item);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Item.SaveData_v1 C422(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Item.SaveData_v1 C423(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.Item.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -18333,15 +18382,15 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W423(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Person.SaveData_v1 v)
+    static void W424(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Person.SaveData_v1 v)
     {
-        B423(w, v);
+        B424(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Person.SaveData_v1 R423(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Person.SaveData_v1 R424(VitaSaveIO.Reader r)
     {
-        return C423(r);
+        return C424(r);
     }
-    static void B423(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Person.SaveData_v1 v)
+    static void B424(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Person.SaveData_v1 v)
     {
         w.W.Write(18);
         long at;
@@ -18400,7 +18449,7 @@ public static class VitaSaveCodec
         W12(w, v.isDestroyed);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Person.SaveData_v1 C423(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Person.SaveData_v1 C424(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.Person.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -18435,20 +18484,20 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W424(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Place.SaveData_v1 v)
+    static void W425(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Place.SaveData_v1 v)
     {
-        B424(w, v);
+        B425(w, v);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Place.SaveData_v1 R424(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Place.SaveData_v1 R425(VitaSaveIO.Reader r)
     {
-        return C424(r);
+        return C425(r);
     }
-    static void B424(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Place.SaveData_v1 v)
+    static void B425(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Place.SaveData_v1 v)
     {
         w.W.Write(6);
         long at;
         at = w.Begin("scope/DaggerfallWorkshop.Game.Questing.Place+Scopes");
-        W425(w, v.scope);
+        W426(w, v.scope);
         w.End(at);
         at = w.Begin("name/System.String");
         W2(w, v.name);
@@ -18463,10 +18512,10 @@ public static class VitaSaveCodec
         W11(w, v.p3);
         w.End(at);
         at = w.Begin("siteDetails/DaggerfallWorkshop.SiteDetails");
-        W426(w, v.siteDetails);
+        W427(w, v.siteDetails);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.Game.Questing.Place.SaveData_v1 C424(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Place.SaveData_v1 C425(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.Game.Questing.Place.SaveData_v1();
         int count = r.R.ReadInt32();
@@ -18477,36 +18526,36 @@ public static class VitaSaveCodec
             long end = r.Position + length;
             switch (key)
             {
-                case "scope/DaggerfallWorkshop.Game.Questing.Place+Scopes": v.scope = R425(r); break;
+                case "scope/DaggerfallWorkshop.Game.Questing.Place+Scopes": v.scope = R426(r); break;
                 case "name/System.String": v.name = R2(r); break;
                 case "p1/System.Int32": v.p1 = R11(r); break;
                 case "p2/System.Int32": v.p2 = R11(r); break;
                 case "p3/System.Int32": v.p3 = R11(r); break;
-                case "siteDetails/DaggerfallWorkshop.SiteDetails": v.siteDetails = R426(r); break;
+                case "siteDetails/DaggerfallWorkshop.SiteDetails": v.siteDetails = R427(r); break;
             }
             r.Position = end;
         }
         return v;
     }
 
-    static void W425(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Place.Scopes v)
+    static void W426(VitaSaveIO.Writer w, global::DaggerfallWorkshop.Game.Questing.Place.Scopes v)
     {
         w.W.Write(Convert.ToInt64(v));
     }
-    static global::DaggerfallWorkshop.Game.Questing.Place.Scopes R425(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.Game.Questing.Place.Scopes R426(VitaSaveIO.Reader r)
     {
         return (global::DaggerfallWorkshop.Game.Questing.Place.Scopes)Enum.ToObject(typeof(global::DaggerfallWorkshop.Game.Questing.Place.Scopes), r.R.ReadInt64());
     }
 
-    static void W426(VitaSaveIO.Writer w, global::DaggerfallWorkshop.SiteDetails v)
+    static void W427(VitaSaveIO.Writer w, global::DaggerfallWorkshop.SiteDetails v)
     {
-        B426(w, v);
+        B427(w, v);
     }
-    static global::DaggerfallWorkshop.SiteDetails R426(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.SiteDetails R427(VitaSaveIO.Reader r)
     {
-        return C426(r);
+        return C427(r);
     }
-    static void B426(VitaSaveIO.Writer w, global::DaggerfallWorkshop.SiteDetails v)
+    static void B427(VitaSaveIO.Writer w, global::DaggerfallWorkshop.SiteDetails v)
     {
         w.W.Write(15);
         long at;
@@ -18538,10 +18587,10 @@ public static class VitaSaveCodec
         W2(w, v.buildingName);
         w.End(at);
         at = w.Begin("questSpawnMarkers/DaggerfallWorkshop.QuestMarker[]");
-        W427(w, v.questSpawnMarkers);
+        W428(w, v.questSpawnMarkers);
         w.End(at);
         at = w.Begin("questItemMarkers/DaggerfallWorkshop.QuestMarker[]");
-        W427(w, v.questItemMarkers);
+        W428(w, v.questItemMarkers);
         w.End(at);
         at = w.Begin("selectedQuestSpawnMarker/System.Int32");
         W11(w, v.selectedQuestSpawnMarker);
@@ -18550,13 +18599,13 @@ public static class VitaSaveCodec
         W11(w, v.selectedQuestItemMarker);
         w.End(at);
         at = w.Begin("selectedMarker/DaggerfallWorkshop.QuestMarker");
-        W428(w, v.selectedMarker);
+        W429(w, v.selectedMarker);
         w.End(at);
         at = w.Begin("magicNumberIndex/System.Int32");
         W11(w, v.magicNumberIndex);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.SiteDetails C426(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.SiteDetails C427(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.SiteDetails();
         int count = r.R.ReadInt32();
@@ -18576,11 +18625,11 @@ public static class VitaSaveCodec
                 case "locationName/System.String": v.locationName = R2(r); break;
                 case "buildingKey/System.Int32": v.buildingKey = R11(r); break;
                 case "buildingName/System.String": v.buildingName = R2(r); break;
-                case "questSpawnMarkers/DaggerfallWorkshop.QuestMarker[]": v.questSpawnMarkers = R427(r); break;
-                case "questItemMarkers/DaggerfallWorkshop.QuestMarker[]": v.questItemMarkers = R427(r); break;
+                case "questSpawnMarkers/DaggerfallWorkshop.QuestMarker[]": v.questSpawnMarkers = R428(r); break;
+                case "questItemMarkers/DaggerfallWorkshop.QuestMarker[]": v.questItemMarkers = R428(r); break;
                 case "selectedQuestSpawnMarker/System.Int32": v.selectedQuestSpawnMarker = R11(r); break;
                 case "selectedQuestItemMarker/System.Int32": v.selectedQuestItemMarker = R11(r); break;
-                case "selectedMarker/DaggerfallWorkshop.QuestMarker": v.selectedMarker = R428(r); break;
+                case "selectedMarker/DaggerfallWorkshop.QuestMarker": v.selectedMarker = R429(r); break;
                 case "magicNumberIndex/System.Int32": v.magicNumberIndex = R11(r); break;
             }
             r.Position = end;
@@ -18588,7 +18637,7 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W427(VitaSaveIO.Writer w, global::DaggerfallWorkshop.QuestMarker[] v)
+    static void W428(VitaSaveIO.Writer w, global::DaggerfallWorkshop.QuestMarker[] v)
     {
         if (v == null)
         {
@@ -18597,28 +18646,28 @@ public static class VitaSaveCodec
         }
         w.W.Write(v.Length);
         foreach (global::DaggerfallWorkshop.QuestMarker x in v)
-            W428(w, x);
+            W429(w, x);
     }
-    static global::DaggerfallWorkshop.QuestMarker[] R427(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.QuestMarker[] R428(VitaSaveIO.Reader r)
     {
         int n = r.R.ReadInt32();
         if (n < 0)
             return null;
         var v = new global::DaggerfallWorkshop.QuestMarker[n];
         for (int i = 0; i < n; i++)
-            v[i] = R428(r);
+            v[i] = R429(r);
         return v;
     }
 
-    static void W428(VitaSaveIO.Writer w, global::DaggerfallWorkshop.QuestMarker v)
+    static void W429(VitaSaveIO.Writer w, global::DaggerfallWorkshop.QuestMarker v)
     {
-        B428(w, v);
+        B429(w, v);
     }
-    static global::DaggerfallWorkshop.QuestMarker R428(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.QuestMarker R429(VitaSaveIO.Reader r)
     {
-        return C428(r);
+        return C429(r);
     }
-    static void B428(VitaSaveIO.Writer w, global::DaggerfallWorkshop.QuestMarker v)
+    static void B429(VitaSaveIO.Writer w, global::DaggerfallWorkshop.QuestMarker v)
     {
         w.W.Write(9);
         long at;
@@ -18629,10 +18678,10 @@ public static class VitaSaveCodec
         W58(w, v.placeSymbol);
         w.End(at);
         at = w.Begin("targetResources/List<DaggerfallWorkshop.Game.Questing.Symbol>");
-        W429(w, v.targetResources);
+        W430(w, v.targetResources);
         w.End(at);
         at = w.Begin("markerType/DaggerfallWorkshop.MarkerTypes");
-        W430(w, v.markerType);
+        W431(w, v.markerType);
         w.End(at);
         at = w.Begin("flatPosition/UnityEngine.Vector3");
         W8(w, v.flatPosition);
@@ -18650,7 +18699,7 @@ public static class VitaSaveCodec
         W3(w, v.markerID);
         w.End(at);
     }
-    static global::DaggerfallWorkshop.QuestMarker C428(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.QuestMarker C429(VitaSaveIO.Reader r)
     {
         var v = new global::DaggerfallWorkshop.QuestMarker();
         int count = r.R.ReadInt32();
@@ -18663,8 +18712,8 @@ public static class VitaSaveCodec
             {
                 case "questUID/System.UInt64": v.questUID = R3(r); break;
                 case "placeSymbol/DaggerfallWorkshop.Game.Questing.Symbol": v.placeSymbol = R58(r); break;
-                case "targetResources/List<DaggerfallWorkshop.Game.Questing.Symbol>": v.targetResources = R429(r); break;
-                case "markerType/DaggerfallWorkshop.MarkerTypes": v.markerType = R430(r); break;
+                case "targetResources/List<DaggerfallWorkshop.Game.Questing.Symbol>": v.targetResources = R430(r); break;
+                case "markerType/DaggerfallWorkshop.MarkerTypes": v.markerType = R431(r); break;
                 case "flatPosition/UnityEngine.Vector3": v.flatPosition = R8(r); break;
                 case "dungeonX/System.Int32": v.dungeonX = R11(r); break;
                 case "dungeonZ/System.Int32": v.dungeonZ = R11(r); break;
@@ -18676,7 +18725,7 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W429(VitaSaveIO.Writer w, global::System.Collections.Generic.List<global::DaggerfallWorkshop.Game.Questing.Symbol> v)
+    static void W430(VitaSaveIO.Writer w, global::System.Collections.Generic.List<global::DaggerfallWorkshop.Game.Questing.Symbol> v)
     {
         if (v == null)
         {
@@ -18687,7 +18736,7 @@ public static class VitaSaveCodec
         foreach (global::DaggerfallWorkshop.Game.Questing.Symbol x in v)
             W58(w, x);
     }
-    static global::System.Collections.Generic.List<global::DaggerfallWorkshop.Game.Questing.Symbol> R429(VitaSaveIO.Reader r)
+    static global::System.Collections.Generic.List<global::DaggerfallWorkshop.Game.Questing.Symbol> R430(VitaSaveIO.Reader r)
     {
         int n = r.R.ReadInt32();
         if (n < 0)
@@ -18698,11 +18747,11 @@ public static class VitaSaveCodec
         return v;
     }
 
-    static void W430(VitaSaveIO.Writer w, global::DaggerfallWorkshop.MarkerTypes v)
+    static void W431(VitaSaveIO.Writer w, global::DaggerfallWorkshop.MarkerTypes v)
     {
         w.W.Write(Convert.ToInt64(v));
     }
-    static global::DaggerfallWorkshop.MarkerTypes R430(VitaSaveIO.Reader r)
+    static global::DaggerfallWorkshop.MarkerTypes R431(VitaSaveIO.Reader r)
     {
         return (global::DaggerfallWorkshop.MarkerTypes)Enum.ToObject(typeof(global::DaggerfallWorkshop.MarkerTypes), r.R.ReadInt64());
     }

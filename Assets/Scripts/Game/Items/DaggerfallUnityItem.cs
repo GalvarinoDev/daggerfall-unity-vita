@@ -1685,6 +1685,10 @@ namespace DaggerfallWorkshop.Game.Items
             // This ID is present in some legacy save data and is retained for backwards compatibility only
             if (itemGroup == ItemGroups.Books && message == 10000)
                 message = 5;
+#if UNITY_PSP2
+            // Names saved by an older translation (or English) become the current translation's
+            VitaSaveNames.Item(this);
+#endif
         }
 
         /// <summary>

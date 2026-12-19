@@ -1054,7 +1054,10 @@ namespace DaggerfallConnect.Arena2
                 return true;
 #if UNITY_PSP2 && !UNITY_EDITOR
             // Baked (VitaMaps.cs): the classic location as parsed below, no MAPS.BSA read; climate/politic still from the PAK buffers
-            if (VitaMaps.ReadLocation(region, location, ref dfLocation))
+            if (location < regions[region].DFRegion.MapNames.Length && VitaMaps.ReadLocation(region, location,
+                regions[region].DFRegion.MapNames[location], RegionNames[region], (int)bsaFile.GetRecordPosition(region * 4 + 3),
+                (int)bsaFile.GetRecordPosition(region * 4), bsaFile.GetRecordLength(region * 4),
+                (int)bsaFile.GetRecordPosition(region * 4 + 1), bsaFile.GetRecordLength(region * 4 + 1), ref dfLocation))
             {
                 dfLocation.MapTableData = regions[region].DFRegion.MapTable[location];
                 ReadClimatePoliticData(ref dfLocation);

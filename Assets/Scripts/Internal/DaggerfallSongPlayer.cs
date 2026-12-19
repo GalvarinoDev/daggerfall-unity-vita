@@ -59,7 +59,7 @@ namespace DaggerfallWorkshop
         static PatchBank sharedBank;
         bool vitaClipPlaying;               // last logged clip state (VITAMUSIC)
         float vitaClipStarted = -10f;       // unscaled time of the last clip Play()
-        AudioClip vitaClip;                 // loaded VitaMusic clip (Resources), unloaded on the next song
+        bool vitaNative;                    // the song plays on the native player (VitaMusic)
         bool vitaSourceLoop;                // the AudioSource's own loop flag (the MIDI path's LateUpdate reads it)
         DaggerfallWorkshop.Game.SongManager vitaSongManager;   // on the same object in the game scene; none on the title
 #endif
@@ -130,6 +130,8 @@ namespace DaggerfallWorkshop
         // Static events would otherwise keep this player (synth + SoundFont) alive after its scene unloads
         void OnDestroy()
         {
+            if (vitaNative)
+                VitaMusic.Stop(this);       // upstream's song dies with its AudioSource
             DaggerfallVidPlayerWindow.OnVideoStart -= DaggerfallVidPlayerWindow_OnVideoStart;
             DaggerfallVidPlayerWindow.OnVideoEnd -= DaggerfallVidPlayerWindow_OnVideoEnd;
 #endif
@@ -140,6 +142,11 @@ namespace DaggerfallWorkshop
             if (!isImported)
             {
                 // Update status
+#if UNITY_PSP2
+                if (vitaNative)
+                    IsPlaying = VitaMusic.IsPlaying(this);
+                else
+#endif
                 if (midiSequencer != null)
                 {
                     IsPlaying = midiSequencer.IsPlaying;
@@ -200,6 +207,11 @@ namespace DaggerfallWorkshop
                 EndTime = audioSource.clip.samples;
             }
             audioSource.volume = IsMuted ? 0f : DaggerfallUnity.Settings.MusicVolume;
+#if UNITY_PSP2
+            // What the AudioSource did to the synth's output: Gain x volume, nothing while the listener is paused
+            if (vitaNative)
+                VitaMusic.SetVolume(this, IsMuted ? 0f : Gain * DaggerfallUnity.Settings.MusicVolume, AudioListener.pause);
+#endif
         }
 
         void LateUpdate()
@@ -208,12 +220,12 @@ namespace DaggerfallWorkshop
             {
 #if UNITY_PSP2
                 // The synth is made lazily (Play): no sequencer yet = not playing
-                if (audioSource.playOnAwake && (midiSequencer == null || !midiSequencer.IsPlaying) && !awakeComplete)
+                if (audioSource.playOnAwake && !VitaSongPlaying() && !awakeComplete)
                 {
                     Play();
                     awakeComplete = true;
                 }
-                if (audioSource.loop && (midiSequencer == null || !midiSequencer.IsPlaying))
+                if (audioSource.loop && !VitaSongPlaying())
                 {
                     Play();
                 }
@@ -231,6 +243,13 @@ namespace DaggerfallWorkshop
             }
         }
 
+#if UNITY_PSP2
+        bool VitaSongPlaying()
+        {
+            return vitaNative ? VitaMusic.IsPlaying(this) : midiSequencer != null && midiSequencer.IsPlaying;
+        }
+
+#endif
         // Vita: no OnGUI for this console-only debug overlay; an idle OnGUI still costs ~0.1 ms per frame
 #if !UNITY_PSP2
         void OnGUI()
@@ -273,16 +292,18 @@ namespace DaggerfallWorkshop
             // Import custom song
             AudioClip clip;
 #if UNITY_PSP2
-            // Pre-rendered song (vita/tools/render_music.sh, ATRAC9 streamed): no C# synth on the audio thread. Rendered per player Gain.
-            clip = Resources.Load<AudioClip>("VitaMusic/" + song + "_g" + (int)Gain);
-            // One song's audio in memory at a time. Not Resources.UnloadAsset: on a clip that never loaded it crashed in
-            // FMOD::Sample::release (core dump, main thread)
-            if (vitaClip && vitaClip != clip && vitaClip.loadState == AudioDataLoadState.Loaded)
-                vitaClip.UnloadAudioData();
-            vitaClip = clip;
-            if (clip && clip.loadState == AudioDataLoadState.Unloaded)
-                clip.LoadAudioData();               // Resources.Load left it Unloaded, so Update never started it
-            if (isImported = clip != null || SoundReplacement.TryImportSong(song, out clip))
+            // DFU's song on the native player (VitaMusic: DFU's synth in C on its own thread), first as the pre-rendered clips were
+            string vitaName = EnumToFilename(song);
+            if (VitaMusic.Play(this, vitaName.Substring(0, vitaName.Length - 4)))
+            {
+                currentMidiName = vitaName;
+                vitaNative = true;
+                IsPlaying = true;
+                if (VitaMemory.Probes)
+                    Debug.LogFormat("VITAMUSIC {0} native", song);
+                return;
+            }
+            if (isImported = SoundReplacement.TryImportSong(song, out clip))
 #else
             if (isImported = SoundReplacement.TryImportSong(song, out clip))
 #endif
@@ -361,6 +382,12 @@ namespace DaggerfallWorkshop
 
             // Stop if playing a song
 #if UNITY_PSP2
+            if (vitaNative)
+            {
+                VitaMusic.Stop(this);
+                vitaNative = false;
+                IsPlaying = false;
+            }
             lock (synthLock)
             {
                 if (midiSequencer != null && midiSequencer.IsPlaying)

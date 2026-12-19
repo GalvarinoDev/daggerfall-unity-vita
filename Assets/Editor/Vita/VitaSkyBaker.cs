@@ -2,7 +2,8 @@
 // License:         MIT License (http://www.opensource.org/licenses/mit-license.php)
 // Classic sky baker (runtime side in Assets/Scripts/Vita/VitaClassicSky.cs): every day frame of SKY00-31.DAT (both hemispheres, the frame's
 // palette) and NITE00-03.IMG (with the palette file it names), read with DFU's own SkyFile/ImgFile as DaggerfallSky's LoadVanillaDaySky/
-// LoadVanillaNightSky do, into StreamingAssets/VitaNative/skies.pak. Editor only.
+// LoadVanillaNightSky do, into StreamingAssets/VitaNative/skies.pak. Editor only. Day frames only with VITA_SKY_DAYS=1: the game reads them
+// straight from the SKY files (VitaClassicSky.ReadDay), so the shipped pack holds the four night skies.
 //   vita/tools/bake_skies.sh   (VITA_ARENA2 = ARENA2 folder, VITA_BAKE_OUT = output .pak, both Windows paths)
 
 using System;
@@ -21,7 +22,8 @@ public static class VitaSkyBaker
         var records = new SortedDictionary<uint, byte[]>();
         VitaClassicSky.BakeSink = (key, record) => records[key] = record;
         int days = 0, nights = 0;
-        for (int sky = 0; sky < 32; sky++)
+        bool withDays = Environment.GetEnvironmentVariable("VITA_SKY_DAYS") == "1";
+        for (int sky = 0; withDays && sky < 32; sky++)
         {
             string path = Path.Combine(arena2, SkyFile.IndexToFileName(sky));
             if (!File.Exists(path))

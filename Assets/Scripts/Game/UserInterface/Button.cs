@@ -64,6 +64,21 @@ namespace DaggerfallWorkshop.Game.UserInterface
 #endif
         }
 
+#if UNITY_PSP2
+        /// <summary>
+        /// Translated labels can be wider than the button made for English: widen the button to fit.
+        /// </summary>
+        /// <param name="keepEdge">Point that stays in place: 0 left edge, 0.5 centre, 1 right edge.</param>
+        public void VitaFitLabel(float keepEdge)
+        {
+            float extra = label.TextWidth + 5 - Size.x;
+            if (extra <= 0)
+                return;
+            Position = new Vector2(Position.x - extra * keepEdge, Position.y);
+            Size = new Vector2(Size.x + extra, Size.y);
+        }
+#endif
+
         public override void Update()
         {
             base.Update();

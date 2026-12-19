@@ -30,6 +30,8 @@ public class VitaLoadingWindow : DaggerfallBaseWindow
     public float WorldFrom = 0, WorldTo = 1;
     float progress, shown;
     public bool EmptyBar;   // VitaRelaunch: the window copied for the next boot, whose own bar starts from empty
+    public string LineLanguage;     // VitaRelaunch, a language switch: "Loading..." in the new language (baked, VitaLanguagePicker)
+    Texture2D line;
     Panel barBack, barFill;
 
     public float Progress
@@ -42,6 +44,7 @@ public class VitaLoadingWindow : DaggerfallBaseWindow
     {
         // The art already says Daggerfall: only "Loading..." and the bar in the black strip below it. The whole picture stays on screen
         // Fitted to the screen width, centred
+        string loading = VitaLanguage.Code == "en" ? "Loading..." : TextManager.Instance.GetLocalizedText("loading");
 #if !VITA_MODS
         picture = null;
 #else
@@ -53,14 +56,14 @@ public class VitaLoadingWindow : DaggerfallBaseWindow
         {
             ParentPanel.BackgroundTexture = picture;
             ParentPanel.BackgroundTextureLayout = BackgroundLayout.ScaleToFit;
-            AddCentred(DaggerfallUI.DefaultFont, "Loading...", 183);
+            AddLoading(loading);
         }
         else
         {
             // Black parent panel (DaggerfallBaseWindow), text centred on the 320x200 native panel
             AddCentred(DaggerfallUI.TitleFont, "Daggerfall Unity", 75);
             AddCentred(DaggerfallUI.TitleFont, "Vita", 92);
-            AddCentred(DaggerfallUI.DefaultFont, "Loading...", 183);
+            AddLoading(loading);
         }
 
         barBack = new Panel();
@@ -85,6 +88,7 @@ public class VitaLoadingWindow : DaggerfallBaseWindow
     {
         base.OnPush();
         Showing = true;
+        VitaTextureFiles.LoadStage(true);
         worldCamera = GameManager.HasInstance ? GameManager.Instance.MainCamera : null;
         if (worldCamera != null)
         {
@@ -108,7 +112,7 @@ public class VitaLoadingWindow : DaggerfallBaseWindow
         if (!EmptyBar && GameManager.HasInstance && GameManager.Instance.StreamingWorld.VitaIsBuilding)
             Progress = WorldFrom + (WorldTo - WorldFrom) * GameManager.Instance.StreamingWorld.VitaBuildProgress;
         // Half the gap per drawn frame: smooth at 30 FPS, and still on time through a load's long frames (a per-second cap left the bar
-        // at 5% with the load at 73%, loadbar1)
+        // at 5% with the load at 73%)
         shown = Mathf.Lerp(shown, progress, 0.5f);
         if (barFill != null)
             barFill.Size = new Vector2(100 * shown, 4);
@@ -146,8 +150,13 @@ public class VitaLoadingWindow : DaggerfallBaseWindow
     {
         base.OnPop();
         Showing = false;
+        VitaTextureFiles.LoadStage(false);
         VitaMemory.IdleCollect("load end");   // last frame behind the picture: play starts with the count at 0
+        VitaRecordCache.FlushAll();           // records the load made go to the card cache (VitaRecordCache)
         Debug.LogFormat("VITALOADGC {0} load collections so far", VitaMemory.LoadCollections);
+#if VITA_PROBES
+        Debug.Log(VitaTextureFiles.ProbeLine());
+#endif
         KeepScreenOn();
         AudioListener.pause = audioWasPaused;
         if (worldCamera != null)
@@ -156,6 +165,9 @@ public class VitaLoadingWindow : DaggerfallBaseWindow
         if (picture != null)
             UnityEngine.Object.Destroy(picture);
         picture = null;
+        if (line != null)
+            UnityEngine.Object.Destroy(line);
+        line = null;
     }
 
     /// <summary>Plain black, nothing drawn (VitaRelaunch shows its notice box over it).</summary>
@@ -164,6 +176,20 @@ public class VitaLoadingWindow : DaggerfallBaseWindow
         ParentPanel.BackgroundTexture = null;
         ParentPanel.BackgroundColor = Color.black;
         NativePanel.Enabled = false;
+    }
+
+    void AddLoading(string loading)
+    {
+        if (LineLanguage != null)
+            line = VitaLanguagePicker.LoadingLine(LineLanguage);
+        if (line == null)
+        {
+            AddCentred(DaggerfallUI.DefaultFont, loading, 183);
+            return;
+        }
+        // Bottom above the bar (row 192): a Chinese line is taller than the 183 a Latin line starts at
+        NativePanel.Components.Add(new Panel { Position = new Vector2(Mathf.Round(160 - (line.width - 1) / 2f), Mathf.Min(183, 191 - line.height)),
+            Size = new Vector2(line.width, line.height), BackgroundTexture = line, BackgroundTextureLayout = BackgroundLayout.StretchToFill });
     }
 
     void AddCentred(DaggerfallFont font, string text, float y)

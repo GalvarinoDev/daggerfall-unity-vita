@@ -110,9 +110,15 @@ namespace DaggerfallWorkshop.Game
             if (vitaExists.HasValue)
                 return vitaExists.Value;
 #endif
+#if UNITY_PSP2
+            // Get path to localized book file and check it exists
+            string path = Path.Combine(VitaLanguage.Root, textFolderName, booksFolderName, filename);
+            return File.Exists(path);
+#else
             // Get path to localized book file and check it exists
             string path = Path.Combine(Application.streamingAssetsPath, textFolderName, booksFolderName, filename);
             return File.Exists(path);
+#endif
         }
 
         /// <summary>
@@ -202,8 +208,13 @@ namespace DaggerfallWorkshop.Game
             if (lines == null)
             {
                 // Get path to localized book file and check it exists
+#if UNITY_PSP2
+                string path = Path.Combine(VitaLanguage.Root, textFolderName, booksFolderName, filename);
+                if (!File.Exists(path))
+#else
                 string path = Path.Combine(Application.streamingAssetsPath, textFolderName, booksFolderName, filename);
                 if (!File.Exists(path))
+#endif
                     return false;
 
                 // Attempt to load file from StreamingAssets/Text/Books

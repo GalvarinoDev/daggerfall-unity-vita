@@ -177,6 +177,9 @@ namespace DaggerfallWorkshop
                 MaterialReader.ReverseTextureKey(defaultTextures[i], out int archive, out int record, out _);
 #endif
                 archive = DungeonTextureTables.ApplyTextureTable(archive, dungeonTextureTable, climateIndex);
+#if UNITY_PSP2 && VITA_MODS
+                VitaDungeonVariety.Apply(ref archive, ref record);
+#endif
                 materials[i] = dfUnity.MaterialReader.GetMaterial(archive, record);
             }
 

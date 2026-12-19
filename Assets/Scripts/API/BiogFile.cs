@@ -41,7 +41,11 @@ namespace DaggerfallConnect.Arena2
 
         public static string BIOGSourceFolder
         {
+#if UNITY_PSP2
+            get { return Path.Combine(VitaLanguage.Root, biogSourceFolderName); }
+#else
             get { return Path.Combine(Application.streamingAssetsPath, biogSourceFolderName); }
+#endif
         }
 
         public BiogFile(CharacterDocument characterDocument)

@@ -729,8 +729,13 @@ namespace DaggerfallWorkshop.Game
         {
             // Get all text files in target path
             Debug.Log("TextManager enumerating text databases.");
+#if UNITY_PSP2
+            string path = Path.Combine(VitaLanguage.Root, textFolderName);
+            string[] files = Directory.GetFiles(path, "*.txt");
+#else
             string path = Path.Combine(Application.streamingAssetsPath, textFolderName);
             string[] files = Directory.GetFiles(path, "*.txt");
+#endif
 
             // Attempt to read each file as a table with a text schema
             foreach (string file in files)

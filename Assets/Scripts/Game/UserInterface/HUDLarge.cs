@@ -424,7 +424,7 @@ namespace DaggerfallWorkshop.Game.UserInterface
         {
 #if UNITY_PSP2
             // Touch screen: a tap is a click, no cursor mode needed
-            if (Input.touchCount > 0)
+            if (Input.touchCount > 0 && DaggerfallUnity.Settings.VitaTouchScreen)
                 return !GameManager.IsGamePaused;
 #endif
             return GameManager.Instance.PlayerMouseLook.cursorActive && !GameManager.IsGamePaused;

@@ -31,7 +31,7 @@ public static class VitaBiogs
 
     public static string PackPath
     {
-        get { return Path.Combine(Path.Combine(Application.streamingAssetsPath, "VitaNative"), "biogs.pak"); }
+        get { return Path.Combine(Path.Combine(VitaLanguage.Root, "VitaNative"), "biogs.pak"); }
     }
 
     /// <summary>The baked questionnaire, or null (no pack, or not baked: logged).</summary>

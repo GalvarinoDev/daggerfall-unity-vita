@@ -40,7 +40,15 @@ public static class VitaMemory
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     static void Init()
     {
-        SceneManager.sceneLoaded += (scene, mode) => { if (Probes) { CheckLeaks(scene.name); periodicDumps = 12; } Unload("scene " + scene.name); };
+        // The leak census (CheckLeaks: ~4.6 s per surviving object, two minutes after the first-start install) only when a test build asks
+        // for it ("leakcensus")
+        try
+        {
+            string autopilot = System.IO.Path.Combine(DaggerfallUnityApplication.PersistentDataPath, "autopilot.txt");
+            leakCensus = Probes && System.IO.File.ReadAllText(autopilot).Contains("leakcensus");
+        }
+        catch (System.Exception) { }
+        SceneManager.sceneLoaded += (scene, mode) => { if (Probes) { if (leakCensus) CheckLeaks(scene.name); periodicDumps = 12; } Unload("scene " + scene.name); };
         // Item pictures: keep one building's stock at a time (cleared before the unloads so they can free them)
         PlayerEnterExit.OnTransitionInterior += args => ClearItemImages();
         PlayerEnterExit.OnTransitionExterior += args => ClearItemImages();
@@ -73,7 +81,8 @@ public static class VitaMemory
             Debug.Log(string.Format("VITAAUDIO outputSampleRate={0} dspBuffer={1}x{2} speakerMode={3}", AudioSettings.outputSampleRate,
                 bufferLength, numBuffers, AudioSettings.speakerMode));
             firstScene = SceneManager.GetActiveScene().name;
-            CheckLeaks(firstScene); // first scene's sceneLoaded fired before Init
+            if (leakCensus)
+                CheckLeaks(firstScene); // first scene's sceneLoaded fired before Init
             var go = new GameObject("VitaHeapLog");
             Object.DontDestroyOnLoad(go);
             go.AddComponent<HeapLog>();
@@ -388,6 +397,7 @@ public static class VitaMemory
     }
 #endif
 
+    static bool leakCensus;
     static readonly List<KeyValuePair<string, WeakReference>> watched = new List<KeyValuePair<string, WeakReference>>();
 
     // Report which of the previous scene's objects survived this scene load, then watch this scene's
@@ -407,7 +417,10 @@ public static class VitaMemory
             GC.WaitForPendingFinalizers();
             GC.Collect();
             foreach (var w in watched.Where(w => w.Value.IsAlive))
+            {
+                VitaPower.WatchdogAlive();
                 Debug.Log(string.Format("VITALEAK {0} alive (now in scene {1}){2}", w.Key, sceneName, StaticHolders(w.Value.Target)));
+            }
             foreach (var gm in Object.FindObjectsOfType<GameManager>())
             {
                 // private field, not the StateManager property: that one creates a StateManager (and fires OnStateChange)

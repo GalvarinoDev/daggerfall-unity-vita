@@ -5,6 +5,8 @@
 // work; merging was 0.4 s). Assets/Editor/Vita/VitaModelBaker.cs runs DFU's own GetModelData on the PC for every ARCH3D model and writes
 // the ModelData into StreamingAssets/VitaNative/models.pak (VitaPack, key = model id); GetModelData now reads it from there.
 // DFMesh keeps what code outside MeshReader's loaders reads (id, radius, size, centre, counts, submesh textures); Planes stay null.
+// The same records are now made on the Vita from the player's ARCH3D.BSA (VitaTextureFiles.ModelRecord, vita/nativereaders/dfmodel.c):
+// models.pak no longer ships and is only the fallback.
 
 #if UNITY_PSP2
 using System.IO;
@@ -69,6 +71,22 @@ public static class VitaModelPack
         modelData = new ModelData();
         if (Disabled)
             return false;
+        // Made from the player's ARCH3D.BSA (VitaTextureFiles.ModelRecord), so models.pak needn't ship; the pack is the fallback
+        System.IntPtr native;
+        int nativeLength;
+        if (VitaTextureFiles.ModelRecord(id, out native, out nativeLength))
+        {
+            try
+            {
+                if (Parse(native, nativeLength, ref modelData))
+                    return true;
+                modelData = new ModelData();
+            }
+            finally
+            {
+                Marshal.FreeHGlobal(native);
+            }
+        }
         if (pack == null)
             pack = new VitaPack(PackPath, Magic);
         if (!pack.Contains(id))

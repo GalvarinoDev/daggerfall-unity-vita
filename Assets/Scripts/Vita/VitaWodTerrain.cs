@@ -110,7 +110,7 @@ public class VitaWodTerrainSampler : TerrainSampler
     // on what Begin gathers (locations incl. mod ones, roads, the flat town rect): a hash of those is in the file name, so a changed mod
     // set misses instead of reading stale heights.
     // UserData/VitaCache/wod<Version>/<mpx / 8>_<mpy / 8>/<mpx>_<mpy>_<hash>.bin: raw floats, folders of at most 64 tiles (exFAT slows past ~100).
-    // ponytail: no size cap (66 KB per tile computed during a load; 1,000 tiles = 66 MB) and old hashes stay; add a sweep if cards fill up.
+    // No size cap (66 KB per tile computed during a load; 1,000 tiles = 66 MB) and old hashes stay; add a sweep if cards fill up.
     public static bool CacheOff;      // test harness A/B
     public static bool CacheCheck;    // test harness: compute cached tiles anyway and compare
 

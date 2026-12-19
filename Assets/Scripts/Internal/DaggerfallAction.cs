@@ -450,7 +450,11 @@ namespace DaggerfallWorkshop
             }
             for (int i = 0; i < type12_answers.Length; i++)
             {
+#if UNITY_PSP2
+                if (VitaLanguage.Fold(userInput.Trim()) == VitaLanguage.Fold(type12_answers[i]))   // with or without accents
+#else
                 if (string.Compare(userInput, type12_answers[i], true) == 0)
+#endif
                 {
                     ActivateNext();
                     return;
@@ -564,12 +568,24 @@ namespace DaggerfallWorkshop
                 // Fallback to legacy answer strings
                 if (thisAction.type12_answers == null || thisAction.type12_answers.Length == 0 )
                     thisAction.type12_answers = actionTypeTwelveLookup[textID];
+#if UNITY_PSP2
+                // One package holds every language: the riddle takes the answers of all of them and the English ones
+                thisAction.type12_answers = VitaRiddleAnswers.Every(textID, thisAction.type12_answers, actionTypeTwelveLookup[textID]);
+#endif
             }
             else
             {
                 Debug.LogError(string.Format("Error: invalid key: {0} for action type 12, couldn't get answer(s)", textID));//todo - display error message
             }
+#if UNITY_PSP2
+            // Parchment in the middle of the screen: plain text at the top ran into the HUD's messages, which stay up while the game is paused.
+            // The keyboard covers the whole screen, so it waits for Triangle and then shows the question as its title.
+            DaggerfallInputMessageBox inputBox = new DaggerfallInputMessageBox(DaggerfallUI.UIManager, textID, 20, " > ", true, false, null);
+            inputBox.VitaReadFirst = true;
+            inputBox.TextBox.VitaKeyboardTitle = VitaRiddleAnswers.Question(DaggerfallUnity.Instance.TextProvider.GetRSCTokens(textID));
+#else
             DaggerfallInputMessageBox inputBox = new DaggerfallInputMessageBox(DaggerfallUI.UIManager, textID, 20, " > ", false, true, null);
+#endif
             inputBox.AllowIME = true;
             inputBox.ParentPanel.BackgroundColor = Color.clear;
             inputBox.OnGotUserInput += thisAction.UserInputHandler;

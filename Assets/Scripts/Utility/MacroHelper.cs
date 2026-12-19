@@ -411,6 +411,28 @@ namespace DaggerfallWorkshop.Utility
         // Any non-alpha characters that can be on the end of a macro symbol need adding here.
         static readonly char[] MACRO_TERMINATORS = { ' ', '%', '.', ',', '\'', '?', '!', '/', '(', ')', '{', '}', '[', ']', '\"', ';', ':', '|' };
 
+#if UNITY_PSP2
+        /// <summary>
+        /// Vita: a macro with a word right behind it ("%g" + Chinese text, "%ra-Soldat") ends where the longest known macro does.
+        /// Only before a character that can't be part of a macro name; anything else comes back unchanged.
+        /// </summary>
+        public static string TrimMacro(string name)
+        {
+            if (macroHandlers.ContainsKey(name))
+                return name;
+            for (int i = name.Length - 1; i > 0; i--)
+            {
+                char next = name[i];
+                if (next < 128 && (char.IsLetterOrDigit(next) || next == '_'))
+                    continue;
+                string known = name.Substring(0, i);
+                if (macroHandlers.ContainsKey(known))
+                    return known;
+            }
+            return name;
+        }
+#endif
+
         /// <summary>
         /// Expands any macros in the textfile tokens.
         /// </summary>
@@ -456,6 +478,8 @@ namespace DaggerfallWorkshop.Utility
                             // Evaluate macro
                             string macroName = tokenText.Substring(macroPos, endPos - macroPos);
 #if UNITY_PSP2
+                            macroName = TrimMacro(macroName);
+                            endPos = macroPos + macroName.Length;
                             string macroValue;
                             if (!macroCache.TryGetValue(macroName, out macroValue))
 #else

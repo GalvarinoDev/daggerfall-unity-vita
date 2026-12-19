@@ -299,7 +299,11 @@ namespace DaggerfallWorkshop.Game.UserInterfaceWindows
                 return label;
 
             // Get path to localized book file and check it exists
+#if UNITY_PSP2
+            string path = Path.Combine(VitaLanguage.Root, textFolderName, bookImagesPath, filename);
+#else
             string path = Path.Combine(Application.streamingAssetsPath, textFolderName, bookImagesPath, filename);
+#endif
 #if UNITY_PSP2
             // File.Exists is slow on the Vita: read the file directly and treat an exception as a missing picture
             byte[] data;

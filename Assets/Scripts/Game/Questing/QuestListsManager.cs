@@ -281,7 +281,11 @@ namespace DaggerfallWorkshop.Game.Questing
             // First check QuestSourceFolder containing classic quests.
             string questFileName = questName + QExt;
             string questFile = Path.Combine(QuestMachine.QuestSourceFolder, questFileName);
+#if UNITY_PSP2 && !UNITY_EDITOR
+            if (VitaQuests.Contains(QuestMachine.QuestSourceFolder, questFileName) || File.Exists(questFile))
+#else
             if (File.Exists(questFile))
+#endif
                 return LoadQuest(questName, QuestMachine.QuestSourceFolder, factionId);
             
             // Then check if we can override or load this quest from any mod.
@@ -297,7 +301,11 @@ namespace DaggerfallWorkshop.Game.Questing
                     return LoadQuest(questData, factionId);
 
                 questFile = Path.Combine(questData.path, questFileName);
+#if UNITY_PSP2 && !UNITY_EDITOR
+                if (VitaQuests.Contains(questData.path, questFileName) || File.Exists(questFile))
+#else
                 if (File.Exists(questFile))
+#endif
                     return LoadQuest(questName, questData.path, factionId);
             }
 

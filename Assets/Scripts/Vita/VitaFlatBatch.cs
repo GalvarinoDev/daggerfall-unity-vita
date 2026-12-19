@@ -321,7 +321,7 @@ public class VitaFlatBatch : MonoBehaviour
     }
 
     // Towns: a city block's plain flats go straight into batches at layout, with no billboard objects at all
-    // (Daggerfall city: 492 exterior flats took 3.5 s as billboards, atp2; each also ran Update every frame). Same quads as
+    // (Daggerfall city: 492 exterior flats took 3.5 s as billboards; each also ran Update every frame). Same quads as
     // MeshReader.GetBillboardMesh + AlignToBase, same shader and facing as the dungeon batches. Left as billboards: NPCs, animals,
     // lights, nature (climate swaps), editor markers, animated flats, flats with an activation or imported textures.
     struct CityFlat

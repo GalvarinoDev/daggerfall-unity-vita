@@ -279,6 +279,9 @@ namespace DaggerfallWorkshop.Game
         }
 
 #if UNITY_PSP2
+        /// <summary>Front touch screen on (Advanced Settings). Off: taps are no clicks, mouse keys and cursor moves.</summary>
+        static bool VitaTouchOn { get { return DaggerfallUnity.Settings.VitaTouchScreen; } }
+
         /// <summary>Puts the controller cursor at a screen point (Input.mousePosition space). Used by VitaMenuNav.</summary>
         public void SetControllerCursor(Vector2 position)
         {
@@ -1152,17 +1155,29 @@ namespace DaggerfallWorkshop.Game
 
         public bool GetMouseButtonDown(int button)
         {
+#if UNITY_PSP2
+            return (VitaTouchOn && Input.GetMouseButtonDown(button)) || (EnableController && GetKeyDown(joystickUICache[button], false));
+#else
             return Input.GetMouseButtonDown(button) || (EnableController && GetKeyDown(joystickUICache[button], false));
+#endif
         }
 
         public bool GetMouseButtonUp(int button)
         {
+#if UNITY_PSP2
+            return (VitaTouchOn && Input.GetMouseButtonUp(button)) || (EnableController && GetKeyUp(joystickUICache[button], false));
+#else
             return Input.GetMouseButtonUp(button) || (EnableController && GetKeyUp(joystickUICache[button], false));
+#endif
         }
 
         public bool GetMouseButton(int button)
         {
+#if UNITY_PSP2
+            return (VitaTouchOn && Input.GetMouseButton(button)) || (EnableController && GetKey(joystickUICache[button], false));
+#else
             return Input.GetMouseButton(button) || (EnableController && GetKey(joystickUICache[button], false));
+#endif
         }
 
         public bool GetBackButtonDown()
@@ -1668,7 +1683,11 @@ namespace DaggerfallWorkshop.Game
             float distMovement = Mathf.Sqrt(horizj * horizj + vertj * vertj);
             float distCamera = Mathf.Sqrt(cameraHorizJ * cameraHorizJ + cameraVertJ * cameraVertJ);
 
+#if UNITY_PSP2
+            bool movingMouse = VitaTouchOn && (Input.GetAxisRaw("Mouse X") != 0 || Input.GetAxisRaw("Mouse Y") != 0);
+#else
             bool movingMouse = (Input.GetAxisRaw("Mouse X") != 0 || Input.GetAxisRaw("Mouse Y") != 0);
+#endif
 
             pauseController = movingMouse;
 
@@ -1791,6 +1810,10 @@ namespace DaggerfallWorkshop.Game
 
         bool GetPollKey(KeyCode k)
         {
+#if UNITY_PSP2
+            if (!VitaTouchOn && k >= KeyCode.Mouse0 && k <= KeyCode.Mouse6)    // front touch taps arrive as mouse buttons
+                return false;
+#endif
             if ((int)k < startingAxisKeyCode)
                 return Input.GetKey(k);
             else

@@ -73,10 +73,10 @@ namespace DaggerfallWorkshop
         public static bool LogSwaps;
         /// <summary>Cell size in tiles (4, 8 or 16: ~26, ~51 or ~102 m); call Rebuild() after changing it</summary>
         public static int CellTiles = 8;
-        /// <summary>Leaves from a full-colour copy of their atlas (TreeLeavesRGBA: one plain read instead of the palette lookup). tree3: woods
+        /// <summary>Leaves from a full-colour copy of their atlas (TreeLeavesRGBA: one plain read instead of the palette lookup). Woods
         /// 30-37 -> 39-48 FPS against palette leaves, at +4 MB video memory per atlas (5.6 vs 1.4 MB)</summary>
         public static bool RgbaLeaves = true;
-        /// <summary>RGBA leaves lit by abs(N.L) (tree3's look-alike, both faces bright) instead of PC's SpeedTree Lambert, max(N.L, 0) with
+        /// <summary>RGBA leaves lit by abs(N.L) (a look-alike with both faces bright) instead of PC's SpeedTree Lambert, max(N.L, 0) with
         /// the same normal on both faces</summary>
         public static bool AbsLeafLight { set { Shader.SetGlobalFloat(leafAbsId, value ? 1 : 0); } }
         static readonly int leafAbsId = Shader.PropertyToID("_VitaLeafAbs");
@@ -116,7 +116,7 @@ namespace DaggerfallWorkshop
             ReleaseTile(terrain);
             // The tree batch is the nature batch's only child batch. Not found by name: SetMaterial renames it ("DaggerfallBillboardBatch [505]"),
             // so each reuse of a terrain made one more, and the old ones kept the trees of the tile it had been: trees floating over the
-            // new ground (tree3/tree4, found by float2)
+            // new ground
             DaggerfallBillboardBatch treeBatch = null;
             foreach (Transform child in batch.transform)
                 if (treeBatch = child.GetComponent<DaggerfallBillboardBatch>())

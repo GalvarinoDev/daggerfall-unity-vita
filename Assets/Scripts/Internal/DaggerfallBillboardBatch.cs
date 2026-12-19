@@ -5,7 +5,7 @@
 // Source Code:     https://github.com/Interkarma/daggerfall-unity
 // Original Author: Gavin Clayton (interkarma@dfworkshop.net)
 // Contributors:    Andrzej Łukasik (andrew.r.lukasik)
-// 
+//
 // Notes:
 //
 
@@ -260,7 +260,7 @@ namespace DaggerfallWorkshop
                     {
                         atlasRects = new NativeArray<Rect>(cachedMaterial.atlasRects, Allocator.TempJob),
                         atlasIndices = new NativeArray<RecordIndex>(cachedMaterial.atlasIndices, Allocator.TempJob),
-                        billboards = billboardData,
+                        billboards = billboardData.AsArray(),
                         uv = meshUVs,
                     };
 #endif
@@ -284,7 +284,7 @@ namespace DaggerfallWorkshop
 
 #if UNITY_PSP2
             // Buffers of a destroyed batch when there are some: terrains are rebuilt after teleports, and each new batch grew its lists
-            // from empty (wild3: 230 KB per nature batch + 454 KB per tree batch of item list growth alone, per tile)
+            // from empty (230 KB per nature batch + 454 KB per tree batch of item list growth alone, per tile)
             vitaPooled = VitaPoolNext;
             if (vitaPooled && vitaFreeBuffers.Count > 0)
             {
@@ -292,7 +292,7 @@ namespace DaggerfallWorkshop
                 billboardData = b.items;
                 billboardData.Clear();
                 // Length 0 like fresh arrays (only the storage is kept): code that reads a batch's lengths before its first Apply must see an
-                // empty batch (wild4: lengths left from the old batch, 2 NullReferenceExceptions in in-play town builds)
+                // empty batch (lengths left from the old batch, 2 NullReferenceExceptions in in-play town builds)
                 meshVertices = b.vertices.VitaReuse(0);
                 meshNormals = b.normals.VitaReuse(0);
                 meshIndices = b.indices.VitaReuse(0);
@@ -319,7 +319,7 @@ namespace DaggerfallWorkshop
             meshAABB = new NativeArray<Bounds>(1, Allocator.Persistent);
 
             isUnmanagedMemoryAllocated = 1;
-            
+
             ___AllocateUnmanagedMemory.End();
         }
 
@@ -631,6 +631,7 @@ namespace DaggerfallWorkshop
                     billboardItems = billboardData.AsParallelWriter(),
                 };
                 Dependency = job.Schedule(arrayLength: numItemsToAdd, innerloopBatchCount: 128, dependsOn: JobHandle.CombineDependencies(Dependency, dependency));
+                Dependency.Complete(); // make sure there are no unfinished jobs
                 ___schedule.End();
             }
 
@@ -673,7 +674,7 @@ namespace DaggerfallWorkshop
             ___AddItem.Begin();
 
             Dependency.Complete();// make sure there are no unfinished jobs
-            
+
             // make sure unmanaged memory is allocated
             if (isUnmanagedMemoryAllocated == 0) AllocateUnmanagedMemory();
 
@@ -715,7 +716,7 @@ namespace DaggerfallWorkshop
 
             // make sure unmanaged memory is allocated
             if (isUnmanagedMemoryAllocated == 0) AllocateUnmanagedMemory();
-            
+
             ___schedule.Begin();
             AddCustomItemsJob job = new AddCustomItemsJob
             {
@@ -889,7 +890,7 @@ namespace DaggerfallWorkshop
 
             JobHandle getCustomBatchDataJobHandle = new GetCustomMaterialBatchDataJob
             {
-                billboards = billboardData,
+                billboards = billboardData.AsArray(),
                 atlasRects = new NativeArray<Rect>(cachedMaterial.atlasRects, Allocator.TempJob),
                 atlasIndices = new NativeArray<RecordIndex>(cachedMaterial.atlasIndices, Allocator.TempJob),
                 origin = origins,
@@ -912,7 +913,7 @@ namespace DaggerfallWorkshop
 
             JobHandle uvJobHandle = new CustomRectUVJob
             {
-                billboards = billboardData,
+                billboards = billboardData.AsArray(),
                 uv = meshUVs,
             }.Schedule(numBillboards, 128, getCustomBatchDataJobHandle);
 
@@ -1003,7 +1004,7 @@ namespace DaggerfallWorkshop
 
             GetBatchDataJob getBatchDataJob = new GetBatchDataJob
             {
-                billboards = billboardData,
+                billboards = billboardData.AsArray(),
 #if UNITY_PSP2
                 recordSize = cachedMaterial.recordSizes.ToFloat2s(Allocator.TempJob),
                 recordScale = cachedMaterial.recordScales.ToFloat2s(Allocator.TempJob),
@@ -1850,6 +1851,5 @@ namespace DaggerfallWorkshop
             public float2 scale;
             public float3 localPosition;
         }
-
     }
 }

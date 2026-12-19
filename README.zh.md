@@ -1,6 +1,6 @@
 # Daggerfall Unity Vita
 
-[English](README.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Français](README.fr.md) | [Italiano](README.it.md) | [Português](README.pt.md) | 中文
+[English](README.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Français](README.fr.md) | [Italiano](README.it.md) | [Português](README.pt.md) | [Русский](README.ru.md) | 中文
 
 *本 README 由 AI 从英文翻译而来。如有出入，以[英文版](README.md)为准。只有这份 README 是 AI 翻译的，游戏本身用的是 Daggerfall Unity 译者的人工翻译，见[翻译](#翻译)。*
 
@@ -14,6 +14,22 @@
 
 ## 更新日志
 
+### v.0.5.0-alpha
+
+- 所有语言合成一个 VPK（`DFU.vpk`，约 125 MB）。第一次启动时选择语言，之后可在启动器或暂停菜单里更换，存档也会随之切换。
+- 新增俄文，使用 Jagget 的翻译。中文改用驮鼠汉化组（Pack Rat）的翻译、图片和字体，各语言的菜单图片也重新写上了文字。
+- 任务里随机生成的人物不再都叫同一个名字，回去找任务发布者时也能正常拿到报酬。感谢 DownTriangle 和 fatherfigure。
+- 修复了离开建筑后黑屏、在装了 mod 的城镇里存的档读不出来，以及部分网络下启动画面要等 5 到 10 分钟的问题。感谢 DownTriangle、fatherfigure 和 Jsjsjdjdusie。
+- HUD 样式等设置不会在每次启动时重置了。感谢 snoman_003 和 DownTriangle。
+- 系统键盘会以你选的语言打开，谜语和宫殿守卫接受所有语言的回答。
+- 运输菜单（按住圆圈键）里新增 Follow Road，骑不骑 Dragon Rider 都能用。
+- 新增可选 mod：demifiend000 的 Daggerfall Dungeon Variety。
+- 新增触摸屏设置；控制台可以用系统键盘输入；自动地图可以用 L 和 R 旋转。
+- 音乐直接用游戏自带的 MIDI 曲目播放，代码也合并了最新的 Daggerfall Unity。
+
+<details>
+<summary>更早的版本</summary>
+
 ### v.0.4.3-alpha
 
 - 修复了游戏为释放内存自动重启后角色马上死亡的问题。重启后的读取没有暂停，城市还没建好你就可能淹死。感谢 DownTriangle 的反馈。
@@ -21,9 +37,6 @@
 - Vita 上的地形距离固定为 1，因为开启模组时更高的数值会耗尽内存。感谢 energy_underthesun 的崩溃报告。
 - 引擎加载时会播放标题音乐。
 - 暂停菜单新增选项：轻按方向键上可以改为打开自动地图，而不是旅行地图，按住则打开另一个。
-
-<details>
-<summary>更早的版本</summary>
 
 ### v.0.4.2-alpha
 
@@ -105,9 +118,9 @@ Daggerfall Unity Vita 是非官方的粉丝项目，与 Bethesda Softworks、Son
 
 ## 安装
 
-你需要一台运行 HENkaku 或 Enso、装有 [VitaShell](https://github.com/TheOfficialFloW/VitaShell/releases) 的 Vita，安装时 `ux0:` 上需要约 2 GB 空闲空间。删掉 VPK 后，游戏和数据约占 1.4 GB。
+你需要一台运行 HENkaku 或 Enso、装有 [VitaShell](https://github.com/TheOfficialFloW/VitaShell/releases) 的 Vita，安装时 `ux0:` 上需要约 1 GB 空闲空间。删掉 VPK 后，游戏和数据约占 0.8 GB。
 
-- 从 [Releases](https://github.com/GalvarinoDev/daggerfall-unity-vita/releases) 页面下载一个 VPK：`DFU-en.vpk`（英文）、`DFU-fr.vpk`（法文）、`DFU-de.vpk`（德文）、`DFU-it.vpk`（意大利文）、`DFU-es.vpk`（西班牙文）、`DFU-pt.vpk`（葡萄牙文）或 `DFU-zh.vpk`（中文），用 VitaShell 安装。七个版本都安装成同一个应用，所以换语言不会丢存档和设置。
+- 从 [Releases](https://github.com/GalvarinoDev/daggerfall-unity-vita/releases) 页面下载 `DFU.vpk`，用 VitaShell 安装。所有语言都在里面：第一次启动时选择语言，之后可在启动器的语言按钮或暂停菜单里更换。如果装过任何语言的旧版本，直接覆盖安装即可，存档和设置都会保留。
 - 在电脑上安装 DOS 版 Daggerfall。Steam 版需要的文件夹是游戏安装目录里的 `DF/DAGGER/ARENA2`。
 - 把整个 `ARENA2` 文件夹复制到 Vita，最后路径应为：
 
@@ -117,14 +130,14 @@ ux0:data/DaggerfallUnity/ARENA2
 
 - 从 LiveArea 启动游戏。引擎加载可能需要一分钟左右。
 
-附带 1996 年的原版说明书，在游戏 LiveArea 界面点“说明书”按钮即可打开。意大利文 VPK 里是完整的意大利文说明书。
+附带 1996 年的原版说明书，在游戏 LiveArea 界面点“说明书”按钮即可打开。里面还有移植版自己的各语言页面，以及完整的意大利文说明书。
 
 存档和设置保存在 `ux0:data/DaggerfallUnity/UserData`。
 
 ## 操作
 
 <p align="center"><img src="./.github/images/controls-zh.png"></p>
-<p align="center"><img src="./.github/images/menus.png"></p>
+<p align="center"><img src="./.github/images/menus-zh.png"></p>
 <p align="center"><img src="./.github/images/rings-zh.png"></p>
 
 新游戏开始时界面（HUD）是隐藏的。按住 Select 选择界面样式，左右移动挑一个，然后松开。游戏会记住你的选择。在文本框里按三角键可以重新打开系统键盘。
@@ -142,7 +155,7 @@ ux0:data/DaggerfallUnity/ARENA2
 
 ### 行动轮盘（按住十字键下）
 
-按住十字键下打开第二个轮盘，里面有交谈、信息、拿取、偷窃、休息、状态、旅行地图和自动地图。用右摇杆指向一个，松开十字键下即可选择。轻按一下十字键下仍然是蹲下或站起。
+按住十字键下打开第二个轮盘，里面有交谈、信息、拿取、偷窃、休息、角色表、旅行地图和自动地图。用右摇杆指向一个，松开十字键下即可选择。轻按一下十字键下仍然是蹲下或站起。
 
 ### Dragon Rider 操作
 
@@ -156,7 +169,7 @@ ux0:data/DaggerfallUnity/ARENA2
 
 ## 模组
 
-Vita 无法加载 PC 的 `.dfmod` 文件，所以每个 mod 都专门为它做了转换。在游戏加载前，从设置界面的 Mods 按钮开启。所有语言版本里 mod 的文字都保持英文，只有中文 VPK 里的 Dragon Rider 例外。
+Vita 无法加载 PC 的 `.dfmod` 文件，所以每个 mod 都专门为它做了转换。在游戏加载前，从设置界面的 Mods 按钮开启。Mods 界面、Dragon Rider、Travel Options，以及 Finding My Religion 的雕像和神殿在所有语言里都已翻译，其他 mod 文字仍为英文。
 
 如果某个 mod 在 Vita 上出问题，多半是我转换时出了错。请在这里反馈，不要去找 mod 作者。
 
@@ -165,13 +178,14 @@ Vita 无法加载 PC 的 `.dfmod` 文件，所以每个 mod 都专门为它做�
 Dragon Rider 和 Travel Options 在 Vita 上负担较重，可能降低帧率。
 
 <details>
-<summary>全部 23 个 mod 及作者</summary>
+<summary>全部 24 个 mod 及作者</summary>
 
 | Mod | Version | 作者 | 链接 |
 |---|---|---|---|
 | Basic Roads | 1.3.1 | Hazelnut | [Nexus](https://www.nexusmods.com/daggerfallunity/mods/134), [GitHub](https://github.com/ajrb/dfunity-mods) |
 | Beautiful Cities of Daggerfall | 0.5.0 | carademono | [Nexus](https://www.nexusmods.com/daggerfallunity/mods/720) |
 | Beautiful Villages of Daggerfall | 1.4.2 | carademono | [Nexus](https://www.nexusmods.com/daggerfallunity/mods/566), [GitHub](https://github.com/drcarademono/beautiful-villages) |
+| Daggerfall Dungeon Variety | 1.3 | demifiend000 | [Nexus](https://www.nexusmods.com/daggerfallunity/mods/1341) |
 | Daggerfall Expanded Textures | 1.3.0 | Ninelan-Ruinar | [Nexus](https://www.nexusmods.com/daggerfallunity/mods/307) |
 | DET Harvestable Crops | 1.0.1 | carademono、Ninelan 和 TheLacus | [Nexus](https://www.nexusmods.com/daggerfallunity/mods/882) |
 | DIEP - Rosy's Resources | 1.1 | AlexanderSig、BenGamey974、PRAEst76 和 RosyTheRascal | [Nexus](https://www.nexusmods.com/daggerfallunity/mods/1053) |
@@ -242,6 +256,7 @@ World of Daggerfall - Terrain 和 Distant Terrain 最耗帧率。
 
 ## 已知问题
 
+- 中文版里人物名字仍是英文，和 PC 上的中文翻译一样，因为游戏是用英文名字表随机生成的。
 - Daggerfall 城堡里有些门口仍会短暂卡顿。
 - 游戏使用了 Vita 的额外内存模式，所以运行时无法同时使用网页浏览器和 PlayStation Store。
 - PC 版 Daggerfall Unity 的替换视频、Post Processing 和 TextMeshPro 字体不可用。原版过场动画照常播放。
@@ -258,11 +273,12 @@ World of Daggerfall - Terrain 和 Distant Terrain 最耗帧率。
 
 ### 翻译
 
-- 中文：[Czy2007](https://www.nexusmods.com/daggerfallunity/users/230972787)，[Chinese translation](https://www.nexusmods.com/daggerfallunity/mods/1418)
+- 中文：[驮鼠汉化组（Pack Rat）](https://www.nexusmods.com/daggerfallunity/mods/1523)，缺漏部分来自 [Czy2007](https://www.nexusmods.com/daggerfallunity/users/230972787) 的[中文翻译](https://www.nexusmods.com/daggerfallunity/mods/1418)
 - 法文：[Daneel53](https://www.nexusmods.com/daggerfallunity/users/6838829)（[GitHub](https://github.com/Daneel53)）和 Pango，[French Daggerfall](https://www.nexusmods.com/daggerfallunity/mods/456)
 - 德文：[Deepfighter](https://github.com/deepfighter) 和 Numenorean，[Daggerfall Deutsch](https://www.nexusmods.com/daggerfallunity/mods/826)
 - 意大利文：[XSpettro101X](https://www.nexusmods.com/profile/XSpettro101X?gameId=2927)，图片和影片由 [Rotary00](https://www.nexusmods.com/profile/Rotary00) 制作，[Traduzione Italiana](https://www.nexusmods.com/daggerfallunity/mods/1182)
 - 葡萄牙文（巴西）：Equipe Adaga（Geavy、NecroBardo 和 Darkuby），由 [Antony827](https://www.nexusmods.com/profile/Antony827?gameId=2927) 上传，[Tradução de Daggerfall Unity](https://www.nexusmods.com/daggerfallunity/mods/565)
+- 俄文：Jagget，基于 Triplay 的翻译和 VorteX DrAgON 的工作，并感谢 Alexium，[Daggerfall in Russian](https://www.nexusmods.com/daggerfallunity/mods/511)
 - 西班牙文：[raulpuro](https://forums.dfworkshop.net/memberlist.php?mode=viewprofile&u=1633)，部分台词来自 [NarrodRecandriall](https://github.com/Narrod-Dev) 的[西班牙文翻译](https://www.nexusmods.com/daggerfallunity/mods/1251)
 
 只要译者同意，我很乐意加入更多语言。如果你做过 Daggerfall Unity 的翻译，想放到 Vita 上，可以在这里开 issue，或在 Discord 服务器 Lysandus' Tomb: DFU Fan Server 上联系我。

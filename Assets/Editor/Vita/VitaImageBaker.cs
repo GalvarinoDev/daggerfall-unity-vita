@@ -133,8 +133,12 @@ public static class VitaImageBaker
         return file;
     }
 
+    // alternateAlphaIndex in the spell maker, effect editor, item maker and potion maker windows
+    static readonly string[] makerScreens = { "INFO01I0.IMG", "MASK05I0.IMG", "ITEM00I0.IMG", "MASK00I0.IMG" };
+
     // Language VPKs (VITA_LANG_IMAGES = folder of PNGs named as DFU's Textures/Img and Textures/CifRci): the translated picture goes into
-    // this frame's palette indices, transparent pixels to index 0. Colours off the palette are logged for review.
+    // this frame's palette indices. See-through pixels get the index the game's windows draw as clear (12 on the maker screens, 0
+    // elsewhere), and so does solid black where the game's own picture is clear. Colours off the palette are logged for review.
     static void Translate(BaseImageFile reader, string name, int r, int f, DFBitmap bitmap)
     {
         string folder = Environment.GetEnvironmentVariable("VITA_LANG_IMAGES");
@@ -162,15 +166,16 @@ public static class VitaImageBaker
             palette = new DFPalette();
             palette.Load(Path.Combine(DaggerfallUnity.Instance.Arena2Path, reader.PaletteName));
         }
+        byte clear = (byte)(Array.IndexOf(makerScreens, name.ToUpperInvariant()) < 0 ? 0 : 12);
         var nearest = new Dictionary<int, byte>();
         int off = 0;
         for (int y = 0; y < bitmap.Height; y++)
             for (int x = 0; x < bitmap.Width; x++)
             {
                 Color32 c = pixels[(bitmap.Height - 1 - y) * bitmap.Width + x];     // Texture2D rows run bottom-up
-                if (c.a < 128)
+                if (c.a < 128 || bitmap.Data[y * bitmap.Width + x] == clear && c.r + c.g + c.b == 0)
                 {
-                    bitmap.Data[y * bitmap.Width + x] = 0;
+                    bitmap.Data[y * bitmap.Width + x] = clear;
                     continue;
                 }
                 int key = c.r << 16 | c.g << 8 | c.b;

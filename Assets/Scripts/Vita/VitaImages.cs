@@ -5,7 +5,9 @@
 // Assets/Editor/Vita/VitaImageBaker.cs runs DFU's own readers on the PC and stores what they produce in StreamingAssets/VitaNative/images.pak
 // ("VIMG", VitaPack layout, LZ4 by vita/tools/lz4pack.py), one record per file keyed by NameKey: per image record its size, offset and frame
 // count, the palette for palettized IMGs, then every frame's index bytes. Each reader's Load takes a File from Read instead of parsing
-// (miss: "VITANATIVE miss image <name>", the file is parsed as upstream).
+// (miss: "VITANATIVE miss image <name>", the file is parsed as upstream). IMG, CIF and RCI files the pack doesn't hold come from the
+// plugin's C copy of ImgFile/CifRciFile (vita/nativereaders/dfimage.c, byte-compared with the bake by imagecheck.sh), so the English
+// pack only ships CFA, BSS and GFX files and a language's pack only needs its translated pictures.
 #if UNITY_PSP2
 using System.Collections.Generic;
 using System.IO;
@@ -38,7 +40,7 @@ public static class VitaImages
 
     public static string PackPath
     {
-        get { return Path.Combine(Path.Combine(Application.streamingAssetsPath, "VitaNative"), "images.pak"); }
+        get { return Path.Combine(Path.Combine(VitaLanguage.Root, "VitaNative"), "images.pak"); }
     }
 
     /// <summary>The baked image file for an ARENA2 path (frames use palette), or null: not ARENA2, no pack or not baked (logged once).</summary>
@@ -50,15 +52,17 @@ public static class VitaImages
             return null;
         if (pack == null)
             pack = new VitaPack(PackPath, PackMagic);
-        if (pack.Count == 0)
-            return null;
         string name = Path.GetFileName(filePath);
         uint key = VitaPack.NameKey(name);
         System.IntPtr memory = System.IntPtr.Zero, data;
         int length;
+        bool made = false;
         try
         {
-            File file = !pack.Read(key, out memory, out data, out length) || length < 16 || Marshal.ReadInt32(data, 0) != Magic ||
+            // The pack first (a language's translated pictures), then the plugin's C copy of the readers on the player's file
+            if (!pack.Read(key, out memory, out data, out length))
+                made = VitaTextureFiles.Image(name, out data, out length);
+            File file = (memory == System.IntPtr.Zero && !made) || length < 16 || Marshal.ReadInt32(data, 0) != Magic ||
                 (uint)Marshal.ReadInt32(data, 4) != key ? null : Parse(data, length, palette);
             if (file == null && missed.Add(name.ToUpperInvariant()))
                 Debug.LogFormat("VITANATIVE miss image {0}", name);
@@ -68,6 +72,8 @@ public static class VitaImages
         {
             if (memory != System.IntPtr.Zero)
                 Marshal.FreeHGlobal(memory);
+            if (made)
+                VitaTextureFiles.ImageFree();
         }
     }
 

@@ -208,6 +208,12 @@ namespace DaggerfallWorkshop.Game.UserInterface
                 return rows;
             return Mathf.Max(1, rows * (f.GlyphHeight + rowSpacing) / (f.RowHeight + rowSpacing));
         }
+
+        // For a box sized by HeightContent: it holds every row already, whatever the row height
+        public void VitaShowAllRows()
+        {
+            rowsDisplayed = listItems.Count;
+        }
 #endif
 
         public int RowSpacing
@@ -855,7 +861,11 @@ namespace DaggerfallWorkshop.Game.UserInterface
         {
             for (int i = 0; i < listItems.Count; i++)
             {
+#if UNITY_PSP2
+                if (VitaLanguage.Fold(listItems[i].textLabel.Text) == VitaLanguage.Fold(text))    // typed save names match with or without accents
+#else
                 if (string.Compare(listItems[i].textLabel.Text, text, StringComparison.InvariantCultureIgnoreCase) == 0)
+#endif
                 {
                     return i;
                 }

@@ -45,6 +45,91 @@ public static class VitaDetModels
         get { return Path.Combine(Application.streamingAssetsPath, "VitaNative"); }
     }
 
+    /// <summary>
+    /// A model's VMDL record, for the Vita's own block build (VitaBlockBake): 1 = memory/data/length set (Marshal.FreeHGlobal memory),
+    /// 0 = not one of these models, -1 = one of them but not in a pack (DFU's path builds that block).
+    /// </summary>
+    public static int Record(uint id, out System.IntPtr memory, out System.IntPtr data, out int length)
+    {
+        memory = data = System.IntPtr.Zero;
+        length = 0;
+#if VITA_MODS
+        if (InstallThread)
+            return InstallRecord(id, out memory, out data, out length);
+#endif
+        if (models == null)
+            Load();
+#if VITA_MODS
+        for (int i = packs.Count - 1; i >= 0; i--)
+            if (packs[i].Contains(id))
+                return packs[i].Read(id, out memory, out data, out length) ? 1 : -1;
+#endif
+        return models.ContainsKey(id) ? -1 : 0;
+    }
+
+    // First-start install (VitaRecordInstall): every mod's models as if all were switched on, in packs of its own (the game's
+    // list follows the player's switches and may be in use meanwhile), each model read once and handed out as copies.
+    [System.ThreadStatic] public static bool InstallThread;     // set on the install's worker thread
+    static readonly List<VitaPack> installPacks = new List<VitaPack>();
+
+    struct Installed
+    {
+        public System.IntPtr memory, data;
+        public int length;
+    }
+
+    static readonly Dictionary<uint, Installed> installed = new Dictionary<uint, Installed>();
+
+    /// <summary>Opens every mod's model pack for the install (main thread: Unity paths).</summary>
+    public static void PrepareInstall()
+    {
+        foreach (string name in new[] { "det_models", "rrp_models", "paintings_models", "diep_models", "rrphills_models", "wod_models" })
+        {
+            var pack = new VitaPack(Path.Combine(Folder, name + ".pak"), VitaModelPack.Magic);
+            if (pack.Count > 0)
+                installPacks.Add(pack);
+        }
+    }
+
+    /// <summary>Frees what PrepareInstall and the install's reads hold.</summary>
+    public static void ReleaseInstall()
+    {
+        lock (installed)
+        {
+            foreach (Installed kept in installed.Values)
+                System.Runtime.InteropServices.Marshal.FreeHGlobal(kept.memory);
+            installed.Clear();
+            foreach (VitaPack pack in installPacks)
+                pack.Close();
+            installPacks.Clear();
+        }
+    }
+
+    static unsafe int InstallRecord(uint id, out System.IntPtr memory, out System.IntPtr data, out int length)
+    {
+        memory = data = System.IntPtr.Zero;
+        length = 0;
+        lock (installed)
+        {
+            Installed kept;
+            if (!installed.TryGetValue(id, out kept))
+            {
+                int i = installPacks.Count - 1;
+                while (i >= 0 && !installPacks[i].Contains(id))
+                    i--;
+                if (i < 0)
+                    return 0;
+                if (!installPacks[i].Read(id, out kept.memory, out kept.data, out kept.length))
+                    return -1;
+                installed[id] = kept;
+            }
+            length = kept.length;
+            memory = data = System.Runtime.InteropServices.Marshal.AllocHGlobal(length);
+            System.Buffer.MemoryCopy((void*)kept.data, (void*)data, length, length);
+            return 1;
+        }
+    }
+
     /// <summary>A DET model as ModelData, or false for every other id.</summary>
     public static bool TryGetModelData(uint id, out ModelData modelData)
     {
@@ -88,10 +173,10 @@ public static class VitaDetModels
     public static string TexturePath(string fileName)
     {
         int archive;
-        if (fileName.StartsWith("TEXTURE.") && int.TryParse(fileName.Substring(8), out archive) && archive >= 512)
-            return Path.Combine(Folder, fileName);
         if (OverrideFolder != null && File.Exists(Path.Combine(OverrideFolder, fileName)))
             return Path.Combine(OverrideFolder, fileName);
+        if (fileName.StartsWith("TEXTURE.") && int.TryParse(fileName.Substring(8), out archive) && archive >= 512)
+            return Path.Combine(Folder, fileName);
         return null;
     }
 

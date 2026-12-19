@@ -826,6 +826,10 @@ public class VitaAtlas : MonoBehaviour
         MaterialReader.ReverseTextureKey(cm.key, out archive, out record, out frame);
         if (frame != 0)
             return false;
+#if VITA_MODS
+        if (archive == VitaDungeonVariety.OwnPaletteArchive)    // or the first one found would set the atlas's palette
+            return false;
+#endif
         palette = paletteTexture;
         return true;
     }

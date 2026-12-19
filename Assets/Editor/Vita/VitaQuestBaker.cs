@@ -162,6 +162,9 @@ public static class VitaQuestBaker
                 while (i + 1 < qrcLines.Count)
                 {
                     string text = qrcLines[++i].TrimEnd('\r');
+                    // Parser's message loops: a line of spaces before a "--" comment ends the message too
+                    if (text.Trim().Length == 0 && i + 1 < qrcLines.Count && qrcLines[i + 1].StartsWith("--"))
+                        break;
                     if (string.IsNullOrEmpty(text))
                     {
                         if (!PeekMessageEnd(qrcLines, i))

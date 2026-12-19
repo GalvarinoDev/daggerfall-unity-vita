@@ -801,6 +801,9 @@ namespace DaggerfallWorkshop.Game.Entity
             {
                 if (string.IsNullOrEmpty(otherSpellbook[i].Icon.key) && otherSpellbook[i].Icon.index == 0)
                     otherSpellbook[i].Icon.index = otherSpellbook[i].IconIndex;
+#if UNITY_PSP2
+                VitaSaveNames.Spell(ref otherSpellbook[i]);
+#endif
             }
 
             spellbook.AddRange(otherSpellbook);

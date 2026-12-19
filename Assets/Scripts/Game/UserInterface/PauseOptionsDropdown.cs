@@ -112,6 +112,12 @@ namespace DaggerfallWorkshop.Game.UserInterface
             dropdownScroller.TotalUnits = dropdownList.Count;
             dropdownScroller.OnScroll += SavesScroller_OnScroll;
             dropdownPanel.Components.Add(dropdownScroller);
+#if UNITY_PSP2
+            // Every row at once (the list is sized for all of them in Update): nothing to scroll
+            dropdownList.VitaShowAllRows();
+            dropdownScroller.DisplayUnits = dropdownList.Count;
+            dropdownScroller.Enabled = false;
+#endif
         }
 
         #endregion
@@ -135,7 +141,11 @@ namespace DaggerfallWorkshop.Game.UserInterface
 
             dropdownList.Scale = Scale;
             var height = dropdownList.HeightContent();
+#if UNITY_PSP2
+            dropdownList.Size = new Vector2(maxTextWidth * sx, height > 185 * sy ? 185 * sy : height);   // every row at once, no scrolling
+#else
             dropdownList.Size = new Vector2(maxTextWidth * sx, height > 70 * sy ? 70 * sy : height);
+#endif
 #if UNITY_PSP2
             dropdownList.Position = Vector2.Scale(new Vector2(2, 2), Scale);
 #else
@@ -230,6 +240,23 @@ namespace DaggerfallWorkshop.Game.UserInterface
             clickHandlers.Add(ModSettingsWindowOption_OnClick);
 #endif
 
+#if UNITY_PSP2
+            // Vita: no pad button is free for the console, so it lives here (a button bound to it in the advanced controls opens it as well)
+            if (DaggerfallUnity.Settings.LypyL_GameConsole)
+            {
+                ListBox.ListItem console;
+                dropdownList.AddItem(TextManager.Instance.GetLocalizedText("ToggleConsole", TextCollections.TextSettings), out console);
+                UpdateMaxWidth(console.textLabel.TextWidth);
+                clickHandlers.Add(() =>
+                {
+                    uiManager.PopWindow();
+                    var controller = UnityEngine.Object.FindObjectOfType<Wenzil.Console.ConsoleController>();
+                    if (controller)
+                        controller.ui.ToggleConsole();
+                });
+            }
+#endif
+
             // Add game effects  option
 #if UNITY_PSP2
             ListBox.ListItem gameEffectsSettings;
@@ -242,33 +269,6 @@ namespace DaggerfallWorkshop.Game.UserInterface
             clickHandlers.Add(GameEffectsWindowOption_OnClick);
 
 #if UNITY_PSP2
-            // Vita: Rest has no pad button, so it lives here: close the pause window, then the usual rest window (its own checks)
-            ListBox.ListItem rest;
-            dropdownList.AddItem(TextManager.Instance.GetLocalizedText("vitaRest"), out rest);
-            UpdateMaxWidth(rest.textLabel.TextWidth);
-            clickHandlers.Add(() =>
-            {
-                uiManager.PopWindow();
-                DaggerfallUI.PostMessage(DaggerfallUIMessages.dfuiOpenRestWindow);
-            });
-            // Same for the character sheet and magic items (no pad buttons left)
-            ListBox.ListItem characterSheet;
-            dropdownList.AddItem(TextManager.Instance.GetLocalizedText("vitaCharacterSheet"), out characterSheet);
-            UpdateMaxWidth(characterSheet.textLabel.TextWidth);
-            clickHandlers.Add(() =>
-            {
-                uiManager.PopWindow();
-                DaggerfallUI.PostMessage(DaggerfallUIMessages.dfuiOpenCharacterSheetWindow);
-            });
-            ListBox.ListItem magicItem;
-            dropdownList.AddItem(TextManager.Instance.GetLocalizedText("vitaUseMagicItem"), out magicItem);
-            UpdateMaxWidth(magicItem.textLabel.TextWidth);
-            clickHandlers.Add(() =>
-            {
-                uiManager.PopWindow();
-                DaggerfallUI.PostMessage(DaggerfallUIMessages.dfuiOpenUseMagicItemWindow);
-            });
-
             // Vita: the startup launcher (built-in mod switches) stops showing once "always show" is unticked; this brings it back
             ListBox.ListItem launcher;
             dropdownList.AddItem(LauncherText(), out launcher);
@@ -280,20 +280,14 @@ namespace DaggerfallWorkshop.Game.UserInterface
                 launcher.textLabel.Text = LauncherText();
             });
 
-#if VITA_MODS
-            // Vita: Low Poly Trees mod models near the player (VitaNearTrees); off = DFU's billboard trees. On takes effect as areas load
-            ListBox.ListItem lowPolyTrees;
-            dropdownList.AddItem(LowPolyTreesText(), out lowPolyTrees);
-            UpdateMaxWidth(lowPolyTrees.textLabel.TextWidth);
-            clickHandlers.Add(() =>
+            // Vita, all-languages package: the language picker; a choice saves, restarts and loads back to the same spot
+            if (VitaLanguage.Unified)
             {
-                DaggerfallUnity.Settings.VitaLowPolyTrees = !DaggerfallUnity.Settings.VitaLowPolyTrees;
-                DaggerfallUnity.Settings.SaveSettings();
-                if (!DaggerfallUnity.Settings.VitaLowPolyTrees)
-                    VitaNearTrees.ClearAll();
-                lowPolyTrees.textLabel.Text = LowPolyTreesText();
-            });
-#endif
+                ListBox.ListItem language;
+                dropdownList.AddItem(TextManager.Instance.GetLocalizedText("vitaLanguageButton"), out language);
+                UpdateMaxWidth(language.textLabel.TextWidth);
+                clickHandlers.Add(() => uiManager.PushWindow(new VitaLanguageWindow(uiManager, VitaRelaunch.SwitchLanguage)));
+            }
 
             // Vita: dungeon brightness (DungeonAmbientLightScale, otherwise only in the launcher's advanced settings); applies live
             ListBox.ListItem dungeonLight;
@@ -407,13 +401,6 @@ namespace DaggerfallWorkshop.Game.UserInterface
         {
             return TextManager.Instance.GetLocalizedText(DaggerfallUnity.Settings.ShowOptionsAtStart ? "vitaLauncherOn" : "vitaLauncherOff");
         }
-
-#if VITA_MODS
-        static string LowPolyTreesText()
-        {
-            return TextManager.Instance.GetLocalizedText(DaggerfallUnity.Settings.VitaLowPolyTrees ? "vitaLowPolyTreesOn" : "vitaLowPolyTreesOff");
-        }
-#endif
 
         static string DungeonLightText()
         {

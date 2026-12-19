@@ -74,7 +74,7 @@ public class VitaPower : MonoBehaviour
         Apply();
         LogBudget();
 #if !UNITY_EDITOR
-        // Freeze watchdog, testing only (UserData/watchdog.txt, or a test run's autopilot.txt): no frame for this many seconds = a
+        // Freeze watchdog, testing only (UserData/watchdog.txt, or a test build's run file): no frame for this many seconds = a
         // deliberate fault in the plugin, so a hang leaves a core dump (the longest single frames seen are ~12-16 s, the automap copy of a castle)
         string userData = DaggerfallUnityApplication.PersistentDataPath;
         if (System.IO.File.Exists(System.IO.Path.Combine(userData, "watchdog.txt")) || System.IO.File.Exists(System.IO.Path.Combine(userData, "autopilot.txt")))
@@ -87,6 +87,15 @@ public class VitaPower : MonoBehaviour
 
     const int WatchdogSeconds = 45;
     static bool watchdogOn;
+
+    /// <summary>Long probe work on the main thread (VitaMemory's leak census, ~4 s per line) counts as frames for the watchdog.</summary>
+    public static void WatchdogAlive()
+    {
+#if !UNITY_EDITOR
+        if (watchdogOn)
+            VitaPower_WatchdogTick();
+#endif
+    }
 
     // The app's memory budget as the system reports it (a budget plugin can grow MAIN up to 381 MiB)
     static void LogBudget()
@@ -155,11 +164,13 @@ public class VitaPower : MonoBehaviour
         if (watchdogOn)
             VitaPower_WatchdogTick();
 #endif
-        // DaggerfallUI lives in the game scene, after this object is made
-        if (registeredWith || !DaggerfallUI.Instance)
+        // DaggerfallUI comes with the startup scene, after this object is made. HasInstance, as Instance would make one in the boot scene,
+        // and with it read the text files before the language picker
+        if (registeredWith || !DaggerfallUI.HasInstance)
             return;
         registeredWith = DaggerfallUI.Instance;
-        registeredWith.RegisterPauseOptionToDropdown("CPU/GPU speed", NextMode);
+        // The row's label in the player's language: the popup line up to its colon ("CPU/GPU speed: {0}")
+        registeredWith.RegisterPauseOptionToDropdown(TextManager.Instance.GetLocalizedText("vitaGpuSpeed").Split(':', '\uff1a')[0].Trim(), NextMode);
         registeredWith.RegisterPauseOptionToDropdown(TextManager.Instance.GetText("GameSettings", "vitaFrameLimit"), NextFrameLimit);
     }
 

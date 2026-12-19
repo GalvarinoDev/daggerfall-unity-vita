@@ -11,21 +11,10 @@
 
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using System;
-using System.IO;
-using System.Collections;
-using System.Collections.Generic;
 using System.Linq;
-using DaggerfallConnect;
-using DaggerfallConnect.Arena2;
 using DaggerfallConnect.Utility;
-using DaggerfallConnect.FallExe;
-using DaggerfallWorkshop;
 using DaggerfallWorkshop.Utility;
 using DaggerfallWorkshop.Game.UserInterface;
-using DaggerfallWorkshop.Game.Player;
-using DaggerfallWorkshop.Game.Entity;
-using DaggerfallWorkshop.Game.Items;
 using DaggerfallWorkshop.Game.Utility.ModSupport;
 using DaggerfallWorkshop.Utility.AssetInjection;
 
@@ -59,7 +48,7 @@ namespace DaggerfallWorkshop.Game.UserInterfaceWindows
         ListBox qualityList = new ListBox();
 
         Checkbox alwayShowOptions;
-        Checkbox vsync;
+        HorizontalSlider vSync;
         Checkbox swapHealthAndFatigue;
         Checkbox invertMouseVertical;
         HorizontalSlider mouseSmoothing;
@@ -553,6 +542,17 @@ namespace DaggerfallWorkshop.Game.UserInterfaceWindows
             versionLabel.TextColor = secondaryTextColor;
             optionsPanel.Components.Add(versionLabel);
 
+#if UNITY_PSP2
+            // Who made this language's translation (empty in English), between the version and the options
+            string translationCredit = GetText("vitaTranslationCredit");
+            if (!string.IsNullOrEmpty(translationCredit))
+            {
+                TextLabel creditLabel = DaggerfallUI.AddTextLabel(DaggerfallUI.DefaultFont, new Vector2(0, 49), translationCredit, optionsPanel);
+                creditLabel.HorizontalAlignment = HorizontalAlignment.Center;
+                creditLabel.ShadowPosition = Vector2.zero;
+            }
+#endif
+
             // Add settings path text
             if (!DaggerfallUnity.Settings.HideLoginName)
             {
@@ -591,7 +591,9 @@ namespace DaggerfallWorkshop.Game.UserInterfaceWindows
             float x = 8;
             optionPos = 60;
             alwayShowOptions = AddOption(x, "alwayShowOptions", DaggerfallUnity.Settings.ShowOptionsAtStart);
-            vsync = AddOption(x, "vsync", DaggerfallUnity.Settings.VSync);
+            optionPos = 70;
+            vSync = AddSlider(x, "vsync", "vSyncInfo", DaggerfallUnity.Settings.VSyncRate, TextManager.Instance.GetLocalizedTextList("vSyncValues", TextCollections.TextSettings));
+            optionPos = 84;
             swapHealthAndFatigue = AddOption(x, "swapHealthAndFatigue", DaggerfallUnity.Settings.SwapHealthAndFatigueColors);
             invertMouseVertical = AddOption(x, "invertMouseVertical", DaggerfallUnity.Settings.InvertMouseVertical);
             mouseSmoothing = AddSlider(x, "mouseSmoothing", "mouseSmoothingInfo", SettingsManager.GetMouseLookSmoothingStrength(DaggerfallUnity.Settings.MouseLookSmoothingFactor), TextManager.Instance.GetLocalizedTextList("mouseLookSmoothingStrengths", TextCollections.TextSettings));
@@ -647,6 +649,25 @@ namespace DaggerfallWorkshop.Game.UserInterfaceWindows
             // Distributions are expected to bundle game files in StreamingAssets/GameFiles with an empty MyDaggerfallPath in settings-distsuffix.ini
             if (!string.IsNullOrEmpty(DaggerfallUnity.Settings.DistributionSuffix))
                 restartButton.Enabled = false;
+#if UNITY_PSP2
+            // All-languages package: the language picker from the top-right corner
+            if (VitaLanguage.Unified)
+            {
+                string languageText;
+                if (!DaggerfallWorkshop.Utility.TextProvider.GetVitaStringTable("Internal_Strings").TryGetValue("vitaLanguageButton", out languageText))
+                    languageText = "Language";
+                Button languageButton = new Button();
+                languageButton.Size = new Vector2(60, 12);
+                languageButton.Label.Text = string.Format("{0} > ", languageText);
+                languageButton.Label.ShadowPosition = DaggerfallUI.DaggerfallDefaultShadowPos;
+                languageButton.Label.TextColor = DaggerfallUI.DaggerfallDefaultTextColor;
+                languageButton.Label.HorizontalAlignment = HorizontalAlignment.Right;
+                languageButton.VerticalAlignment = VerticalAlignment.Top;
+                languageButton.HorizontalAlignment = HorizontalAlignment.Right;
+                languageButton.OnMouseClick += (sender, position) => uiManager.PushWindow(new VitaLanguageWindow(uiManager, VitaLanguage.ChangeLanguage));
+                optionsPanel.Components.Add(languageButton);
+            }
+#endif
 
 #if UNITY_PSP2 && !VITA_MODS
             if (false)      // no-mods alpha (vita/nomods.txt): no Mods button
@@ -657,6 +678,9 @@ namespace DaggerfallWorkshop.Game.UserInterfaceWindows
                 // Add mod note
                 TextLabel modNoteLabel = DaggerfallUI.AddTextLabel(DaggerfallUI.DefaultFont, new Vector2(4, optionsPanel.InteriorHeight - 24), GetText("modNote"), optionsPanel);
                 modNoteLabel.ShadowPosition = Vector2.zero;
+#if UNITY_PSP2
+                modNoteLabel.HorizontalAlignment = HorizontalAlignment.Center;
+#endif
 
                 // Mod button
                 Button ShowModsButton = new Button();
@@ -676,6 +700,9 @@ namespace DaggerfallWorkshop.Game.UserInterfaceWindows
             AdvancedSettingsButton.Label.Text = GetText("advanced");
             AdvancedSettingsButton.Size = new Vector2(45, 12);
             AdvancedSettingsButton.Position = new Vector2(optionsPanel.InteriorWidth - AdvancedSettingsButton.Size.x - 3, optionsConfirmButton.Position.y);
+#if UNITY_PSP2
+            AdvancedSettingsButton.VitaFitLabel(1);
+#endif
             AdvancedSettingsButton.BackgroundColor = optionsConfirmButton.BackgroundColor;
             AdvancedSettingsButton.Label.TextColor = optionsConfirmButton.Label.TextColor;
             AdvancedSettingsButton.Outline.Enabled = true;
@@ -688,7 +715,9 @@ namespace DaggerfallWorkshop.Game.UserInterfaceWindows
         private void SettingsPathLabel_OnMouseClick(BaseScreenComponent sender, Vector2 position)
         {
             // Open the persistent data path
+#if !UNITY_PSP2
             System.Diagnostics.Process.Start(DaggerfallUnity.Settings.PersistentDataPath);
+#endif
         }
 
         private void SDFFontRendering_OnToggleState()
@@ -958,7 +987,7 @@ namespace DaggerfallWorkshop.Game.UserInterfaceWindows
         private void SaveOptionsAndContinue()
         {
             DaggerfallUnity.Settings.ShowOptionsAtStart = alwayShowOptions.IsChecked;
-            DaggerfallUnity.Settings.VSync = vsync.IsChecked;
+            DaggerfallUnity.Settings.VSyncRate = vSync.Value;
             DaggerfallUnity.Settings.SwapHealthAndFatigueColors = swapHealthAndFatigue.IsChecked;
             DaggerfallUnity.Settings.InvertMouseVertical = invertMouseVertical.IsChecked;
             DaggerfallUnity.Settings.MouseLookSmoothingFactor = SettingsManager.GetMouseLookSmoothingFactor(mouseSmoothing.ScrollIndex);

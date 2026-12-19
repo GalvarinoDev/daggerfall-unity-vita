@@ -10,6 +10,8 @@
 //               from the PAK buffers live: TerrainHelper changes the climate buffer)
 //   PakKey      per PAK file: the unrolled 1001x500 buffer
 // Miss: "VITANATIVE miss map <region> <location|region>" / "VITANATIVE miss pak <name>", the file is read as upstream.
+// Locations come first from the plugin's C copy of the parse (vita/nativereaders/dfmap.c, every location byte-compared with the bake by
+// mapcheck.sh), so the pack only ships the region and PAK records.
 #if UNITY_PSP2
 using System;
 using System.Collections.Generic;
@@ -87,7 +89,34 @@ public static class VitaMaps
         return true;
     }
 
-    /// <summary>The classic location as ReadLocation parses it (climate/politic not set); false if not baked.</summary>
+    /// <summary>The classic location as ReadLocation parses it (climate/politic/map table not set): made from the player's MAPS.BSA by the
+    /// plugin (VitaTextureFiles.Location, positions/lengths of the region's MapNames, MapPItem and MapDItem records) or else from the pack;
+    /// false if neither has it.</summary>
+    public static unsafe bool ReadLocation(int region, int location, string name, string regionName, int namesPos, int pPos, int pLength,
+        int dPos, int dLength, ref DFLocation dfLocation)
+    {
+        IntPtr record;
+        int recordLength;
+        if (VitaTextureFiles.Location(namesPos, pPos, pLength, dPos, dLength, location, name, regionName, Key(region, location), out record, out recordLength))
+        {
+            try
+            {
+                DFLocation made = Parse<DFLocation>(new UnmanagedMemoryStream((byte*)record, recordLength), Key(region, location));
+                if (made.Loaded)
+                {
+                    dfLocation = made;
+                    return true;
+                }
+            }
+            finally
+            {
+                VitaTextureFiles.LocationFree();
+            }
+        }
+        return ReadLocation(region, location, ref dfLocation);
+    }
+
+    /// <summary>The classic location from the pack only; false if not baked.</summary>
     public static bool ReadLocation(int region, int location, ref DFLocation dfLocation)
     {
         byte[] bytes = Open(Key(region, location));
@@ -159,9 +188,14 @@ public static class VitaMaps
     /// <summary>A record as the readers decode it (also VitaMapBaker's check): default(T) if damaged.</summary>
     public static T Parse<T>(byte[] bytes, uint key)
     {
+        return Parse<T>(new MemoryStream(bytes), key);
+    }
+
+    static T Parse<T>(Stream stream, uint key)
+    {
         try
         {
-            using (var reader = new BinaryReader(new MemoryStream(bytes)))
+            using (var reader = new BinaryReader(stream))
                 return reader.ReadInt32() == Magic && reader.ReadUInt32() == key ? (T)VitaFields.Read(reader, typeof(T)) : default(T);
         }
         catch (IOException)

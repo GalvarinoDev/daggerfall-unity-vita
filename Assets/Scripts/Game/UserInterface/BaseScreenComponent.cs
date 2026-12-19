@@ -787,6 +787,12 @@ namespace DaggerfallWorkshop.Game.UserInterface
                 DaggerfallUI.DrawTexture(myRect, backgroundColorTexture, ScaleMode.StretchToFill, true, backgroundColor);
             }
 
+#if UNITY_PSP2 && !UNITY_EDITOR
+            // Freed while its menu was closed (VitaHiImages.FreeClosed)
+            if (!backgroundTexture && !ReferenceEquals(backgroundTexture, null))
+                backgroundTexture = VitaHiImages.Reload(backgroundTexture);
+#endif
+
             // Draw background texture if present
             if (backgroundTexture)
             {

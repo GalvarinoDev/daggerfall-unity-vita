@@ -281,7 +281,11 @@ namespace DaggerfallWorkshop.Game.Questing
             // Always treating monsters as male for now as they don't have any gender in game files
             if (!DaggerfallEntity.IsClassEnemyId((int)foeType))
             {
+#if UNITY_PSP2
+                DFRandom.srand(VitaClock.Now.Millisecond + DFRandom.random_range(1, 1000000));
+#else
                 DFRandom.srand(DateTime.Now.Millisecond + DFRandom.random_range(1, 1000000));
+#endif
                 displayName = DaggerfallUnity.Instance.NameHelper.MonsterName();
                 return;
             }
@@ -290,7 +294,11 @@ namespace DaggerfallWorkshop.Game.Questing
             humanoidGender = (UnityEngine.Random.Range(0.0f, 1.0f) < 0.55f) ? Genders.Male : Genders.Female;
 
             // Create a random display name for humanoid foes
+#if UNITY_PSP2
+            DFRandom.srand(VitaClock.Now.Millisecond);
+#else
             DFRandom.srand(DateTime.Now.Millisecond);
+#endif
             NameHelper.BankTypes nameBank = GameManager.Instance.PlayerGPS.GetNameBankOfCurrentRegion();
             displayName = DaggerfallUnity.Instance.NameHelper.FullName(nameBank, humanoidGender);
         }

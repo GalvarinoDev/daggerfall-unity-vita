@@ -2,7 +2,7 @@
 // License:         MIT License (http://www.opensource.org/licenses/mit-license.php)
 // Small ARENA2 files from one pack. Finding a file in ARENA2 (1443 entries) takes 40-370 ms on
 // the Vita, so every first read of a UI image or palette stalled the menu that wanted it: the travel map spent 1.76 s of its 2.01 s first
-// open finding 11 images (ui1). vita/tools/filepack.py stores the files FileProxy keeps in its byte cache (IMG CIF RCI COL CFG BSA up to
+// open finding 11 images. vita/tools/filepack.py stores the files FileProxy keeps in its byte cache (IMG CIF RCI COL CFG BSA up to
 // 256 KB, 363 files, 12 MB) unchanged in StreamingAssets/VitaNative/arena2.pak; FileProxy.LoadMemory reads them from here instead.
 // Version 2 (vita/tools/lz4ownpacks.py): every file one LZ4 block, index entries name / offset / stored length / raw length.
 

@@ -76,7 +76,11 @@ namespace DaggerfallWorkshop.Game
 
         void Start()
         {
+#if UNITY_PSP2
+            random = new System.Random(VitaClock.Now.Millisecond);
+#else
             random = new System.Random(System.DateTime.Now.Millisecond);
+#endif
             dfAudioSource = GetComponent<DaggerfallAudioSource>();
             loopAudioSource = GetNewAudioSource();
             ambientAudioSource = GetNewAudioSource();

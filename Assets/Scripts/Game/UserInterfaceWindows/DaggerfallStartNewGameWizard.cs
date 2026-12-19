@@ -433,7 +433,11 @@ namespace DaggerfallWorkshop.Game.UserInterfaceWindows
                 if (!createCharChooseBioWindow.ChoseQuestions)
                 {
                     // Choose answers at random
+#if UNITY_PSP2
+                    System.Random rand = new System.Random(VitaClock.Now.Millisecond);
+#else
                     System.Random rand = new System.Random(System.DateTime.Now.Millisecond);
+#endif
                     BiogFile autoBiog = new BiogFile(characterDocument);
                     for (int i = 0; i < autoBiog.Questions.Length; i++)
                     {

@@ -14,7 +14,7 @@ using UnityEngine;
 
 public class VitaWeatherMesh : MonoBehaviour
 {
-    public static bool Use;         // test bot A/B ("shaderweather" / cityweather); off = Unity's particle systems as before
+    public static bool Use;         // A/B switch for test builds; off = Unity's particle systems as before
 
     ParticleSystem[] systems;
     Mesh mesh;

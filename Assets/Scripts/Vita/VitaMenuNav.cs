@@ -171,7 +171,7 @@ public static class VitaMenuNav
             }
         }
 
-        // Nearest centre ahead of us; sideways distance counts double so a row/column wins over a diagonal.
+        // Nearest centre ahead; sideways distance counts double so a row/column wins over a diagonal.
         // Targets within 45 degrees of the press win over the rest (Right from the launcher's Mods went up to a checkbox, not to Play)
         Vector2 d = dirs[dir];
         float best = float.MaxValue;
@@ -254,7 +254,12 @@ public static class VitaMenuNav
     {
         bool pixelWise = list.VerticalScrollMode == ListBox.VerticalScrollModes.PixelWise;
         if (list.SelectedIndex < 0)
+        {
+            // Pointing isn't using: the pause menu's dropdown runs a row on select unless Moving (first visit opened Effects)
+            Moving = true;
             list.SelectIndex(pixelWise ? 0 : list.ScrollIndex);
+            Moving = false;
+        }
         int selected = list.SelectedIndex;
         if (selected < 0)
             return;

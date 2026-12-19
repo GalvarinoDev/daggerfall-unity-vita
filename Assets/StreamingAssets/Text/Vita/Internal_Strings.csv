@@ -69,3 +69,48 @@ vitaHudMinimal,Minimal
 vitaHudNone,No HUD
 vitaHudStyleHint,Left / Right: pick      Release Select: choose
 vitaHudRelease,Release Select: choose
+vitaLanguageButton,Language
+vitaFollowRoad,FOLLOW ROAD
+vitaLanguageRestart,Change the language? The game restarts and progress since your last save is lost.
+vitaTypeAnswer,Type your answer
+vitaOpenKeyboard,Open the keyboard
+vitaFmrStatue,You see a statue of {0}
+vitaFmrPlaque,A plaque reads :
+vitaFmrMara,"Mara, the Mother Goddess"
+vitaFmrMaraPlaque,"'Live soberly and peacefully.
+Honor your parents, and preserve the peace
+and security of home and family.'"
+vitaFmrArkay,"Arkay, Birth and Death God"
+vitaFmrArkayPlaque,"'Honor the earth, its creatures, and the spirits, living and dead.
+Guard and tend the bounties of the mortal world, and do not
+profane the spirits of the dead.'"
+vitaFmrZenithar,"Zenithar, God of Commerce"
+vitaFmrZenitharPlaque,"'Work hard, and you will be rewarded.
+Spend wisely, and you will be comfortable.
+Never steal, or you will be punished.'"
+vitaFmrStendarr,"Stendarr, God of Mercy"
+vitaFmrStendarrPlaque,"'Be kind and generous to the people of Tamriel.
+Protect the weak, heal the sick, and give to the needy.'"
+vitaFmrKynareth,"Kynareth, Goddess of Air"
+vitaFmrKynarethPlaque,"'Use Nature's gifts wisely.
+Respect her power, and fear her fury.'"
+vitaFmrJulianos,"Julianos, God of Logic"
+vitaFmrJulianosPlaque,"'Know the truth. Observe the law.
+When in doubt, seek wisdom from the wise.'"
+vitaFmrDibella,"Dibella, Goddess of Beauty"
+vitaFmrDibellaPlaque,"'Open your heart to the noble secrets of art and love.
+Treasure the gifts of friendship.
+Seek joy and inspiration in the mysteries of love.'"
+vitaFmrAkatosh,"Akatosh, God of Time"
+vitaFmrAkatoshPlaque,"'Serve and obey your Emperor. Study the Covenants.
+Worship the Eight, do your duty, and heed the
+commands of the saints and priests.'"
+vitaFmrTalos,"Talos, hero-god of Mankind"
+vitaFmrTalosPlaque,"'Be strong for war..
+Be bold against enemies and evil,
+and defend the people of Tamriel.'"
+vitaFmrWelcome,"Please feel free to make use of the beds
+for your rest and comfort. Your well-being is
+important to us. Before I let you go, read the
+your deity's mantra on the statue. Recite it
+every morning and before resting."

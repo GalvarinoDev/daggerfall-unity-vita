@@ -45,6 +45,11 @@ namespace DaggerfallWorkshop.Game.UserInterfaceWindows
         private bool allowIME = true;
 
         IMECompositionMode prevIME;
+#if UNITY_PSP2
+        TextLabel vitaHint;
+        Panel vitaHintButton;
+        TextFile.Token[] vitaTokens;
+#endif
 
         public bool ClickAnywhereToClose
         {
@@ -97,6 +102,16 @@ namespace DaggerfallWorkshop.Game.UserInterfaceWindows
         //    get { return minWidth; }
         //    set { minWidth = value; }
         //}
+
+#if UNITY_PSP2
+        /// <summary>Vita: something to read before typing (riddles, guards; set on its own for any box with a message or a map behind it).
+        /// The keyboard waits for Triangle (button picture and words below the answer); otherwise it opens at once and covers the screen.</summary>
+        public bool VitaReadFirst
+        {
+            get { return textBox.VitaKeyboardOnTriangle; }
+            set { textBox.VitaKeyboardOnTriangle = value; }
+        }
+#endif
 
         public Color ParentPanelColor
         {
@@ -168,6 +183,25 @@ namespace DaggerfallWorkshop.Game.UserInterfaceWindows
             messagePanel.Components.Add(textPanel);
             textPanel.Components.Add(textBoxLabel);
             textPanel.Components.Add(textBox);
+#if UNITY_PSP2
+            // The keyboard covers the whole screen. A box with something to read (a message, or a map behind it to look at) waits for
+            // Triangle; a box that only asks for a name or a number opens the keyboard at once. Either way the keyboard's title says what
+            // is asked: the message's question or the box's label
+            IUserInterfaceWindow behind = PreviousWindow;
+            if (vitaTokens != null || behind is DaggerfallTravelMapWindow || behind is DaggerfallAutomapWindow || behind is DaggerfallExteriorAutomapWindow)
+                VitaReadFirst = true;
+            if (string.IsNullOrEmpty(textBox.VitaKeyboardTitle))
+                textBox.VitaKeyboardTitle = vitaTokens != null ? VitaRiddleAnswers.Question(vitaTokens) : textBoxLabel.Text.Trim().TrimEnd(':', '>').Trim();
+            if (VitaReadFirst)
+            {
+                multiLineLabel.VerticalAlignment = VerticalAlignment.Top;   // the answer line and the hint go right below the question
+                VitaQuickMenuWindow.MakeGlyphs();
+                vitaHintButton = VitaQuickMenuWindow.GlyphPanel(VitaQuickMenuWindow.Glyph.Triangle, Vector2.zero, textPanel);
+                vitaHint = new TextLabel();
+                vitaHint.Text = TextManager.Instance.GetLocalizedText(vitaTokens != null ? "vitaTypeAnswer" : "vitaOpenKeyboard");
+                textPanel.Components.Add(vitaHint);
+            }
+#endif
             ParentPanel.BackgroundColor = ParentPanelColor;
             UpdatePanelSizes();
         }
@@ -233,6 +267,9 @@ namespace DaggerfallWorkshop.Game.UserInterfaceWindows
         {
             MacroHelper.ExpandMacros(ref tokens, mcp);
             multiLineLabel.SetText(tokens);
+#if UNITY_PSP2
+            vitaTokens = tokens;
+#endif
         }
 
         public void SetTextTokens(int id, IMacroContextProvider mcp = null)
@@ -256,6 +293,10 @@ namespace DaggerfallWorkshop.Game.UserInterfaceWindows
             float width = textBox.WidthOverride;
             if (width <= 0)
                 width = (Mathf.Max(multiLineLabel.Size.x + messagePanel.LeftMargin + messagePanel.RightMargin, (textBoxLabel.Size.x + inputDistanceX + textBox.MaxSize.x)));
+#if UNITY_PSP2
+            if (vitaHint != null)
+                width = Mathf.Max(width, vitaHintButton.Size.x + vitaHintSpace + vitaHint.Size.x + messagePanel.LeftMargin + messagePanel.RightMargin);
+#endif
 
             if (width > minimum)
                 width = (float)Math.Ceiling(width / 22) * 22;
@@ -263,6 +304,10 @@ namespace DaggerfallWorkshop.Game.UserInterfaceWindows
                 width = minimum;
 
             float height = (messagePanel.TopMargin + multiLineLabel.Size.y + textPanelDistanceY + messagePanel.BottomMargin);
+#if UNITY_PSP2
+            if (vitaHint != null)
+                height += vitaHintGap + vitaHint.Size.y;
+#endif
 
             if (height > minimum)
                 height = (float)Math.Ceiling(height / 22) * 22;
@@ -272,7 +317,18 @@ namespace DaggerfallWorkshop.Game.UserInterfaceWindows
             messagePanel.Size = new Vector2(width, height);
             textBoxLabel.Position = new Vector2(textPanelDistanceX, multiLineLabel.Position.y + multiLineLabel.Size.y + textPanelDistanceY);
             textBox.Position = new Vector2(textBoxLabel.Position.x + textBoxLabel.Size.x + inputDistanceX, textBoxLabel.Position.y + inputDistanceY);
+#if UNITY_PSP2
+            if (vitaHint != null)
+            {
+                float hintY = textBoxLabel.Position.y + vitaHintGap;
+                vitaHintButton.Position = new Vector2(textPanelDistanceX, hintY + (vitaHint.Size.y - vitaHintButton.Size.y) / 2);
+                vitaHint.Position = new Vector2(textPanelDistanceX + vitaHintButton.Size.x + vitaHintSpace, hintY);
+            }
+#endif
         }
+#if UNITY_PSP2
+        const int vitaHintGap = 12, vitaHintSpace = 3;
+#endif
 
         private void MessagePanel_OnMouseClick(BaseScreenComponent sender, Vector2 position)
         {

@@ -977,6 +977,10 @@ namespace DaggerfallWorkshop.Game.Questing
 
         public void RestoreSaveData(QuestSaveData_v1 data)
         {
+#if UNITY_PSP2
+            // Text saved in another language becomes the current one's
+            VitaSaveNames.QuestText(ref data);
+#endif
             // Restore base state
             uid = data.uid;
             questComplete = data.questComplete;
