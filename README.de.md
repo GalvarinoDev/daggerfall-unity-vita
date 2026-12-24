@@ -14,6 +14,15 @@ Das ist eine Alpha, rechne also mit Fehlern. Sichere deine Spielstände vor jede
 
 ## Änderungen
 
+### v.0.5.1-alpha
+
+- Ist Touchscreen aus, bewegt ein Finger auf dem vorderen Bildschirm die Kamera nicht mehr, und ein Tippen auf das hintere Touchpad lässt dich nicht mehr ducken.
+- Touchscreen lässt sich in der Optionsliste des Pausenmenüs ein- und ausschalten.
+- Das Lied beim Spielstart ist wieder eine Aufnahme, weil es in 0.5.0 abgehackt klingen konnte.
+
+<details>
+<summary>Ältere Versionen</summary>
+
 ### v.0.5.0-alpha
 
 - Ein VPK (`DFU.vpk`, etwa 125 MB) für alle Sprachen. Beim ersten Start wählst du deine, später änderst du sie im Launcher oder im Pausenmenü. Deine Spielstände wechseln mit.
@@ -26,9 +35,6 @@ Das ist eine Alpha, rechne also mit Fehlern. Sichere deine Spielstände vor jede
 - Neue optionale Mod: Daggerfall Dungeon Variety von demifiend000.
 - Neue Einstellung Touchscreen, die Konsole mit der Systemtastatur, und die Automap dreht sich mit L und R.
 - Die Musik spielt aus den MIDI-Liedern des Spiels, und der Code ist mit dem neuesten Daggerfall Unity zusammengeführt.
-
-<details>
-<summary>Ältere Versionen</summary>
 
 ### v.0.4.3-alpha
 

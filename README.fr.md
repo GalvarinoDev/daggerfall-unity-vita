@@ -14,6 +14,15 @@ C'est une alpha, attendez-vous donc à des bugs. Sauvegardez vos parties avant c
 
 ## Nouveautés
 
+### v.0.5.1-alpha
+
+- Quand Écran tactile est désactivé, un doigt sur l'écran avant ne bouge plus la caméra et une touche sur le pavé arrière ne vous fait plus vous accroupir.
+- Vous pouvez activer ou désactiver Écran tactile depuis la liste d'options du menu pause.
+- La chanson jouée au démarrage est de nouveau un enregistrement, car celle de la 0.5.0 pouvait être hachée.
+
+<details>
+<summary>Versions précédentes</summary>
+
 ### v.0.5.0-alpha
 
 - Un seul VPK (`DFU.vpk`, environ 125 Mo) pour toutes les langues. Le premier lancement demande la vôtre, puis le lanceur ou le menu pause la changent. Vos sauvegardes suivent.
@@ -26,9 +35,6 @@ C'est une alpha, attendez-vous donc à des bugs. Sauvegardez vos parties avant c
 - Nouveau mod optionnel : Daggerfall Dungeon Variety, de demifiend000.
 - Nouveau réglage Écran tactile, la console avec le clavier système, et la carte automatique tourne avec L et R.
 - La musique est jouée à partir des morceaux MIDI du jeu, et le code est à jour avec le dernier Daggerfall Unity.
-
-<details>
-<summary>Versions précédentes</summary>
 
 ### v.0.4.3-alpha
 

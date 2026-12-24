@@ -172,7 +172,7 @@ vitaGpuModeInfo,                                    Fast modes = more FPS and mo
 vitaFrameLimit,                                     Frame Rate
 vitaFrameLimitInfo,                                 30 FPS = even frame times and smoother motion but a lower top speed (PS Vita)
 vitaTouchScreen,                                    Touch Screen
-vitaTouchScreenInfo,                                Off: taps on the front screen do nothing and menus use the buttons (PS Vita)
+vitaTouchScreenInfo,                                Off: the touch screen and the rear touch pad do nothing and menus use the buttons (PS Vita)
 guiFilterMode,                                      GUI Filter
 guiFilterModeInfo,                                  Filter for HUD images
 videoFilterMode,                                    Video Filter

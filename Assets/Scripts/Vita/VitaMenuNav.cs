@@ -62,7 +62,7 @@ public static class VitaMenuNav
         if (!InputManager.Instance.UsingController && InputManager.Instance.EnableController &&
             (Input.GetKeyDown(KeyCode.JoystickButton0) || Input.GetKeyDown(keys[0]) || Input.GetKeyDown(keys[1]) ||
              Input.GetKeyDown(keys[2]) || Input.GetKeyDown(keys[3])))
-            InputManager.Instance.SetControllerCursor(Input.mousePosition);
+            InputManager.Instance.SetControllerCursor(InputManager.Instance.MousePosition);
 
         // A window just came up: after its layout settles (2 frames), put the cursor on its first main button so the selection always shows
         if (top != lastTop)

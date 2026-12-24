@@ -14,6 +14,15 @@ O port roda no próprio player Unity do Vita, então nada é emulado. Passei o c
 
 ## Novidades
 
+### v.0.5.1-alpha
+
+- Com Tela de toque desligada, um dedo na tela frontal não move mais a câmera e um toque no touchpad traseiro não faz mais você se agachar.
+- Você pode ligar e desligar Tela de toque na lista de opções do menu de pausa.
+- A música que toca enquanto o jogo inicia voltou a ser uma gravação, porque na 0.5.0 ela podia soar picotada.
+
+<details>
+<summary>Versões anteriores</summary>
+
 ### v.0.5.0-alpha
 
 - Um só VPK (`DFU.vpk`, cerca de 125 MB) para todos os idiomas. A primeira abertura pergunta o seu, e depois você troca no launcher ou no menu de pausa. Seus saves mudam junto.
@@ -26,9 +35,6 @@ O port roda no próprio player Unity do Vita, então nada é emulado. Passei o c
 - Novo mod opcional: Daggerfall Dungeon Variety, de demifiend000.
 - Nova configuração Tela sensível ao toque, o console com o teclado do sistema, e o mapa automático gira com L e R.
 - A música toca a partir das músicas MIDI do próprio jogo, e o código está em dia com o Daggerfall Unity mais recente.
-
-<details>
-<summary>Versões anteriores</summary>
 
 ### v.0.4.3-alpha
 

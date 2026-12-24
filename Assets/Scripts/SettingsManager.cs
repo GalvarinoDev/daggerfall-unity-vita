@@ -222,7 +222,7 @@ namespace DaggerfallWorkshop
         public int VitaQuickTime { get; set; }      // quick menu (hold L): 0 = paused, 1 = real time, 2 = slow motion
         public int VitaHudMode { get; set; }        // HUD style (hold Select): 0 = no HUD, 1 = classic, 2 = minimal (default; DaggerfallHUD)
         public bool VitaDpadUpAutomap { get; set; } // D-pad Up: true = tap automap, hold travel map (default since 0.5.0); false = the other way round
-        public bool VitaTouchScreen { get; set; } // Front touch screen: false = taps do nothing (InputManager), menus use the buttons
+        public bool VitaTouchScreen { get; set; } // false = front screen (InputManager) and rear pad (DaggerfallHUD) do nothing, menus use the buttons
         public string VitaQuickSpell { get; set; }  // L tap spell: "<character name>|<spell name>"
         public string VitaHotkeys { get; set; }     // D-pad Left/Right tap/hold: "<character name>|<key 1>|..|<key 4>" (VitaQuickMenuWindow)
 #endif

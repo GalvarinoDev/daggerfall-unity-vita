@@ -14,6 +14,15 @@ Il port gira sul player Unity della Vita stessa, quindi non viene emulato nulla.
 
 ## Novità
 
+### v.0.5.1-alpha
+
+- Con Touchscreen disattivato, un dito sullo schermo anteriore non muove più la visuale e un tocco sul touchpad posteriore non ti fa più accovacciare.
+- Puoi attivare e disattivare Touchscreen dall'elenco delle opzioni nel menu di pausa.
+- La canzone che suona all'avvio del gioco è di nuovo una registrazione, perché nella 0.5.0 poteva sentirsi a scatti.
+
+<details>
+<summary>Versioni precedenti</summary>
+
 ### v.0.5.0-alpha
 
 - Un solo VPK (`DFU.vpk`, circa 125 MB) per tutte le lingue. Al primo avvio scegli la tua, poi la cambi dal launcher o dal menu di pausa. I salvataggi cambiano con lei.
@@ -26,9 +35,6 @@ Il port gira sul player Unity della Vita stessa, quindi non viene emulato nulla.
 - Nuova mod opzionale: Daggerfall Dungeon Variety di demifiend000.
 - Nuova impostazione Touch screen, la console con la tastiera di sistema, e la mappa automatica ruota con L e R.
 - La musica suona dai brani MIDI del gioco, e il codice è allineato all'ultimo Daggerfall Unity.
-
-<details>
-<summary>Versioni precedenti</summary>
 
 ### v.0.4.3-alpha
 

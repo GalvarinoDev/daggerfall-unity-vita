@@ -374,6 +374,17 @@ namespace DaggerfallWorkshop.Game.UserInterface
                 DaggerfallUnity.Settings.SaveSettings();
                 dpadUp.textLabel.Text = DpadUpText();
             });
+
+            // Vita: touch on/off (also in the launcher's advanced settings); applies live
+            ListBox.ListItem touchScreen;
+            dropdownList.AddItem(TouchScreenText(), out touchScreen);
+            UpdateMaxWidth(touchScreen.textLabel.TextWidth);
+            clickHandlers.Add(() =>
+            {
+                DaggerfallUnity.Settings.VitaTouchScreen = !DaggerfallUnity.Settings.VitaTouchScreen;
+                DaggerfallUnity.Settings.SaveSettings();
+                touchScreen.textLabel.Text = TouchScreenText();
+            });
 #endif
 
             foreach (var opt in DaggerfallUI.Instance.GetPauseOptionsDropdownItems())
@@ -434,6 +445,12 @@ namespace DaggerfallWorkshop.Game.UserInterface
         {
             return string.Format(TextManager.Instance.GetLocalizedText("vitaDpadUp"),
                 TextManager.Instance.GetLocalizedText(DaggerfallUnity.Settings.VitaDpadUpAutomap ? "vitaAutomap" : "vitaMap"));
+        }
+
+        static string TouchScreenText()
+        {
+            return TextManager.Instance.GetText("GameSettings", "vitaTouchScreen") + ": " +
+                TextManager.Instance.GetText("GameSettings", DaggerfallUnity.Settings.VitaTouchScreen ? "On" : "Off");
         }
 
         static string QuickTimeText()

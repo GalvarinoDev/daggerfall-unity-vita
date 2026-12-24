@@ -501,7 +501,7 @@ namespace DaggerfallWorkshop.Game.UserInterfaceWindows
             {
                 vitaRearActive = false;
                 // One quick tap in the top-middle third toggles crouch (and crouching sneaks, PlayerSpeedChanger)
-                if (!vitaRearMulti && Time.unscaledTime - vitaRearStartTime < 0.5f && vitaRearStart.y > Screen.height / 2f &&
+                if (DaggerfallUnity.Settings.VitaTouchScreen && !vitaRearMulti && Time.unscaledTime - vitaRearStartTime < 0.5f && vitaRearStart.y > Screen.height / 2f &&
                     Mathf.Abs(vitaRearStart.x - Screen.width / 2f) < Screen.width / 6f && (vitaRearLast - vitaRearStart).magnitude < Screen.height / 10f)
                     PlayerHeightChanger.VitaRearCrouchPressed = true;
             }

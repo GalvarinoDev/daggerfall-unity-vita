@@ -12,6 +12,15 @@ This is an alpha, so expect bugs. Back up your saves before updating.
 
 ## Changelog
 
+### v.0.5.1-alpha
+
+- With Touch Screen off, a finger on the front screen no longer moves the camera, and a tap on the rear touch pad no longer makes you crouch.
+- You can switch Touch Screen on and off from the pause menu's options list.
+- The song that plays while the game starts is a recording again, because the 0.5.0 version could sound choppy.
+
+<details>
+<summary>Older versions</summary>
+
 ### v.0.5.0-alpha
 
 - One VPK (`DFU.vpk`, about 125 MB) for every language. The first start asks for yours, and the launcher or the pause menu changes it later. Your saves switch with it.
@@ -24,9 +33,6 @@ This is an alpha, so expect bugs. Back up your saves before updating.
 - New optional mod: Daggerfall Dungeon Variety by demifiend000.
 - New Touch Screen setting, the console with the system keyboard, and automap rotation with L and R.
 - Music plays from the game's own MIDI songs, and the code is merged with the latest Daggerfall Unity.
-
-<details>
-<summary>Older versions</summary>
 
 ### v.0.4.3-alpha
 

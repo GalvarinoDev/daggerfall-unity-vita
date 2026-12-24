@@ -271,7 +271,11 @@ namespace DaggerfallWorkshop.Game
         {
             get
             {
+#if UNITY_PSP2
+                if (UsingController || !VitaTouchOn)
+#else
                 if (UsingController)
+#endif
                     return controllerCursorPosition;
                 else
                     return Input.mousePosition;
@@ -279,7 +283,7 @@ namespace DaggerfallWorkshop.Game
         }
 
 #if UNITY_PSP2
-        /// <summary>Front touch screen on (Advanced Settings). Off: taps are no clicks, mouse keys and cursor moves.</summary>
+        /// <summary>Touch on (Advanced Settings, pause menu). Off: front touches are no clicks, mouse keys, cursor moves or camera turns.</summary>
         static bool VitaTouchOn { get { return DaggerfallUnity.Settings.VitaTouchScreen; } }
 
         /// <summary>Puts the controller cursor at a screen point (Input.mousePosition space). Used by VitaMenuNav.</summary>
@@ -563,8 +567,14 @@ namespace DaggerfallWorkshop.Game
             wasPaused = false;
 
             // Collect mouse axes
+#if UNITY_PSP2
+            // A finger dragged over the front screen arrives as mouse movement
+            mouseX = VitaTouchOn ? Input.GetAxisRaw("Mouse X") : 0;
+            mouseY = VitaTouchOn ? Input.GetAxisRaw("Mouse Y") : 0;
+#else
             mouseX = Input.GetAxisRaw("Mouse X");
             mouseY = Input.GetAxisRaw("Mouse Y");
+#endif
 
 
             if (EnableController && (mouseX == 0F || mouseY == 0F) && !String.IsNullOrEmpty(cameraAxisBindingCache[0]))
@@ -1694,7 +1704,11 @@ namespace DaggerfallWorkshop.Game
             if (!UsingController && (distMovement > JoystickDeadzone || distCamera > JoystickDeadzone))
             {
                 usingControllerCursor = true;
+#if UNITY_PSP2
+                controllerCursorPosition = MousePosition;
+#else
                 controllerCursorPosition = Input.mousePosition;
+#endif
             }
 
             if (movingMouse)
